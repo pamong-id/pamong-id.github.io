@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0F1A2B">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pamong – senior jaga</title>
+<meta name="description" content="Panduan saku dokter jaga IGD: 11 topik gawat darurat, code stroke, NIHSS, dosis trombolitik, lapor SBAR.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pamong – senior jaga di saku">
+<meta property="og:description" content="Tarik napas, kamu pasti bisa. Aku siap bantu. Panduan saku dokter jaga IGD.">
+<meta property="og:url" content="https://pamong-id.github.io/">
+<meta property="og:image" content="https://pamong-id.github.io/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: senior jaga malam yang tenang, klinis, ringkas.
+   IDEA: kartu saku jaga IGD yang dibuka di bawah lampu malam.
+   PICTURE: alat yang sedang dipakai (timer, checklist, kalkulator) adalah gambarnya.
+   COLOUR and TYPE: navy malam #0F1A2B, mint #8FD8C0, coral #F4A28C, amber #F2CC7A, lilac #B9AEF0; Plus Jakarta Sans.
+   LAYOUT: satu kolom 720px, navigasi bawah, layar alat terbuka langsung siap pakai. */
+:root{color-scheme:dark;--bg:#0F1A2B;--card:#182740;--card2:#1B2B47;--line:#253A5C;--ink:#EEF3F9;--mut:#A9B6C9;--dim:#7F8DA3;--mint:#8FD8C0;--coral:#F4A28C;--amber:#F2CC7A;--lilac:#B9AEF0;--blue:#9CC4F2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+a{color:var(--mint)}
+.wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center}
+.brand b{font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1.1;display:block}
+.brand small{font-size:12px;color:var(--mut)}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--amber);color:#2A2108;white-space:nowrap}
+.back{display:block;border:0;background:none;color:var(--mint);font-weight:700;font-size:15px;padding:10px 0;min-height:44px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.1;letter-spacing:-.6px;margin:4px 0 6px;text-wrap:balance}
+h2{font-size:17px;margin:22px 0 10px;letter-spacing:-.2px}
+.lead{color:var(--mut);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.hello{position:relative;overflow:hidden}
+.hello p{font-size:17px;font-weight:700;line-height:1.5;margin:8px 0 0}
+.search{display:flex;align-items:center;gap:10px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:0 14px;margin:14px 0 4px}
+.search input{flex:1;border:0;background:none;outline:0;font-size:16px;height:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{border:0;border-radius:18px;background:#24345A;padding:14px;min-height:92px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left}
+.tile b{font-size:14px;line-height:1.3}
+.tile span{font-size:12px;color:var(--mut);line-height:1.35}
+.row{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;min-height:60px;display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.row .t{flex:1;display:flex;flex-direction:column;gap:2px}
+.row .t b{font-size:15px}.row .t small{font-size:12px;color:var(--mut)}
+.star{border:0;background:none;color:var(--dim);font-size:20px;min-width:44px;min-height:44px}
+.star.on{color:var(--amber)}
+.note{font-size:12px;color:var(--dim);line-height:1.5;margin-top:14px}
+.warn{background:#2B2230;border:1px solid #4A3340;border-radius:14px;padding:10px 12px;font-size:13px;color:#E6CFD6;line-height:1.5}
+/* topic body */
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#0F1A2B;border-radius:999px;padding:4px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:8px 12px;font-size:13px;font-weight:600;min-height:40px;white-space:nowrap}
+.md{font-size:15.5px;line-height:1.6}
+.md h3{font-size:16px;margin:22px 0 8px;padding-top:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.md h3 em{font-size:12px;font-weight:500;color:var(--dim)}
+.md h3.danger{color:var(--coral)}.md h3.call{color:var(--blue)}.md h3.first{color:var(--mint)}
+.md p{margin:8px 0}
+.md ol,.md ul{margin:6px 0;padding-left:22px}
+.md li{margin:5px 0}
+.md li::marker{color:var(--dim);font-weight:700}
+.md strong{color:#fff}
+.md table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.md th,.md td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.md th{color:var(--mut);font-weight:700}
+.whisper{background:var(--amber);color:#2A2108;border-radius:18px;padding:12px 16px;margin:16px 0}
+.whisper h3{color:#2A2108;margin-top:4px}.whisper h3 em{color:#5A4A1A}.whisper strong{color:#2A2108}
+.whisper ul{padding-left:20px}.whisper li::marker{color:#7A6420}
+.refs{font-size:13px;color:var(--mut)}
+.chk{list-style:none;margin-left:-22px}
+.ck{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:9px 12px;min-height:44px;display:flex;gap:10px;align-items:center;text-align:left;font-size:14px}
+.box{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid #4A5F82;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0F1A2B}
+.ck.on{border-color:var(--coral);background:#3A2430}.ck.on .box{background:var(--coral);border-color:var(--coral)}
+.tools{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.cta{border:0;border-radius:16px;background:var(--mint);color:#0F1A2B;font-weight:800;font-size:15px;padding:14px 16px;min-height:52px;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cta.lil{background:var(--lilac)}.cta.red{background:#2B2230;border:1px solid #6B3A3A;color:var(--ink)}.cta.amb{background:var(--amber)}
+.ghost{border:1px solid #3A4F75;border-radius:14px;background:none;font-weight:700;font-size:14px;min-height:48px;padding:0 14px}
+/* tools */
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.targets div{background:#24345A;border-radius:14px;padding:10px}
+.targets b{display:block;font-size:20px}.targets span{font-size:12px;color:var(--mut);line-height:1.3}
+.stamp{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:10px 12px;min-height:54px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-bottom:8px}
+.stamp .l{display:flex;flex-direction:column}.stamp .l b{font-size:14px}.stamp .l small{font-size:12px;color:var(--mut)}
+.stamp .v{font-size:14px;font-weight:800;white-space:nowrap;color:var(--dim)}
+.stamp.ok{border-color:#2E5A55;background:#16302F}.stamp.ok .v{color:var(--mint)}
+.stamp.late{border-color:#6B3A3A;background:#2B2230}.stamp.late .v{color:var(--coral)}
+.seg{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;border-radius:11px;background:none;color:var(--mut);font-weight:700;font-size:13px;min-height:44px;padding:6px 4px}
+.seg button.on{background:#2A3F63;color:var(--ink)}
+.opt{width:100%;border:1px solid #2A3B5C;border-radius:12px;background:var(--card2);padding:8px 10px;min-height:46px;display:flex;gap:10px;align-items:center;text-align:left;margin-top:6px;font-size:14px;line-height:1.35}
+.opt .s{min-width:32px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#2A3F63}
+.opt.on{border-color:var(--lilac);background:#2A2848}.opt.on .s{background:var(--lilac);color:#0F1A2B}
+.score{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px}
+.score .card{display:flex;align-items:center;gap:16px;background:#2E2A4F;border-color:#4A4380}
+.big{font-size:clamp(40px,10vw,52px);font-weight:800;line-height:1;color:var(--lilac)}
+.verdict{display:block;border-radius:16px;padding:12px 14px;font-size:15px;font-weight:800;line-height:1.45;background:var(--card2)}
+.verdict.abs{background:var(--coral);color:#0F1A2B}.verdict.rel{background:var(--amber);color:#0F1A2B}.verdict.pos{background:#3A2430;color:var(--coral)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.4px;margin:16px 0 4px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{border:0;border-radius:12px;background:#24345A;font-weight:800;min-width:46px;min-height:46px}
+.stepper .v{flex:1;text-align:center}.stepper .v b{display:block;font-size:26px}.stepper .v small{font-size:12px;color:var(--mut)}
+.dose{background:var(--card2);border-radius:14px;padding:12px;margin-top:10px}
+.dose h4{margin:0 0 6px;font-size:12px;letter-spacing:.3px;color:var(--amber)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}.kv span{color:var(--mut)}.kv b{white-space:nowrap;text-align:right}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;font-weight:700;color:var(--mut)}
+.field textarea{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;min-height:84px;font-size:16px;resize:vertical}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:8px;overflow:hidden}
+.acc>button{width:100%;border:0;background:none;padding:16px;min-height:56px;display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:700;font-size:15px}
+.acc ul{margin:0;padding:0 16px 16px 34px;font-size:14px}
+nav.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(688px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 12px 32px rgba(0,0,0,.4);z-index:10}
+nav.bot button{border:0;border-radius:17px;background:none;color:var(--mut);font-size:12px;font-weight:700;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.bot button.on{background:#24345A;color:var(--mint)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:var(--mint);color:#0F1A2B;font-weight:800;border-radius:14px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div style="background:#F2CC7A;color:#2A2108;font-size:13px;font-weight:700;text-align:center;padding:8px 12px">Versi draf untuk review. Belum untuk pemakaian klinis.</div>
+<div class="wrap" id="app" aria-live="polite">Memuat Pamong…</div>
+<nav class="bot" aria-label="Navigasi utama">
+<button data-go="beranda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Beranda</button>
+<button data-go="alat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Alat</button>
+<button data-go="lapor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Lapor</button>
+<button data-go="lindungi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>Lindungi</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const TOPICS = [{"n": 1, "title": "Nyeri dada", "md": "**Prinsip:** anggap sindrom koroner akut (SKA) sampai terbukti bukan, tapi jangan lupa lima penyebab lain yang sama mematikannya. Acuan utama: PNPK Tata Laksana SKA 2026.\n\n**5 menit pertama**\n\n1. EKG 12 sadapan dalam 10 menit sejak pasien datang. Baca segera: cari ST elevasi atau ekuivalennya. Ulangi bila nyeri berlanjut atau berubah.\n2. ABC, tanda vital, pasang monitor. Ukur tensi di kedua lengan.\n3. Akses IV sekaligus ambil darah: troponin (high-sensitivity bila ada), darah lengkap, elektrolit, fungsi ginjal, gula darah.\n4. Oksigen hanya bila SpO2 <90%. Oksigen rutin pada saturasi normal tidak dianjurkan.\n5. Curiga SKA dan tidak ada kontraindikasi: aspirin 160–320 mg dikunyah. Penghambat P2Y12 sesuai protokol RS dan arahan konsulen (PNPK: ticagrelor 180 mg; clopidogrel 300–600 mg bila ticagrelor/prasugrel tidak tersedia).\n6. Nitrat sublingual untuk nyeri yang masih berlangsung, boleh diulang hingga 3 kali sambil memantau tensi. Jangan beri bila hipotensi, bradikardia/takikardia ekstrem, curiga infark ventrikel kanan, stenosis aorta berat, atau pemakaian sildenafil/vardenafil dalam 24 jam atau tadalafil dalam 48 jam.\n7. Morfin IV dapat dipertimbangkan untuk nyeri berat, dengan catatan dapat memperlambat efek antiplatelet oral.\n\n**Bila STEMI:** jangan menunggu troponin. IKP primer bila waktu sampai pembuluh dibuka diperkirakan <120 menit; bila tidak, fibrinolisis dimulai dalam 30 menit dari kontak medis pertama untuk onset <12 jam. Ikuti alur STEMI dan jejaring rujukan RS.\n\n**Tanda bahaya**\n\n- ST elevasi atau ekuivalen STEMI di EKG.\n- Hipotensi, akral dingin, penurunan kesadaran (curiga syok kardiogenik).\n- Nyeri tajam seperti merobek menjalar ke punggung, beda tensi kedua lengan, atau defisit neurologis → curiga diseksi aorta.\n- Sesak mendadak dengan takikardia dan hipoksia → curiga emboli paru.\n- Suara napas hilang sepihak dengan hipotensi → curiga tension pneumothorax.\n- Nyeri dada dengan sinkop atau aritmia.\n\n**Diagnosis banding yang mematikan:** SKA, diseksi aorta, emboli paru, tension pneumothorax, tamponade jantung, ruptur esofagus.\n\n**Kapan lapor konsulen**\n\n- Segera: STEMI, syok, aritmia berbahaya, curiga diseksi aorta.\n- Setelah stabilisasi awal: curiga SKA tanpa ST elevasi, nyeri berulang, perubahan EKG serial, atau troponin meningkat.\n\n**Bisikan senior** *(draf — untuk diganti dengan pengalaman dr. Dhika)*\n\n- EKG pertama yang normal tidak menyingkirkan SKA. Ulangi EKG dan troponin sesuai protokol.\n- Sebelum memberi antiplatelet, pikirkan diseksi aorta: raba nadi dan ukur tensi kedua lengan.\n- Perempuan, lansia, dan pasien diabetes sering datang tanpa nyeri dada khas: sesak, mual, lemas.\n\n**Rujukan:** PNPK Tata Laksana SKA 2026; AHA/ACC Chest Pain Guideline 2021; ESC ACS Guidelines 2023 (lengkap di bagian Daftar rujukan).\n\n**Checklist kontraindikasi fibrinolisis STEMI** (PNPK SKA 2026, Tabel 9)\n\nAbsolut:\n\n- [ ] Riwayat perdarahan intrakranial, atau stroke yang tidak diketahui penyebabnya\n- [ ] Stroke iskemik dalam 6 bulan terakhir\n- [ ] Kerusakan SSP, neoplasma SSP, atau malformasi arteriovena\n- [ ] Trauma mayor, operasi, atau cedera kepala dalam beberapa bulan terakhir\n- [ ] Perdarahan saluran cerna dalam 1 bulan terakhir\n- [ ] Gangguan perdarahan (kecuali menstruasi)\n- [ ] Diseksi aorta\n\nRelatif:\n\n- [ ] TIA dalam 6 bulan terakhir\n- [ ] Sedang mendapat antikoagulan oral\n- [ ] Hamil atau dalam 1 minggu pascapersalinan\n- [ ] Hipertensi refrakter: TDS >180 dan/atau TDD >110 mmHg\n- [ ] Penyakit hati lanjut\n- [ ] Endokarditis infektif\n- [ ] Ulkus peptikum aktif\n- [ ] Resusitasi lama atau traumatik\n- [ ] Pungsi vaskular yang tidak dapat ditekan dalam 24 jam (misal biopsi hati, pungsi lumbal)\n\nAda kontraindikasi absolut → jangan fibrinolisis, rujuk untuk IKP primer. Kontraindikasi relatif → timbang risiko dan manfaat bersama konsulen, catat alasannya. Streptokinase tidak boleh diulang pada pasien yang pernah mendapatnya."}, {"n": 2, "title": "Sesak napas", "md": "**Prinsip:** tentukan dulu apakah pasien menuju gagal napas. Obati yang mengancam nyawa sambil mencari penyebab.\n\n**5 menit pertama**\n\n1. Posisikan duduk. Nilai cepat: frekuensi napas, SpO2, kesadaran, kemampuan bicara satu kalimat, pemakaian otot bantu napas.\n2. Dengarkan paru: mengi, ronki basah, suara napas hilang sepihak, stridor.\n3. Oksigen sesuai target, bukan sebanyak-banyaknya:\n   - asma: mulai bila SpO2 <92%, target 93–95%;\n   - PPOK atau risiko retensi CO2: target 88–92%;\n   - edema paru: mulai bila SpO2 <90%.\n4. Singkirkan yang butuh tindakan detik itu juga: tension pneumothorax (dekompresi segera, jangan menunggu foto) dan anafilaksis (adrenalin IM dulu, baru terapi lain).\n5. EKG, gula darah, foto toraks, analisa gas darah bila tersedia.\n\n**Langkah per penyebab tersering**\n\n- **Asma eksaserbasi:** salbutamol nebulisasi 5 mg tiap 20 menit hingga 3 kali di jam pertama (atau MDI dengan spacer 4–10 semprot); tambahkan ipratropium 0,5 mg nebulisasi tiap 20 menit hingga 3 kali pada serangan sedang–berat; prednisolon 40–50 mg oral sejak awal (hidrokortison 100 mg IV bila tidak bisa menelan), lanjutkan minimal 5 hari; pertimbangkan magnesium sulfat 1,2–2 g IV dalam 20 menit pada serangan berat atau mengancam nyawa yang tidak membaik.\n- **PPOK eksaserbasi:** bronkodilator kerja singkat, prednison 40 mg (atau setara) sekali sehari selama 5 hari, antibiotik bila sputum purulen atau ada indikasi lain. NIV bila asidosis respiratorik (PaCO2 ≥45 mmHg, pH ≤7,35) atau sesak berat dengan kelelahan otot napas.\n- **Edema paru kardiogenik:** posisi duduk, NIV/CPAP bila distres (napas >25 kali/menit, SpO2 <90%), furosemid IV 20–40 mg bila belum pernah memakai diuretik (atau minimal setara hingga 2 kali dosis oral hariannya bila sudah rutin memakai), vasodilator (nitrat) bila tensi memadai — hindari bila sistolik <90 mmHg. Cari pemicunya, termasuk SKA.\n- **Pneumonia, emboli paru, efusi pleura:** ikuti topik masing-masing (gelombang berikutnya).\n\n**Tanda bahaya**\n\n- Tidak mampu bicara satu kalimat, gelisah, atau mengantuk.\n- \"Silent chest\" pada asma.\n- SpO2 tetap rendah meski sudah diberi oksigen.\n- Napas >30 kali/menit, atau justru melambat karena kelelahan.\n- Hipotensi, sianosis, stridor.\n\n**Kapan lapor konsulen**\n\n- Segera: tanda gagal napas, butuh NIV atau intubasi, curiga emboli paru atau SKA.\n- Setelah terapi awal: tidak membaik dalam 1 jam, atau perlu rawat intensif.\n\n**Bisikan senior** *(draf — untuk diganti dengan pengalaman dr. Dhika)*\n\n- Dada yang \"sunyi\" pada asma berat adalah tanda bahaya, bukan tanda membaik.\n- Ronki basah dengan tensi tinggi: jangan beri cairan, pikirkan edema paru.\n- Pasien PPOK yang makin mengantuk setelah diberi oksigen tinggi: curigai CO2 naik, turunkan oksigen ke target dan cek gas darah.\n\n**Rujukan:** GINA 2025–2026; ABEM Key Advance Asma Akut 2025; GOLD 2025–2026; NICE QS10; ESC Heart Failure Guidelines 2021."}, {"n": 3, "title": "Henti jantung (dewasa)", "md": "**Prinsip:** kompresi berkualitas dan defibrilasi cepat paling menentukan; obat nomor dua. Satu orang memimpin, setiap orang tahu tugasnya.\n\n**5 menit pertama**\n\n1. Tidak responsif, tidak bernapas normal, nadi karotis tidak teraba dalam ≤10 detik → aktifkan kode biru dan mulai RJP.\n2. RJP berkualitas: 100–120 kali/menit, kedalaman 5–6 cm, rekoil penuh, jeda seminimal mungkin. Rasio 30:2 bila belum ada jalan napas lanjut. Ganti pemberi kompresi tiap 2 menit.\n3. Pasang monitor/defibrilator secepatnya; cek irama tiap 2 menit.\n4. VF/VT tanpa nadi: kejut segera (bifasik sesuai rekomendasi pabrik, umumnya 120–200 J; monofasik 360 J), langsung lanjut RJP 2 menit tanpa cek nadi.\n5. Akses IV lebih dulu; bila gagal, IO.\n6. Epinefrin 1 mg IV/IO tiap 3–5 menit. Asistol/PEA: berikan secepatnya. VF/pVT: setelah kejut kedua.\n7. VF/pVT refrakter (setelah kejut ketiga): amiodaron 300 mg bolus, dosis kedua 150 mg; atau lidokain 1–1,5 mg/kg, lalu 0,5–0,75 mg/kg.\n8. Jalan napas: BVM dengan O2 di awal. Bila jalan napas lanjut terpasang, 1 napas tiap 6 detik dengan kompresi kontinu; konfirmasi dengan kapnografi.\n9. Cari dan atasi 5H 5T: hipovolemia, hipoksia, ion hidrogen (asidosis), hipo/hiperkalemia, hipotermia; tension pneumotoraks, tamponade, toksin, trombosis paru, trombosis koroner.\n\n**Setelah ROSC**\n\n- SpO2 92–98%; hindari hiperoksia dan hipoventilasi.\n- TDS ≥90 mmHg dan MAP ≥65 mmHg (cairan, norepinefrin).\n- EKG 12 sadapan segera; STEMI → jalur reperfusi (Topik 1).\n- Pasien tetap tidak sadar: kontrol suhu terarah 32–37,5 °C dan cegah demam.\n- Cek gula darah, elektrolit, analisis gas darah.\n\n**Tanda bahaya**\n\n- EtCO2 <10 mmHg terus-menerus: RJP kurang efektif atau prognosis buruk. Kenaikan mendadak bisa menandakan ROSC.\n- Henti jantung pada kehamilan: geser uterus ke kiri; bila belum ROSC dalam sekitar 4 menit, siapkan seksio perimortem dan panggil SpOG.\n- Pasien HD atau CKD: pikirkan hiperkalemia (Topik 18, gelombang berikutnya).\n\n**Kapan lapor**\n\n- Kode biru diaktifkan saat itu juga. Jangan tinggalkan resusitasi untuk menelepon; delegasikan laporan ke konsulen/DPJP.\n- Keputusan menghentikan RJP dibahas dengan konsulen atau ketua tim; cek status DNR, catat waktu dan alasan.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tugas utama ketua tim adalah melihat jam dan menjaga kompresi tidak berhenti. Tunjuk satu orang pencatat waktu.\n- Ucapkan dengan keras: \"Epinefrin masuk jam 10.12.\" Komunikasi loop tertutup mencegah dosis ganda.\n- Kabar ke keluarga disampaikan oleh satu orang yang ditunjuk, bukan siapa saja yang lewat.\n\n**Rujukan:** [AHA 2025 — algoritma henti jantung dewasa](https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf); [AHA 2025 Part 9: Adult ALS](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support); modul BCLS/ACLS PERKI (mengacu AHA; versi terbaru perlu dicek)."}, {"n": 4, "title": "Penurunan kesadaran", "md": "**Prinsip:** lindungi jalan napas dan otak, sambil mencari penyebab yang bisa dibalik dalam hitungan menit.\n\n**5 menit pertama**\n\n1. ABC. Lindungi tulang leher bila trauma belum bisa disingkirkan. Pertimbangkan jalan napas definitif bila GCS ≤8 atau pasien tidak mampu menjaga jalan napasnya — kecuali penyebabnya cepat reversibel seperti hipoglikemia atau opioid.\n2. Periksa gula darah di samping tempat tidur, sebelum hal lain.\n3. Hipoglikemia, acuan Pamong mengikuti PERKENI 2024: pasien sadar diberi glukosa 15–20 g per oral; pasien tidak sadar atau dengan neuroglikopenia diberi dekstrosa 10% 150 mL IV dalam 10–15 menit, cek gula darah tiap 10–15 menit dan ulangi bila belum tercapai, lalu lanjut dekstrosa 10% 100 mL/jam sampai bisa makan (rincian di Topik 8). Pada malnutrisi atau alkoholisme, berikan tiamin 100 mg IV sebelum atau bersamaan dengan glukosa.\n4. Curiga opioid (pupil pinpoint, napas lambat): nalokson IV/IM bertahap, dosis awal hingga 0,4 mg, ulangi sesuai respons.\n5. Tanda vital lengkap termasuk suhu, GCS, dan ukuran serta refleks pupil. Cari lateralisasi, kaku kuduk, jejas kepala, bekas kejang, bau napas.\n6. Catat jam terakhir pasien diketahui normal (last known well), bukan jam ditemukan.\n7. Pemeriksaan: elektrolit, fungsi ginjal dan hati, darah lengkap, gas darah; CT kepala sesuai indikasi.\n\n**Pikirkan dua kelompok penyebab**\n\n- **Struktural:** stroke, perdarahan intrakranial, cedera kepala, tumor, infeksi SSP.\n- **Metabolik/toksik:** hipo- atau hiperglikemia, hiponatremia, uremia, ensefalopati hepatik, sepsis, hipoksia atau hiperkapnia, intoksikasi obat/alkohol, kejang non-konvulsif.\n\n**Tanda bahaya**\n\n- GCS ≤8, atau turun ≥2 poin selama observasi.\n- Pupil anisokor, atau tensi naik dengan nadi lambat dan napas tidak teratur (curiga herniasi).\n- Defisit neurologis fokal mendadak (curiga stroke: jendela trombolisis 4,5 jam dari terakhir diketahui normal).\n- Demam dengan kaku kuduk (curiga meningitis/ensefalitis).\n- Kejang berulang atau tidak sadar di antara kejang.\n\n**Kapan lapor konsulen**\n\n- Segera: tanda herniasi, curiga stroke dalam jendela reperfusi, perdarahan intrakranial, butuh intubasi.\n- Setelah stabilisasi: penyebab belum jelas, atau kesadaran tidak membaik setelah koreksi gula darah/nalokson.\n\n**Bisikan senior** *(draf — untuk diganti dengan pengalaman dr. Dhika)*\n\n- Cek gula darah sebelum CT. Hipoglikemia bisa meniru stroke.\n- Jangan menyimpulkan \"mabuk\" sebelum hipoglikemia, cedera kepala, dan stroke disingkirkan.\n- Pasien yang membaik setelah dekstrosa bisa jatuh lagi, terutama karena sulfonilurea. Awasi dan cek ulang gula darah.\n\n**Rujukan:** ENLS Approach to the Patient With Coma v6.0 (2024); PNPK Tata Laksana Stroke (Kemenkes); PERKENI 2024 untuk hipoglikemia; pedoman stroke AHA/ASA (ulasan Alomedika)."}, {"n": 5, "title": "Syok", "md": "**Prinsip:** syok adalah hipoperfusi, bukan sekadar tensi rendah. Kenali dari akral, kesadaran, urin, dan laktat, lalu tentukan jenisnya: hipovolemik, distributif, kardiogenik, atau obstruktif. Terapi mengikuti jenisnya.\n\n**5 menit pertama**\n\n1. ABC, O2, monitor, dua akses IV besar. Ambil darah: darah lengkap, laktat, elektrolit, ureum-kreatinin, golongan darah dan crossmatch bila ada perdarahan, kultur bila curiga infeksi.\n2. Tentukan jenis syok dengan cepat: riwayat (perdarahan, diare, infeksi, alergen, nyeri dada), JVP, ronki, akral; tambah POCUS bila bisa (jantung, vena kava inferior, paru, abdomen).\n3. Uji cairan: kristaloid 500 mL dalam 15–30 menit (250 mL bila curiga kardiogenik). Nilai ulang setelah tiap bolus: nadi, TD, ronki, SpO2.\n4. MAP tetap <65 mmHg: mulai norepinefrin 0,05–0,1 mcg/kg/menit dan titrasi; sementara boleh lewat vena perifer besar.\n5. Terapi menurut penyebab:\n   - Anafilaksis: adrenalin 1 mg/mL 0,5 mg IM di paha anterolateral, ulang tiap 5 menit bila perlu, ditambah bolus kristaloid (Topik 13).\n   - Perdarahan: hentikan sumbernya, batasi kristaloid, berikan darah lebih awal (Topik 9).\n   - Sepsis: Topik 7.\n   - Kardiogenik: jangan banjiri cairan. EKG 12 sadapan; norepinefrin untuk tekanan darah, dobutamin bila perfusi buruk dengan TD cukup; konsul kardiologi.\n   - Obstruktif: tension pneumotoraks → dekompresi jarum (ICS 4–5 linea aksilaris media pada dewasa) lalu WSD; tamponade → perikardiosintesis; emboli paru masif → trombolisis sesuai protokol RS.\n6. Pasang kateter urin; target produksi urin ≥0,5 mL/kg/jam.\n\n**Tanda bahaya**\n\n- Laktat ≥4 mmol/L, kesadaran menurun, urin <0,5 mL/kg/jam.\n- Kebutuhan norepinefrin terus naik.\n- Ronki baru setelah pemberian cairan.\n- Bradikardia pada pasien syok: tanda menjelang henti jantung.\n\n**Kapan lapor**\n\n- Syok yang tidak membaik setelah bolus pertama atau butuh vasopresor → konsulen dan ICU.\n- Syok kardiogenik atau obstruktif → lapor segera, tanpa menunggu evaluasi lengkap.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tensi normal belum tentu aman. Takikardia, akral dingin, dan gelisah adalah syok yang masih terkompensasi.\n- Sebelum bolus kedua, dengarkan paru dulu.\n- Indeks syok (nadi dibagi TDS) >1 sudah cukup jadi alasan untuk waspada.\n\n**Rujukan:** [Surviving Sepsis Campaign 2026](https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) (vasopresor, target MAP); ATLS 11 (syok hemoragik); ESC HF 2021 (syok kardiogenik); pedoman anafilaksis dirinci di Topik 13."}, {"n": 6, "title": "Kejang dan status epileptikus", "md": "**Prinsip:** kejang ≥5 menit, atau berulang tanpa pulih kesadaran di antaranya, adalah status epileptikus. Terapi mengikuti waktu; jangan menunggu kejang berhenti sendiri.\n\n**5 menit pertama (dewasa)**\n\n1. Menit 0–5, stabilisasi: posisi miring, jangan masukkan apa pun ke mulut, O2, suction, monitor EKG. Catat jam mulai kejang.\n2. Pasang IV. Cek gula darah segera; hipoglikemia → Topik 8 (PERKENI). Pada malnutrisi atau alkoholisme, tiamin 100 mg IV sebelum glukosa.\n3. Periksa elektrolit, darah lengkap, skrining toksikologi bila relevan, dan kadar obat antiepilepsi bila pasien epilepsi.\n4. Lini 1, menit 5–20 (pilih satu):\n   - Diazepam IV 0,15–0,2 mg/kg (maks 10 mg per dosis), kecepatan ≤5 mg/menit; boleh diulang sekali.\n   - Midazolam IM 10 mg (BB >40 kg) atau 5 mg (BB 13–40 kg), dosis tunggal.\n   - Bila keduanya tidak tersedia: fenobarbital IV 15 mg/kg dosis tunggal, atau diazepam rektal 0,2–0,5 mg/kg (maks 20 mg).\n5. Lini 2, menit 20–40 (pilih satu, dosis tunggal):\n   - Fenitoin IV 15–18 mg/kg, kecepatan ≤50 mg/menit, maks 1.500 mg.\n   - Asam valproat oral 40 mg/kg (maks 3.000 mg); hindari pada perempuan usia subur dan kehamilan bila ada pilihan lain.\n   - Levetiracetam oral 60 mg/kg (maks 4.500 mg).\n   - Bila tidak tersedia: fenobarbital IV 15 mg/kg (bila belum diberikan).\n6. Menit 40–60, masih kejang = status epileptikus refrakter: ulangi lini 2 atau mulai obat anestesi (midazolam, propofol, tiopental) dengan jalan napas definitif di ICU.\n\n**Kejang pada kehamilan ≥20 minggu atau nifas:** anggap eklampsia. MgSO4 4 g IV dalam 10 menit; bila belum ada akses IV, 4 g IM di masing-masing bokong. Rumatan sesuai protokol POGI (dirinci di Topik 16).\n\n**Kejang demam pada anak (IDAI 2016):** bila datang masih kejang, diazepam IV 0,2–0,5 mg/kg pelan (2 mg/menit atau dalam 3–5 menit), maks 10 mg. Belum ada akses IV: diazepam rektal 0,5–0,75 mg/kg, atau 5 mg untuk BB <12 kg dan 10 mg untuk BB >12 kg; boleh diulang sekali setelah 5 menit. Masih kejang → algoritma status epileptikus anak (Topik 10). Jangan beri diazepam bila kejang sudah berhenti.\n\n**Tanda bahaya**\n\n- Tidak pulih kesadaran di antara kejang, atau tetap tidak sadar lama setelah kejang berhenti (pikirkan kejang nonkonvulsif).\n- Kejang fokal baru atau defisit neurologis; demam dengan kaku kuduk; trauma kepala.\n- Depresi napas setelah benzodiazepin.\n- Kejang pertama kali pada usia dewasa.\n\n**Kapan lapor**\n\n- Kejang yang tidak berhenti dengan lini 1 → konsulen saraf.\n- Kejang pertama kali, curiga infeksi SSP atau lesi struktural → konsul dan rencanakan CT.\n- Curiga eklampsia → SpOG segera.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tanyakan \"kejang sejak jam berapa\", bukan \"sudah lama?\". Waktu menentukan obat.\n- Dosis benzodiazepin yang kurang sering jadi alasan kejang tidak berhenti. Beri dosis penuh dan siapkan BVM.\n- Pasien yang belum sadar 30 menit setelah kejang berhenti belum tentu \"postiktal\".\n\n**Rujukan:** PNPK Tata Laksana Epilepsi pada Dewasa (KMK HK.01.07/MENKES/274/2026, 30 Maret 2026), Gambar 5 algoritma status epileptikus konvulsif; Rekomendasi Penatalaksanaan Kejang Demam, UKK Neurologi IDAI 2016; Handryastuti S. Tatalaksana Kejang Demam pada Anak Terkini. J Indon Med Assoc 2021;71(5); [AES 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/) sebagai pembanding."}, {"n": 7, "title": "Sepsis", "md": "**Prinsip:** sepsis adalah infeksi dengan disfungsi organ. Waktu sampai antibiotik masuk menentukan hasil.\n\n**Kenali**\n\n- Curiga infeksi ditambah salah satu: kesadaran menurun, napas ≥22 kali/menit, TDS ≤100 mmHg. Pakai sebagai pemicu waspada, bukan satu-satunya alat; NEWS ≥5 lebih sensitif.\n- Syok sepsis: butuh vasopresor untuk MAP ≥65 mmHg dan laktat >2 mmol/L meski cairan adekuat.\n\n**Jam pertama**\n\n1. Kultur darah sebelum antibiotik, tanpa menunda antibiotik.\n2. Antibiotik spektrum luas IV segera setelah diagnosis sepsis ditegakkan; de-eskalasi menurut respons dan hasil kultur. Pilihan obat mengikuti PPAB dan peta kuman RS.\n3. Periksa laktat; ≥4 mmol/L menandakan hipoperfusi berat dan perlu resusitasi segera.\n4. Fluid challenge: kristaloid (NaCl 0,9% atau RL) 1.000 mL dalam 30 menit, atau koloid 300–500 mL. Ulangi sambil memantau tanda edema paru.\n5. MAP <65 mmHg setelah cairan: norepinefrin sebagai pilihan utama (dopamin alternatif), melalui vena sentral. Epinefrin bila tidak respons. Vasopresin 0,03 unit/menit hanya sebagai tambahan norepinefrin.\n6. Target 6 jam pertama: MAP ≥65 mmHg, urin ≥0,5 mL/kg/jam, CVP 8–12 mmHg (12–15 mmHg bila pakai ventilator), ScvO2 ≥70%.\n7. Syok yang tidak respons cairan dan vasopresor: hidrokortison IV, maks 300 mg/hari.\n8. Cari dan kendalikan sumber infeksi: abses, obstruksi, kateter.\n\n**Tanda bahaya**\n\n- Laktat ≥4 mmol/L; MAP <65 mmHg setelah cairan.\n- Kesadaran atau produksi urin menurun.\n- Demam dengan petekie/purpura; demam pada pasien neutropenia.\n- Ronki baru setelah cairan.\n\n**Kapan lapor**\n\n- Syok sepsis → konsulen dan ICU segera.\n- Sumber infeksi yang butuh tindakan → bedah.\n- Demam neutropenia → penyakit dalam segera.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tulis jam antibiotik masuk di rekam medis. Itu indikator mutu sekaligus pelindungmu.\n- Jangan tunggu hasil laboratorium untuk antibiotik pertama.\n- Lansia dengan sepsis sering tanpa demam; bingung mendadak bisa jadi satu-satunya tanda.\n\n**Anak:** mengikuti [PNPK Tata Laksana Sepsis pada Anak](https://keslan.kemkes.go.id/unduhan/fileunduhan_1681539780_895283.pdf); lihat Topik 10.\n\n**Rujukan:** [PNPK Tata Laksana Sepsis 2017 (KMK HK.01.07/MENKES/342/2017)](https://jdih.kemkes.go.id/storage/documents/pdfs/2017kepmenkes342.pdf); [Surviving Sepsis Campaign 2026](https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026) sebagai pembanding."}, {"n": 8, "title": "Hipoglikemia dan krisis hiperglikemia (acuan PERKENI)", "md": "**Prinsip:** pada hipoglikemia, koreksi cepat lalu cegah kambuh. Pada KAD dan SHH, cairan dan kalium lebih dulu, baru insulin; turunkan gula darah pelan-pelan.\n\n### Hipoglikemia\n\nGula darah <70 mg/dL, dikonfirmasi dengan trias Whipple. Klasifikasi: level 1 (54 sampai <70 mg/dL), level 2 (<54 mg/dL), level 3 (berat, butuh bantuan orang lain).\n\n1. **Pasien sadar:** glukosa 15–20 g per oral (±2–3 sendok makan gula dalam air). Cek ulang 15 menit kemudian, ulangi bila masih <70 mg/dL. Bila menetap setelah 45 menit atau 3 siklus, beri dekstrosa 10% 150–200 mL IV dalam 15 menit. Setelah normal, minta pasien makan.\n2. **Hipoglikemia berat atau ada neuroglikopenia:** hentikan obat antidiabetes. Dekstrosa 10% 150 mL IV dalam 10–15 menit, cek gula darah tiap 10–15 menit dan ulangi bila belum mencapai target. Setelah tercapai, lanjutkan dekstrosa 10% 100 mL/jam sampai pasien bisa makan (hati-hati pada gangguan ginjal dan jantung).\n3. **Akses IV sulit:** glukagon 1 mg IM (kurang efektif pada malnutrisi kronik, alkoholisme, penyakit hati berat).\n4. **Akibat sulfonilurea atau insulin kerja panjang:** bisa berlangsung 24–36 jam. Pantau gula darah 24–72 jam, terutama pada gagal ginjal kronik.\n\n### Krisis hiperglikemia: KAD dan SHH\n\n|  | KAD | SHH |\n|---|---|---|\n| Gula darah | >250 mg/dL | >600 mg/dL |\n| pH | <7,3 | >7,3 |\n| Bikarbonat | <18 mmol/L | >15–18 mmol/L |\n| Keton | Positif kuat | Negatif atau positif lemah |\n| Osmolalitas | Bervariasi | >320 mOsm/kg |\n| Anion gap | Meningkat (>10–12) | Normal atau sedikit meningkat |\n\n**Jam pertama**\n\n1. ABC, dua jalur IV, monitor. Periksa gula darah, Na, K, ureum/kreatinin, gas darah atau bikarbonat, keton, osmolalitas, darah lengkap, EKG.\n2. **Cairan:** bila syok, NaCl 0,9% 1–2 L (atau 15–20 mL/kgBB/jam) di jam pertama. Setelah stabil: 500 mL dalam 4 jam, lalu 250 mL dalam 4 jam, atau 250–500 mL/jam sampai kebutuhan tercukupi. Ganti ke NaCl 0,45% bila Na ≥140 mEq/L. Pada SHH, cairan diberikan sebelum insulin — minimal 1 L kristaloid pada lansia atau dehidrasi berat.\n3. **Kalium sebelum insulin:**\n   - K <3 mEq/L: tunda insulin, beri KCl 20–30 mEq/jam sampai K ≥3,5;\n   - K 3–4,5 mEq/L: KCl 20–30 mEq per liter cairan;\n   - tambahkan KCl selama K <5,0–5,2 dan urin >50 mL/jam; target K 4–5, cek tiap 2–4 jam.\n4. **Insulin reguler IV:** bolus 0,1 unit/kgBB, lalu infus 0,05–0,1 unit/kgBB/jam. Target penurunan gula darah 50–75 mg/dL/jam, cek tiap jam. Turun <50: naikkan infus 25–50%; turun >75: turunkan 50%; malah naik: bolus ulang 0,1 unit/kgBB dan gandakan infus.\n5. **Dekstrosa:** pada KAD saat gula darah 200–250 mg/dL, ganti ke D5% 100–200 mL/jam dan turunkan insulin ke 1–2 unit/jam. Pada SHH, pertimbangkan D5% saat gula darah 250–300 mg/dL sampai pasien sadar penuh.\n6. **Bikarbonat** hanya bila pH <6,9: NaHCO3 50–100 mEq dalam 2 jam, ulangi tiap 2 jam sampai pH ≥7,0; pantau K tiap 2 jam.\n7. Cari pencetus: infeksi, obat dihentikan, SKA, dan lainnya.\n\n**KAD dianggap teratasi** bila klinis membaik, gula darah <200 mg/dL, bikarbonat >18 mEq/L, anion gap ≤12, dan keton negatif. Transisi ke insulin subkutan setelah stabil 4 jam: dosis harian total dikurangi 20–30%, dibagi 50% basal dan 50% bolus; basal diberikan sebelum infus insulin dihentikan.\n\n**Tanda bahaya (rawat minimal HCU):** pH <7,0, bikarbonat <5 mmol/L, keton darah >6 mmol/L, K <2,5 mmol/L, anion gap >16, penurunan kesadaran, gangguan hemodinamik.\n\n**Kapan lapor konsulen:** semua KAD dan SHH perlu rawat inap dan dilaporkan ke Sp.PD; segera bila ada tanda bahaya di atas atau kesadaran memburuk saat terapi.\n\n**Bisikan senior** *(draf — untuk diganti dengan pengalaman dr. Dhika)*\n\n- Jangan mulai insulin sebelum tahu kadar kalium.\n- Gula darah yang turun belum berarti KAD selesai. Lihat keton, bikarbonat, dan anion gap.\n- Pasien hipoglikemia karena sulfonilurea jangan cepat dipulangkan, walau sudah sadar.\n\n**Rujukan:** [PERKENI — Pedoman Pengelolaan dan Pencegahan DM Tipe 2 Dewasa di Indonesia 2024, Bab 9.1 hal. 86–91](https://pbperkeni.or.id/wp-content/uploads/2025/08/DMT2-2024-Protected.pdf); [PERKENI — Tatalaksana Pasien dengan Hiperglikemia di Rumah Sakit (2022), hlm. 46–68](https://pbperkeni.or.id/wp-content/uploads/2023/05/Tatalaksana-Pasien-dengan-Hiperglikemia-di-Rumah-Sakit.pdf)."}, {"n": 9, "title": "Trauma multipel", "md": "**Prinsip:** xABCDE. Hentikan perdarahan masif lebih dulu, lalu jalan napas, napas, sirkulasi, disabilitas, dan paparan. Resusitasi berjalan bersamaan dengan survei primer.\n\n**5 menit pertama**\n\n1. **x** — perdarahan eksternal masif: tekan langsung, tourniquet pada ekstremitas, packing luka. Curiga fraktur pelvis tidak stabil → pelvic binder.\n2. **A** — jalan napas dengan restriksi gerak tulang belakang servikal.\n3. **B** — tension pneumotoraks → dekompresi jarum (ICS 4–5 linea aksilaris anterior/media pada dewasa) lalu WSD. Luka terbuka toraks → tutup kasa tiga sisi.\n4. **C** — dua IV besar, golongan darah dan crossmatch. Kristaloid hanya sebagai jembatan; berikan darah lebih awal, aktifkan protokol transfusi masif bila ada (rasio 1:1:1 bila tersedia). Asam traneksamat 1 g IV dalam 10 menit, lalu 1 g dalam 8 jam, hanya bila ≤3 jam sejak cedera. Hipotensi permisif (TDS 80–90 mmHg) sampai perdarahan terkontrol, kecuali cedera kepala atau medula spinalis: TDS ≥100–110 mmHg.\n5. **D** — GCS, pupil, gula darah.\n6. **E** — buka seluruh pakaian, lalu cegah hipotermia (selimut, cairan hangat).\n7. Pemeriksaan tambahan: eFAST, foto toraks dan pelvis, EKG. Kateter urin kecuali ada tanda cedera uretra; OGT bila curiga fraktur basis kranii.\n\n**Tanda bahaya**\n\n- Hipotensi yang tidak respons terhadap resusitasi.\n- eFAST positif dengan hemodinamik tidak stabil; pelvis tidak stabil.\n- GCS turun atau pupil anisokor.\n- Luka tembus toraks atau abdomen; mekanisme cedera berat.\n- Lansia atau pengguna beta-blocker: takikardia bisa tidak muncul.\n\n**Kapan lapor**\n\n- Semua trauma dengan hemodinamik tidak stabil → bedah segera.\n- RS tidak mampu menangani → putuskan rujukan dini; jangan tunda rujukan demi CT.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Perdarahan tidak menunggu konsulen. Tekan dulu, telepon sambil menekan.\n- Hipotermia, asidosis, dan koagulopati saling memperparah. Selimut itu terapi.\n- Ulangi survei primer setiap kali kondisi berubah.\n\n**Rujukan:** [ATLS 11th edition (American College of Surgeons, 2025)](https://www.facs.org/for-medical-professionals/news-publications/news-and-articles/acs-brief/september-16-2025-issue/trauma-care-gets-major-upgrade-with-launch-of-atls-11/)."}, {"n": 10, "title": "Anak sakit kritis", "md": "**Prinsip:** anak bisa tampak stabil lalu memburuk mendadak. Nilai dengan segitiga penilaian pediatrik (tampilan, usaha napas, sirkulasi kulit). Timbang anak, atau perkirakan berat badan, sebelum menghitung dosis apa pun.\n\n**Perkiraan berat badan (1–10 tahun):** (usia dalam tahun + 4) × 2 kg.\n\n**5 menit pertama**\n\n1. Cari tanda gawat: obstruksi napas atau apnea, distres napas berat, sianosis sentral, syok (akral dingin + CRT >3 detik + nadi lemah dan cepat), koma, kejang, dehidrasi berat. Tangani saat itu juga.\n2. Napas: O2, posisikan jalan napas; BVM bila napas tidak adekuat.\n3. Syok tanpa gizi buruk: RL atau NaCl 0,9% 10–20 mL/kg, nilai ulang setelah setiap bolus. Hentikan bila muncul ronki atau hati membesar. Syok karena perdarahan: darah 20 mL/kg.\n4. Syok dengan gizi buruk: 15 mL/kg dalam 1 jam (RL dengan dekstrosa 5%), pantau ketat; bukan bolus cepat.\n5. Hipoglikemia (gula darah <45 mg/dL, atau <54 mg/dL pada gizi buruk): dekstrosa 10% 5 mL/kg IV, cek ulang dalam 30 menit.\n6. Kejang: lihat Topik 6 bagian anak.\n7. Dehidrasi berat (Rencana C): RL 100 mL/kg. Usia <12 bulan: 30 mL/kg dalam 1 jam, lalu 70 mL/kg dalam 5 jam. Usia ≥12 bulan: 30 mL/kg dalam 30 menit, lalu 70 mL/kg dalam 2,5 jam. Ulangi 30 mL/kg pertama bila nadi masih lemah.\n8. Curiga sepsis: antibiotik IV dalam 1 jam, sesuai PNPK Sepsis Anak.\n\n**Dosis darurat anak**\n\n- Henti jantung: epinefrin 0,01 mg/kg IV/IO (0,1 mL/kg larutan 0,1 mg/mL), maks 1 mg, tiap 3–5 menit. Defibrilasi 2 J/kg, berikutnya 4 J/kg (maks 10 J/kg atau dosis dewasa). RJP 15:2 bila dua penolong.\n- Anafilaksis: adrenalin 1 mg/mL 0,01 mg/kg IM (maks 0,5 mg), ulang tiap 5 menit bila perlu.\n\n**Tanda bahaya**\n\n- Letargi, merintih, retraksi berat, CRT >3 detik.\n- Bradikardia: tanda menjelang henti, bukan tanda membaik.\n- Kejang berulang; demam dengan petekie; gizi buruk.\n- Bayi <3 bulan dengan demam.\n\n**Kapan lapor**\n\n- Setiap tanda gawat → SpA segera.\n- Butuh PICU atau rujukan → putuskan dini bersama SpA.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tulis berat badan di papan sebelum menghitung dosis. Salah desimal pada dosis anak bisa fatal; minta perawat membaca ulang.\n- Dengarkan ibunya. \"Anak saya tidak seperti biasanya\" adalah tanda bahaya.\n- Anak yang tiba-tiba diam di IGD yang ramai belum tentu tenang; bisa jadi lemas.\n\n**Rujukan:** [WHO — Paediatric ETAT, updated guideline 2016](https://www.who.int/publications/i/item/9789241510219); Buku Saku Pelayanan Kesehatan Anak di Rumah Sakit (WHO/Kemenkes); [PNPK Tata Laksana Sepsis pada Anak](https://keslan.kemkes.go.id/unduhan/fileunduhan_1681539780_895283.pdf); AHA 2025 Pediatric Advanced Life Support."}, {"n": 12, "title": "Stroke akut (code stroke)", "md": "**Prinsip:** waktu adalah otak. Alur mengikuti Code S Algorithm (Rahadian dkk., Seminar Keperawatan Nasional 2023): CT jangan ditunda, dan evaluasi dokter, pemanggilan tim stroke, serta order lab berjalan bersamaan. Dosis dan kriteria mengikuti PNPK Tata Laksana Stroke.\n\n**Target waktu dari pintu:** waktu terakhir normal tercatat ≤10 menit; dinilai dokter ≤15 menit; tim stroke dihubungi ≤15 menit; CT selesai ≤20 menit; hasil CT dibaca ≤45 menit; jarum ≤60 menit.\n\n**Alur code stroke**\n\n1. **Kenali dan cek gula:** BE-FAST positif. Cek GDS di brankar; harus >50 mg/dL karena hipoglikemia dapat meniru stroke.\n2. **Catat waktu terakhir normal** dalam 10 menit. Dokter menilai dalam 15 menit: pemeriksaan neurologis singkat dan konfirmasi waktu terakhir normal.\n3. **Aktifkan code stroke** bila waktu terakhir normal <24 jam; hubungi tim stroke dalam 15 menit. Lebih dari itu → bukan code stroke, konsul neurologi.\n4. **Langsung ke CT, jangan tunda.** Bersamaan: evaluasi dokter, hubungi tim stroke, order lab cito (darah lengkap, fungsi ginjal, koagulasi, troponin, tes kehamilan bila relevan), EKG.\n5. **Perdarahan?** Ya → jalur perdarahan intraserebral, konsul bedah saraf. Tidak → stroke iskemik akut.\n6. **Iskemik ≤4,5 jam:** kandidat trombolisis. Dua jalur IV, EKG, TD <185/110 mmHg, NIHSS, periksa kriteria eligibilitas. Trombolisis tetap diberikan untuk defisit yang mengganggu, berapa pun skor NIHSS.\n7. **Curiga oklusi pembuluh besar** (VAN positif dan/atau NIHSS ≥6, atau onset >4,5 jam) → CTA dan pencitraan perfusi, aktifkan tim intervensi atau rujuk untuk trombektomi (hingga 24 jam dengan kriteria). Jangan menunggu respons trombolisis.\n8. **Setelah terapi:** pantau neurologis dan TD ketat; TD ≤180/105 mmHg selama 24 jam.\n\n**Skrining VAN** (vision, aphasia, neglect): pasien dengan kelemahan lengan ditambah salah satu dari gangguan visual, afasia, atau neglect = VAN positif, curiga oklusi pembuluh besar. Pasien bingung atau koma tanpa sebab jelas tetap perlu CTA (pikirkan trombus a. basilaris).\n\n**Dosis trombolitik (pilih satu)**\n\n- Alteplase 0,9 mg/kg (maks 90 mg): 10% bolus IV dalam 1 menit, sisanya infus dalam 60 menit.\n- Tenecteplase 0,25 mg/kg (maks 25 mg): bolus IV tunggal.\n\n**Checklist kontraindikasi trombolisis stroke** (AHA/ASA 2019; PNPK Stroke 2026 tidak memuat daftarnya)\n\nAbsolut:\n\n- [ ] CT: perdarahan intrakranial\n- [ ] CT: hipodensitas luas yang sudah jelas\n- [ ] Stroke iskemik dalam 3 bulan terakhir\n- [ ] Trauma kepala berat dalam 3 bulan terakhir\n- [ ] Operasi intrakranial atau intraspinal dalam 3 bulan terakhir\n- [ ] Riwayat perdarahan intrakranial\n- [ ] Gejala atau tanda perdarahan subaraknoid\n- [ ] Keganasan saluran cerna, atau perdarahan saluran cerna dalam 21 hari\n- [ ] Koagulopati: trombosit <100.000/µL, INR >1,7, aPTT >40 detik, atau PT >15 detik\n- [ ] Heparin berat molekul rendah dosis terapi dalam 24 jam\n- [ ] DOAC dalam 48 jam, kecuali tes koagulasi spesifik normal\n- [ ] Sedang mendapat penghambat GP IIb/IIIa\n- [ ] Endokarditis infektif\n- [ ] Diseksi arkus aorta diketahui atau dicurigai\n- [ ] Tumor intrakranial intra-aksial\n- [ ] TD tetap ≥185/110 mmHg setelah upaya penurunan\n\nRelatif:\n\n- [ ] Operasi besar atau trauma berat (bukan kepala) dalam 14 hari\n- [ ] Perdarahan saluran kemih dalam 21 hari\n- [ ] Pungsi arteri di lokasi yang tidak dapat ditekan dalam 7 hari\n- [ ] Pungsi lumbal dalam 7 hari\n- [ ] Infark miokard dalam 3 bulan terakhir\n- [ ] Hamil atau nifas\n- [ ] Kejang saat onset dengan defisit pascaiktal\n- [ ] Gula darah <50 atau >400 mg/dL (koreksi dulu, lalu nilai ulang)\n- [ ] Gejala ringan dan tidak mengganggu, atau membaik cepat\n\nTes koagulasi hanya ditunggu bila ada kecurigaan koagulopati atau pemakaian antikoagulan; pemeriksaan lab rutin tidak boleh menunda trombolisis.\n\n**Tekanan darah, gula, antiplatelet**\n\n- Iskemik yang tidak ditrombolisis: turunkan TD bila >220/110 mmHg.\n- Sebelum trombolisis: TD <185/110 mmHg.\n- Iskemik tanpa trombolisis/trombektomi dan tanpa komorbid: TD tidak perlu diturunkan dalam 48–72 jam pertama.\n- Perdarahan intraserebral: TDS >200 atau MAP >150 → turunkan segera, cek TD tiap 5–15 menit. TDS >180 tanpa tanda TIK naik → turunkan ke 140–160 mmHg. Target TDS 140 mmHg dalam 1 jam aman.\n- Gula darah wajib dicek sebelum trombolisis. <60 mg/dL koreksi segera (Topik 8); >180 mg/dL turunkan.\n- Aspirin 160–325 mg dalam 24–48 jam. Setelah trombolisis, tunda 24 jam.\n\n**Tanda bahaya**\n\n- Penurunan kesadaran, muntah proyektil, nyeri kepala hebat mendadak (curiga perdarahan).\n- Perburukan neurologis selama atau setelah trombolisis: hentikan infus, CT ulang segera.\n- Angioedema orolingual setelah alteplase.\n- Pasien dengan antikoagulan atau gangguan pembekuan.\n\n**Kapan lapor**\n\n- Code stroke diaktifkan → lapor SpN saat itu juga, sebelum CT selesai.\n- Kandidat trombektomi atau RS tanpa kemampuan trombolisis → putuskan rujukan dini.\n- Perdarahan intraserebral → SpN dan bedah saraf.\n\n**Bisikan senior** *(draf — untuk ditulis ulang dr. Dhika)*\n\n- Tanyakan \"kapan terakhir terlihat normal\", bukan \"kapan mulai lemas\". Bangun tidur sudah lemah berarti jamnya adalah saat ia tidur.\n- Catat jam di setiap langkah. Pintu–jarum adalah indikator mutu yang diaudit.\n- Gula darah dulu. Hipoglikemia bisa meniru stroke dengan sempurna.\n\n**Rujukan:** Susilo RI, Suroto NS, Novitasari N. Stroke & Code S Algorithm — \"BE FAST\". Seminar Keperawatan Nasional 2023 (Brain Tumor Indonesia); PNPK Tata Laksana Stroke (KMK HK.01.07/MENKES/304/2026); [kriteria ESO Angels Awards](https://angels-initiative.com/sites/default/files/Angels_Criteria.pdf)."}];
+const META = {1:['Kardiovaskular','#F4A28C'],2:['Respirasi','#9CC4F2'],3:['Kardiovaskular','#F4A28C'],4:['Neurologi','#B9AEF0'],5:['Sirkulasi','#F4A28C'],6:['Neurologi','#B9AEF0'],7:['Infeksi','#F2CC7A'],8:['Metabolik','#F2CC7A'],9:['Trauma','#8FD8C0'],10:['Anak','#9CC4F2'],12:['Neurologi','#B9AEF0']};
+const TOPIC_TOOLS = {1:['dosis-stemi','kontra-stemi'],12:['code-stroke','nihss','kontra-stroke','dosis-stroke']};
+const TOOLS = {
+  'code-stroke':['Code stroke','Timer pintu–jarum, skrining VAN','lil'],
+  'nihss':['Kalkulator NIHSS','15 item, skor langsung','lil'],
+  'kontra-stroke':['Kontraindikasi trombolisis stroke','Checklist sebelum alteplase/TNK','red'],
+  'dosis-stroke':['Dosis trombolitik stroke','Alteplase dan tenecteplase per BB','amb'],
+  'kontra-stemi':['Kontraindikasi fibrinolisis STEMI','PNPK SKA 2026, Tabel 9','red'],
+  'dosis-stemi':['Dosis fibrinolitik STEMI','Tenecteplase, alteplase, streptokinase','amb']
+};
+
+/* ---------- state ---------- */
+const KEY = 'pamong.v1';
+let S = {fav:{}, chk:{}, stamps:{}, nih:{}, van:{w:null,v:false,a:false,n:false}, ci:{}, bb:70, bbS:70, age75:false, sbar:{}, q:'', legal:'aps', shift:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+S.q = '';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl = (s) => esc(s)
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const $ = (id) => document.getElementById(id);
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1600); };
+const copy = (txt) => { try { navigator.clipboard.writeText(txt).then(() => toast('Tersalin'), () => toast('Salin manual dari teks di bawah')); } catch (e) { toast('Salin manual dari teks di bawah'); } };
+
+/* ---------- markdown ---------- */
+function mdRender(src, tn) {
+  const lines = src.split('\n');
+  let html = '', sections = [], i = 0, sid = 0, inWhisper = false, chkN = 0;
+  const closeWhisper = () => { if (inWhisper) { html += '</div>'; inWhisper = false; } };
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (!ln.trim()) { i++; continue; }
+    let m;
+    if ((m = ln.match(/^### (.*)/))) { closeWhisper(); const id = 's' + tn + '-' + (sid++); sections.push([id, m[1]]); html += '<h3 id="' + id + '">' + inl(m[1]) + '</h3>'; i++; continue; }
+    if ((m = ln.match(/^\*\*([^*]+)\*\*\s*(\*\((.*)\)\*)?\s*$/))) {
+      closeWhisper();
+      const title = m[1].replace(/:$/, '');
+      const id = 's' + tn + '-' + (sid++);
+      const low = title.toLowerCase();
+      const cls = low.indexOf('tanda bahaya') === 0 ? 'danger' : low.indexOf('kapan lapor') === 0 ? 'call' : (low.indexOf('5 menit') === 0 || low.indexOf('jam pertama') === 0) ? 'first' : '';
+      if (low.indexOf('bisikan senior') === 0) { html += '<div class="whisper">'; inWhisper = true; }
+      sections.push([id, title.replace(/\s*\(.*\)$/, '')]);
+      html += '<h3 id="' + id + '" class="' + cls + '">' + esc(title) + (m[3] ? ' <em>(' + esc(m[3]) + ')</em>' : '') + '</h3>';
+      i++; continue;
+    }
+    if (ln.startsWith('|')) {
+      closeWhisper();
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith('|')) { if (!/^\|[-| ]+\|$/.test(lines[i])) rows.push(lines[i].slice(1, -1).split('|').map((c) => c.trim())); i++; }
+      html += '<div style="overflow-x:auto"><table><thead><tr>' + rows[0].map((c) => '<th>' + inl(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.slice(1).map((r) => '<tr>' + r.map((c) => '<td>' + inl(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      continue;
+    }
+    if (/^\s*(\d+\.|-) /.test(ln)) {
+      const items = [];
+      while (i < lines.length && lines[i].trim() && (/^\s*(\d+\.|-) /.test(lines[i]) || /^\s{2,}\S/.test(lines[i]))) {
+        const l = lines[i];
+        const mm = l.match(/^(\s*)(\d+\.|-) (\[ \] )?(.*)$/);
+        if (mm) items.push({lvl: Math.floor(mm[1].length / 3), ord: mm[2] !== '-', chk: !!mm[3], text: mm[4]});
+        else if (items.length) items[items.length - 1].text += ' ' + l.trim();
+        i++;
+      }
+      let out = '', stack = [];
+      for (const it of items) {
+        while (stack.length > it.lvl + 1) { out += '</li></' + stack.pop() + '>'; }
+        if (stack.length < it.lvl + 1) { const tag = it.ord ? 'ol' : 'ul'; out += '<' + tag + (it.chk ? ' class="chk"' : '') + '>'; stack.push(tag); }
+        else out += '</li>';
+        if (it.chk) {
+          const k = 't' + tn + '-' + (chkN++);
+          const on = !!S.chk[k];
+          out += '<li><button class="ck' + (on ? ' on' : '') + '" data-act="chk" data-k="' + k + '" aria-pressed="' + on + '"><span class="box">' + (on ? '✕' : '') + '</span><span>' + inl(it.text) + '</span></button>';
+        } else out += '<li>' + inl(it.text);
+      }
+      while (stack.length) out += '</li></' + stack.pop() + '>';
+      html += out; continue;
+    }
+    if (/^\*\*Rujukan/.test(ln)) { closeWhisper(); html += '<p class="refs">' + inl(ln) + '</p>'; i++; continue; }
+    closeWhisper();
+    html += '<p>' + inl(ln) + '</p>'; i++;
+  }
+  closeWhisper();
+  return {html, sections};
+}
+
+/* ---------- static data ---------- */
+const LEGAL = [
+  ['aps', 'Pasien minta pulang (APS)', ['Jelaskan risikonya dengan bahasa awam, termasuk risiko terburuk.', 'Pastikan pasien sadar penuh dan mampu memutuskan.', 'Minta tanda tangan formulir pulang atas permintaan sendiri, dengan saksi.', 'Catat edukasi dan tanda bahaya yang membuat pasien harus kembali.', 'Laporkan ke DPJP atau penanggung jawab jaga.']],
+  ['ic', 'Informed consent dalam kondisi gawat', ['Tindakan penyelamatan nyawa boleh didahulukan bila keluarga tidak ada.', 'Catat alasan kegawatan dan jam tindakan di rekam medis.', 'Jelaskan ke keluarga segera setelah mereka datang.']],
+  ['polisi', 'Pasien kasus polisi atau visum', ['Utamakan pertolongan medis, bukan berkas.', 'Dokumentasikan luka secara rinci: lokasi, ukuran, bentuk.', 'Visum dibuat atas permintaan resmi penyidik; ikuti alur RS.']],
+  ['mati', 'Pasien meninggal di IGD', ['Catat jam dan upaya resusitasi yang dilakukan.', 'Sampaikan kabar ke keluarga di ruang tenang, dengan kalimat yang jelas.', 'Kasus tidak wajar: ikuti alur pelaporan; jangan terbitkan surat kematian terburu-buru.']],
+  ['marah', 'Keluarga pasien marah', ['Tetap tenang, dengarkan dulu, jangan membela diri.', 'Libatkan perawat senior atau penanggung jawab jaga.', 'Catat kejadian secara objektif.']]
+];
+const SHIFT = [['serah', 'Terima serah terima pasien yang masih di IGD'], ['troli', 'Cek troli emergensi dan defibrilator'], ['obat', 'Tahu letak obat emergensi, termasuk trombolitik'], ['konsul', 'Simpan nomor konsulen jaga malam ini'], ['rujuk', 'Tahu alur rujukan dan RS rujukan terdekat (IKP primer, trombektomi)'], ['awasi', 'Tandai pasien yang perlu dicek ulang']];
+const STAMPS = [['door', 'Tiba di IGD (pintu)', null], ['lkw', 'Waktu terakhir normal tercatat', 10], ['doc', 'Dinilai dokter', 15], ['team', 'Tim stroke dihubungi', 15], ['ct', 'CT kepala selesai', 20], ['ctread', 'Hasil CT dibaca', 45], ['needle', 'Bolus trombolitik', 60]];
+const ARM = (sec) => [[0, '0', 'Tidak drift selama ' + sec + ' detik'], [1, '1', 'Drift, tidak sampai menyentuh kasur'], [2, '2', 'Ada usaha melawan gravitasi, jatuh ke kasur'], [3, '3', 'Tidak melawan gravitasi, langsung jatuh'], [4, '4', 'Tidak ada gerakan'], [0, 'UN', 'Tidak dapat diuji (amputasi/fusi sendi), dihitung 0']];
+const NIH = [
+  ['1a', 'Tingkat kesadaran', 'Nilai respons terhadap rangsang', [[0, '0', 'Sadar penuh'], [1, '1', 'Somnolen, bangun dengan rangsang ringan'], [2, '2', 'Stupor, perlu rangsang berulang atau nyeri'], [3, '3', 'Koma, hanya refleks atau tidak respons']]],
+  ['1b', 'Pertanyaan', 'Tanyakan bulan sekarang dan usianya', [[0, '0', 'Keduanya benar'], [1, '1', 'Satu benar'], [2, '2', 'Keduanya salah']]],
+  ['1c', 'Perintah', 'Buka-tutup mata, kepal-buka tangan yang tidak lumpuh', [[0, '0', 'Keduanya dilakukan'], [1, '1', 'Satu dilakukan'], [2, '2', 'Tidak ada yang dilakukan']]],
+  ['2', 'Gerak bola mata', 'Hanya gerak horizontal', [[0, '0', 'Normal'], [1, '1', 'Paresis gaze parsial'], [2, '2', 'Deviasi paksa atau paresis gaze total']]],
+  ['3', 'Lapang pandang', 'Uji konfrontasi keempat kuadran', [[0, '0', 'Tidak ada gangguan'], [1, '1', 'Hemianopia parsial'], [2, '2', 'Hemianopia komplet'], [3, '3', 'Hemianopia bilateral, termasuk buta kortikal']]],
+  ['4', 'Paresis wajah', 'Tunjukkan gigi, angkat alis, pejamkan mata', [[0, '0', 'Normal'], [1, '1', 'Ringan: lipatan nasolabial datar, senyum asimetris'], [2, '2', 'Parsial: lumpuh total atau hampir total wajah bawah'], [3, '3', 'Komplet: lumpuh wajah atas dan bawah']]],
+  ['5a', 'Motorik lengan kiri', 'Lengan 90° (duduk) atau 45° (berbaring), tahan 10 detik', ARM(10)],
+  ['5b', 'Motorik lengan kanan', 'Lengan 90° (duduk) atau 45° (berbaring), tahan 10 detik', ARM(10)],
+  ['6a', 'Motorik tungkai kiri', 'Tungkai 30° sambil berbaring, tahan 5 detik', ARM(5)],
+  ['6b', 'Motorik tungkai kanan', 'Tungkai 30° sambil berbaring, tahan 5 detik', ARM(5)],
+  ['7', 'Ataksia anggota gerak', 'Jari-hidung dan tumit-lutut; nilai hanya bila tidak sebanding dengan kelemahan', [[0, '0', 'Tidak ada'], [1, '1', 'Pada satu anggota gerak'], [2, '2', 'Pada dua anggota gerak']]],
+  ['8', 'Sensorik', 'Rangsang tusuk di wajah, lengan, badan, tungkai', [[0, '0', 'Normal'], [1, '1', 'Gangguan ringan–sedang'], [2, '2', 'Gangguan berat atau total']]],
+  ['9', 'Bahasa', 'Deskripsikan gambar, namai benda, baca kalimat', [[0, '0', 'Normal'], [1, '1', 'Afasia ringan–sedang'], [2, '2', 'Afasia berat'], [3, '3', 'Bisu atau afasia global']]],
+  ['10', 'Disartria', 'Minta membaca atau mengulang kata', [[0, '0', 'Normal'], [1, '1', 'Ringan–sedang, masih dapat dimengerti'], [2, '2', 'Berat, tidak dapat dimengerti atau bisu'], [0, 'UN', 'Terintubasi atau hambatan fisik lain, dihitung 0']]],
+  ['11', 'Ekstinsi dan inatensi', 'Rangsang bilateral simultan, raba dan visual', [[0, '0', 'Tidak ada'], [1, '1', 'Inatensi pada satu modalitas'], [2, '2', 'Hemi-inatensi berat atau lebih dari satu modalitas']]]
+];
+const CI = {
+  stroke: {title: 'Kontraindikasi trombolisis stroke', abs: ['CT: perdarahan intrakranial', 'CT: hipodensitas luas yang sudah jelas', 'Stroke iskemik dalam 3 bulan terakhir', 'Trauma kepala berat dalam 3 bulan terakhir', 'Operasi intrakranial atau intraspinal dalam 3 bulan terakhir', 'Riwayat perdarahan intrakranial', 'Gejala atau tanda perdarahan subaraknoid', 'Keganasan saluran cerna, atau perdarahan saluran cerna dalam 21 hari', 'Koagulopati: trombosit <100.000/µL, INR >1,7, aPTT >40 detik, atau PT >15 detik', 'Heparin berat molekul rendah dosis terapi dalam 24 jam', 'DOAC dalam 48 jam, kecuali tes koagulasi spesifik normal', 'Sedang mendapat penghambat GP IIb/IIIa', 'Endokarditis infektif', 'Diseksi arkus aorta diketahui atau dicurigai', 'Tumor intrakranial intra-aksial', 'TD tetap ≥185/110 mmHg setelah upaya penurunan'], rel: ['Operasi besar atau trauma berat (bukan kepala) dalam 14 hari', 'Perdarahan saluran kemih dalam 21 hari', 'Pungsi arteri di lokasi yang tidak dapat ditekan dalam 7 hari', 'Pungsi lumbal dalam 7 hari', 'Infark miokard dalam 3 bulan terakhir', 'Hamil atau nifas', 'Kejang saat onset dengan defisit pascaiktal', 'Gula darah <50 atau >400 mg/dL (koreksi dulu, lalu nilai ulang)', 'Gejala ringan dan tidak mengganggu, atau membaik cepat'], src: 'Sumber: AHA/ASA 2019. PNPK Stroke 2026 tidak memuat daftar kontraindikasi; ikuti protokol RS dan keputusan SpN. Lab rutin tidak boleh menunda trombolisis.', alt: 'Pertimbangkan trombektomi atau rujuk.'},
+  stemi: {title: 'Kontraindikasi fibrinolisis STEMI', abs: ['Riwayat perdarahan intrakranial, atau stroke yang tidak diketahui penyebabnya', 'Stroke iskemik dalam 6 bulan terakhir', 'Kerusakan SSP, neoplasma SSP, atau malformasi arteriovena', 'Trauma mayor, operasi, atau cedera kepala dalam beberapa bulan terakhir', 'Perdarahan saluran cerna dalam 1 bulan terakhir', 'Gangguan perdarahan (kecuali menstruasi)', 'Diseksi aorta'], rel: ['TIA dalam 6 bulan terakhir', 'Sedang mendapat antikoagulan oral', 'Hamil atau dalam 1 minggu pascapersalinan', 'Hipertensi refrakter: TDS >180 dan/atau TDD >110 mmHg', 'Penyakit hati lanjut', 'Endokarditis infektif', 'Ulkus peptikum aktif', 'Resusitasi lama atau traumatik', 'Pungsi vaskular yang tidak dapat ditekan dalam 24 jam (misal biopsi hati, pungsi lumbal)'], src: 'Sumber: PNPK Tata Laksana SKA 2026 (KMK HK.01.07/MENKES/876/2026), Tabel 9. Streptokinase tidak boleh diulang pada pasien yang pernah mendapatnya.', alt: 'Rujuk untuk IKP primer.'}
+};
+
+/* ---------- views ---------- */
+const nf = (x) => (Math.round(x * 10) / 10).toString().replace('.', ',');
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const hhmm = (t) => { const d = new Date(t); return pad(d.getHours()) + '.' + pad(d.getMinutes()); };
+const back = (to, label) => '<button class="back" data-go="' + to + '">← ' + label + '</button>';
+const toolBtn = (id) => '<button class="cta ' + TOOLS[id][2] + '" data-go="' + id + '"><span>' + esc(TOOLS[id][0]) + '<br><small style="font-weight:600;opacity:.8">' + esc(TOOLS[id][1]) + '</small></span><span aria-hidden="true">›</span></button>';
+const topicRow = (t) => { const m = META[t.n] || ['', '#8FD8C0']; const fav = !!S.fav[t.n]; return '<div style="display:flex;gap:4px;align-items:center"><button class="row" data-go="topik-' + t.n + '" style="margin-bottom:8px"><span class="dot" style="background:' + m[1] + '"></span><span class="t"><b>' + esc(t.title) + '</b><small>Topik ' + t.n + ' · ' + esc(m[0]) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button><button class="star' + (fav ? ' on' : '') + '" data-act="fav" data-n="' + t.n + '" aria-label="' + (fav ? 'Hapus dari favorit' : 'Tandai favorit') + '" aria-pressed="' + fav + '">★</button></div>'; };
+
+function vHome() {
+  const q = S.q.trim().toLowerCase();
+  let list = TOPICS.slice().sort((a, b) => (S.fav[b.n] ? 1 : 0) - (S.fav[a.n] ? 1 : 0) || a.n - b.n);
+  if (q) list = list.filter((t) => (t.title + ' ' + t.md).toLowerCase().indexOf(q) >= 0);
+  const toolHits = q ? Object.keys(TOOLS).filter((k) => (TOOLS[k][0] + ' ' + TOOLS[k][1]).toLowerCase().indexOf(q) >= 0) : [];
+  const h = new Date().getHours(); const night = h >= 19 || h < 7;
+  const salam = h >= 4 && h < 10 ? 'Selamat pagi' : h >= 10 && h < 15 ? 'Selamat siang' : h >= 15 && h < 18 ? 'Selamat sore' : 'Selamat malam';
+  const pesan = 'Tarik napas, kamu pasti bisa. Aku siap bantu.';
+  return '<div class="top"><div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12h6M12 9v6"/></svg></span><span><b>pamong</b><small>senior jaga di saku</small></span></div><span class="pill">' + (night ? 'Jaga malam' : 'Jaga siang') + '</span></div>' +
+    (q ? '' : '<div class="card hello"><small style="color:var(--mut)">' + salam + ', dok · pesan dari senior</small><p>' + pesan + '</p></div>') +
+    '<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B6C9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari keluhan, obat, atau dosis" value="' + esc(S.q) + '" autocomplete="off" aria-label="Cari"></label>' +
+    (q ? (toolHits.length ? '<h2>Alat</h2><div class="tools">' + toolHits.map(toolBtn).join('') + '</div>' : '') + '<h2>Topik (' + list.length + ')</h2>' + (list.length ? list.map(topicRow).join('') : '<p class="lead">Tidak ada topik yang cocok. Coba kata lain, misal "kalium" atau "adrenalin".</p>')
+      : '<h2>Alat cepat</h2><div class="grid g3">' +
+        [['code-stroke', '#B9AEF0'], ['nihss', '#B9AEF0'], ['dosis-stemi', '#F4A28C'], ['kontra-stroke', '#F4A28C'], ['lapor', '#9CC4F2'], ['shift', '#8FD8C0']].map((x) => { const isT = TOOLS[x[0]]; const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Checklist shift'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Lima menit di awal jaga'; return '<button class="tile" data-go="' + x[0] + '"><span class="dot" style="background:' + x[1] + '"></span><b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
+        '</div><h2>Pasien datang dengan…</h2>' + list.map(topicRow).join('') +
+        '<div class="warn" style="margin-top:12px">Versi beta: konten draf yang sedang direview klinis. Bukan pengganti protokol RS dan arahan konsulen.</div>');
+}
+
+function vTopic(n) {
+  const t = TOPICS.find((x) => x.n === n); if (!t) return vHome();
+  const m = META[n] || ['', '#8FD8C0'];
+  const r = mdRender(t.md, n);
+  const tools = (TOPIC_TOOLS[n] || []);
+  return back('beranda', 'Beranda') +
+    '<span class="tag" style="background:' + m[1] + '">Topik ' + n + ' · ' + esc(m[0]) + '</span><h1>' + esc(t.title) + '</h1>' +
+    (tools.length ? '<div class="tools">' + tools.map(toolBtn).join('') + '</div>' : '') +
+    '<div class="chips" role="navigation" aria-label="Bagian topik">' + r.sections.map((s) => '<button class="chip" data-act="jump" data-id="' + s[0] + '">' + esc(s[1]) + '</button>').join('') + '</div>' +
+    '<div class="md">' + r.html + '</div>' +
+    '<button class="cta" data-go="lapor" style="margin-top:16px"><span>Siapkan laporan SBAR</span><span aria-hidden="true">›</span></button>' +
+    '<p class="note">Draf untuk review klinis. Selalu ikuti protokol RS dan arahan konsulen.</p>';
+}
+
+function vTools() {
+  return '<h1>Alat</h1><p class="lead">Kalkulator dan checklist untuk dipakai di samping pasien.</p><h2>Stroke akut</h2><div class="tools">' + ['code-stroke', 'nihss', 'kontra-stroke', 'dosis-stroke'].map(toolBtn).join('') + '</div><h2>STEMI</h2><div class="tools">' + ['dosis-stemi', 'kontra-stemi'].map(toolBtn).join('') + '</div><h2>Lainnya</h2><div class="tools"><button class="cta" data-go="lapor"><span>Lapor konsulen (SBAR)</span><span>›</span></button><button class="cta" data-go="shift"><span>Checklist awal shift</span><span>›</span></button><button class="cta" data-go="lindungi"><span>Lindungi diri: medikolegal</span><span>›</span></button></div>';
+}
+
+function vCodeStroke() {
+  const door = S.stamps.door;
+  const rows = STAMPS.map((d) => {
+    const t = S.stamps[d[0]];
+    const mins = t && door && d[0] !== 'door' ? Math.max(0, Math.round((t - door) / 60000)) : null;
+    const late = mins !== null && d[2] !== null && mins > d[2];
+    return '<button class="stamp' + (t ? (late ? ' late' : ' ok') : '') + '" data-act="stamp" data-k="' + d[0] + '"><span class="l"><b>' + esc(d[1]) + '</b><small>' + (d[2] ? 'target ≤' + d[2] + ' menit' : 'titik nol') + '</small></span><span class="v">' + (t ? hhmm(t) + (mins !== null ? ' · +' + mins + "'" : '') : 'Ketuk saat terjadi') + '</span></button>';
+  }).join('');
+  const w = S.van.w, any = S.van.v || S.van.a || S.van.n, pos = w !== null && w > 0 && any;
+  const vres = w === null ? 'Isi derajat kelemahan lengan dulu.' : w === 0 ? 'Tidak ada kelemahan: VAN negatif. Pasien bingung atau koma tanpa sebab jelas → pikirkan trombus a. basilaris, CTA tetap diperlukan.' : pos ? 'VAN positif: curiga oklusi pembuluh besar. CTA segera, aktifkan tim intervensi atau rujuk untuk trombektomi.' : 'VAN negatif: kelemahan tanpa gangguan visual, afasia, atau neglect.';
+  const sign = (k, t, n) => { const on = !!S.van[k]; return '<button class="ck' + (on ? ' on' : '') + '" data-act="van" data-k="' + k + '" aria-pressed="' + on + '" style="margin-top:6px"><span class="box">' + (on ? '✓' : '') + '</span><span><b>' + t + '</b><br><small style="color:var(--mut)">' + n + '</small></span></button>'; };
+  return back('topik-12', 'Topik stroke') + '<h1>Code stroke</h1><p class="lead">Jangan tunda CT. Evaluasi, lab, dan panggilan tim stroke berjalan bersamaan.</p>' +
+    '<div class="targets"><div><b style="color:var(--mint)">≤15\'</b><span>pintu–dokter</span></div><div><b style="color:var(--amber)">≤20\'</b><span>pintu–CT</span></div><div><b style="color:var(--coral)">≤60\'</b><span>pintu–jarum</span></div></div>' +
+    '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Catat waktu</b><button class="ghost" data-act="resetStamps">Reset</button></div><div style="margin-top:10px">' + rows + '</div><small style="color:var(--dim)">Ketuk lagi untuk menghapus satu waktu.</small></div>' +
+    '<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>Skrining VAN</b><button class="ghost" data-act="resetVan">Reset</button></div><small style="color:var(--mut)">Angkat kedua lengan. Seberapa lemah?</small><div class="seg">' + [['Tidak ada', 0], ['Ringan', 1], ['Sedang', 2], ['Berat', 3]].map((x) => '<button class="' + (w === x[1] ? 'on' : '') + '" data-act="vanw" data-w="' + x[1] + '">' + x[0] + '</button>').join('') + '</div>' +
+    sign('v', 'Visual', 'Defek lapang pandang, diplopia, buta mendadak') + sign('a', 'Afasia', 'Ekspresif atau reseptif; pelo saja tidak dihitung') + sign('n', 'Neglect', 'Deviasi gaze, tidak merasakan rangsang bilateral, mengabaikan satu sisi') +
+    '<span class="verdict' + (pos ? ' pos' : '') + '" style="margin-top:10px">' + vres + '</span></div>' +
+    '<div class="tools" style="margin-top:12px">' + ['nihss', 'kontra-stroke', 'dosis-stroke'].map(toolBtn).join('') + '<button class="cta" data-go="topik-12"><span>Baca alur lengkap Topik 12</span><span>›</span></button></div>' +
+    '<div class="whisper"><b>Bisikan senior.</b> Tanyakan "kapan terakhir terlihat normal", bukan "kapan mulai lemas". Bangun tidur sudah lemah berarti jamnya adalah saat ia tidur.</div>';
+}
+
+function vNihss() {
+  let tot = 0, cnt = 0; const parts = [];
+  const cards = NIH.map((it) => {
+    const sel = S.nih[it[0]];
+    if (sel !== undefined && sel !== null) { tot += it[3][sel][0]; cnt++; parts.push(it[0] + '=' + it[3][sel][1]); }
+    return '<div class="card" style="margin-bottom:10px' + (sel !== undefined && sel !== null ? ';border-color:#4A4380' : '') + '"><b><span style="color:var(--lilac)">' + it[0] + '</span> · ' + esc(it[1]) + '</b><br><small style="color:var(--mut)">' + esc(it[2]) + '</small>' +
+      it[3].map((o, i) => '<button class="opt' + (sel === i ? ' on' : '') + '" data-act="nih" data-k="' + it[0] + '" data-i="' + i + '" aria-pressed="' + (sel === i) + '"><span class="s">' + o[1] + '</span><span>' + esc(o[2]) + '</span></button>').join('') + '</div>';
+  }).join('');
+  const sev = tot === 0 ? 'Tidak ada defisit terukur' : tot <= 4 ? 'Stroke ringan' : tot <= 15 ? 'Stroke sedang' : tot <= 20 ? 'Stroke sedang–berat' : 'Stroke berat';
+  const sum = 'NIHSS ' + tot + ' (' + sev.toLowerCase() + ')' + (cnt === 15 ? '' : ', ' + cnt + '/15 item dinilai') + '. Rincian: ' + (parts.join(', ') || '-') + '.';
+  S._nihSum = sum;
+  return back('code-stroke', 'Code stroke') + '<h1>NIHSS</h1>' +
+    '<div class="score"><div class="card"><span class="big">' + tot + '</span><span><b>' + sev + '</b><br><small style="color:var(--mut)">' + cnt + ' / 15 item dinilai · skor maks 42</small></span></div></div>' +
+    '<div class="warn" style="margin-bottom:12px;background:#1F2E4D;border-color:#33466B;color:#C9C2F5">' + (tot >= 6 ? 'NIHSS ≥6: curiga oklusi pembuluh besar. Pertimbangkan CTA dan nilai trombektomi atau rujuk.' : 'Defisit yang mengganggu tetap indikasi trombolisis, berapa pun skor NIHSS.') + '</div>' + cards +
+    '<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="ghost" data-act="resetNih">Reset</button><button class="cta" data-act="copyNih" style="justify-content:center">Salin ringkasan</button></div><p class="note" style="color:var(--mut)">' + esc(sum) + '</p><p class="note">Nilai apa yang pasien lakukan, bukan yang menurutmu bisa ia lakukan. Jangan mengubah skor item yang sudah dinilai.</p>';
+}
+
+function vKontra(kind) {
+  const c = CI[kind];
+  const row = (k, label) => { const key = kind + '.' + k; const on = !!S.ci[key]; return '<button class="ck' + (on ? ' on' : '') + '" data-act="ci" data-k="' + key + '" aria-pressed="' + on + '" style="margin-top:6px' + (on && k[0] === 'r' ? ';border-color:var(--amber);background:#3A3220' : '') + '"><span class="box"' + (on && k[0] === 'r' ? ' style="background:var(--amber);border-color:var(--amber)"' : '') + '>' + (on ? '✕' : '') + '</span><span>' + esc(label) + '</span></button>'; };
+  const nA = c.abs.filter((x, i) => S.ci[kind + '.a' + i]).length, nR = c.rel.filter((x, i) => S.ci[kind + '.r' + i]).length;
+  const v = nA ? 'Ada ' + nA + ' kontraindikasi absolut: JANGAN berikan trombolitik. ' + c.alt : nR ? 'Ada ' + nR + ' kontraindikasi relatif: timbang risiko dan manfaat, putuskan bersama konsulen, catat alasannya.' : 'Belum ada yang ditandai. Telusuri semua butir sebelum memberi trombolitik.';
+  return back(kind === 'stroke' ? 'code-stroke' : 'topik-1', kind === 'stroke' ? 'Code stroke' : 'Nyeri dada') + '<h1>' + c.title + '</h1><p class="lead">Tandai yang ADA pada pasien. Tanyakan langsung ke pasien atau keluarga, jangan berasumsi.</p>' +
+    '<div class="seg"><button class="' + (kind === 'stroke' ? 'on' : '') + '" data-go="kontra-stroke">Stroke akut</button><button class="' + (kind === 'stemi' ? 'on' : '') + '" data-go="kontra-stemi">STEMI</button></div>' +
+    '<div class="score"><span class="verdict' + (nA ? ' abs' : nR ? ' rel' : '') + '">' + v + '</span></div>' +
+    '<div class="sec" style="color:var(--coral)">ABSOLUT</div>' + c.abs.map((x, i) => row('a' + i, x)).join('') +
+    '<div class="sec" style="color:var(--amber)">RELATIF</div>' + c.rel.map((x, i) => row('r' + i, x)).join('') +
+    '<button class="ghost" data-act="resetCi" data-kind="' + kind + '" style="width:100%;margin-top:14px">Reset checklist ini</button>' +
+    '<div class="tools" style="margin-top:12px">' + toolBtn(kind === 'stroke' ? 'dosis-stroke' : 'dosis-stemi') + '</div><p class="note">' + esc(c.src) + '</p>';
+}
+
+const stepper = (k, label, min, max) => '<div class="stepper" style="margin-top:8px"><button data-act="bb" data-k="' + k + '" data-d="-5" aria-label="Kurangi 5 kg">−5</button><button data-act="bb" data-k="' + k + '" data-d="-1" aria-label="Kurangi 1 kg">−1</button><span class="v"><b>' + S[k] + ' kg</b><small>' + label + '</small></span><button data-act="bb" data-k="' + k + '" data-d="1" aria-label="Tambah 1 kg">+1</button><button data-act="bb" data-k="' + k + '" data-d="5" aria-label="Tambah 5 kg">+5</button></div>';
+
+function vDosisStroke() {
+  const bb = S.bbS, alt = Math.min(0.9 * bb, 90), tnk = Math.min(0.25 * bb, 25);
+  return back('code-stroke', 'Code stroke') + '<h1>Dosis trombolitik stroke</h1><p class="lead">Iskemik akut ≤4,5 jam, tanpa kontraindikasi. Pilih satu obat sesuai ketersediaan.</p>' +
+    '<div class="card">' + stepper('bbS', 'berat badan aktual') +
+    '<div class="dose"><h4>ALTEPLASE 0,9 mg/kg · maks 90 mg</h4><div class="kv"><span>Dosis total</span><b>' + nf(alt) + ' mg</b></div><div class="kv"><span>Bolus 10% IV dalam 1 menit</span><b>' + nf(alt * 0.1) + ' mg</b></div><div class="kv"><span>Sisa, infus 60 menit</span><b>' + nf(alt * 0.9) + ' mg</b></div></div>' +
+    '<div class="dose"><h4>TENECTEPLASE 0,25 mg/kg · maks 25 mg</h4><div class="kv"><span>Bolus IV tunggal</span><b>' + nf(tnk) + ' mg</b></div></div>' +
+    '<p class="note">' + (bb >= 100 ? 'Dosis maksimum tercapai (BB ≥100 kg). ' : '') + 'TD harus <185/110 mmHg sebelum mulai, lalu ≤180/105 mmHg selama 24 jam. Aspirin ditunda 24 jam.</p></div>' +
+    '<div class="tools" style="margin-top:12px">' + toolBtn('kontra-stroke') + '</div><p class="note">Sumber: PNPK Tata Laksana Stroke (KMK HK.01.07/MENKES/304/2026).</p>';
+}
+
+function vDosisStemi() {
+  const bb = S.bb, old = S.age75;
+  const tnkFull = bb < 60 ? 30 : bb < 70 ? 35 : bb < 80 ? 40 : bb < 90 ? 45 : 50;
+  const tnk = old ? tnkFull / 2 : tnkFull;
+  const a2 = Math.min(0.75 * bb, 50), a3 = Math.min(0.5 * bb, 35);
+  return back('topik-1', 'Nyeri dada') + '<h1>Dosis fibrinolitik STEMI</h1><p class="lead">Bila IKP primer tidak bisa dicapai dalam 120 menit: mulai fibrinolisis dalam 30 menit dari kontak medis pertama, onset <12 jam, tanpa kontraindikasi.</p>' +
+    '<div class="card">' + stepper('bb', 'berat badan') +
+    '<div class="seg" style="margin-top:12px"><button class="' + (!old ? 'on' : '') + '" data-act="age" data-v="0">Usia &lt;75 tahun</button><button class="' + (old ? 'on' : '') + '" data-act="age" data-v="1">Usia ≥75 tahun</button></div>' +
+    '<div class="dose"><h4>TENECTEPLASE · bolus IV tunggal</h4><div class="kv"><span>Dosis menurut BB' + (old ? ', dikurangi setengah' : '') + '</span><b style="font-size:18px">' + nf(tnk) + ' mg</b></div><small style="color:var(--dim)">&lt;60 kg 30 mg · 60–&lt;70 kg 35 mg · 70–&lt;80 kg 40 mg · 80–&lt;90 kg 45 mg · ≥90 kg 50 mg. Usia ≥75 tahun: setengah dosis.</small></div>' +
+    '<div class="dose"><h4>ALTEPLASE · total maks 100 mg</h4><div class="kv"><span>Bolus IV</span><b>15 mg</b></div><div class="kv"><span>Lalu 0,75 mg/kg dalam 30 menit (maks 50)</span><b>' + nf(a2) + ' mg</b></div><div class="kv"><span>Lalu 0,5 mg/kg dalam 60 menit (maks 35)</span><b>' + nf(a3) + ' mg</b></div><div class="kv"><span>Total</span><b>' + nf(15 + a2 + a3) + ' mg</b></div></div>' +
+    '<div class="dose"><h4>STREPTOKINASE</h4><div class="kv"><span>Infus IV dalam 30–60 menit</span><b>1,5 juta unit</b></div><small style="color:var(--dim)">Jangan diberikan bila pasien pernah mendapat streptokinase atau anistreplase.</small></div></div>' +
+    '<div class="tools" style="margin-top:12px">' + toolBtn('kontra-stemi') + '</div><p class="note">Sumber: PNPK Tata Laksana SKA 2026 (KMK HK.01.07/MENKES/876/2026), Tabel 10. Pilih satu fibrinolitik sesuai ketersediaan dan protokol RS.</p>';
+}
+
+function vLapor() {
+  const f = [['s', 'S · Situation', 'Saya dr. …, dokter jaga IGD. Melaporkan Tn./Ny. …, usia …, dengan …'], ['b', 'B · Background', 'Riwayat penyakit, obat rutin, alergi, kejadian sebelum datang'], ['a', 'A · Assessment', 'Tanda vital, temuan penting, hasil EKG/lab, terapi yang sudah diberikan, penilaian saya'], ['r', 'R · Recommendation', 'Yang saya minta: arahan terapi, visite, rawat ICU, rujuk…']];
+  return '<h1>Lapor konsulen</h1><p class="lead">Konsulen lebih suka ditelepon dengan laporan yang jelas daripada terlambat tahu. Siapkan EKG, tanda vital terbaru, dan pertanyaanmu.</p>' +
+    f.map((x) => '<div class="field"><label for="sb-' + x[0] + '">' + x[1] + '</label><textarea id="sb-' + x[0] + '" data-sb="' + x[0] + '" placeholder="' + esc(x[2]) + '">' + esc(S.sbar[x[0]] || '') + '</textarea></div>').join('') +
+    '<div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><button class="ghost" data-act="resetSbar">Kosongkan</button><button class="cta" data-act="copySbar" style="justify-content:center">Salin teks laporan</button></div><p class="note">Draf tersimpan di perangkat ini saja. Hindari menulis nama lengkap atau nomor rekam medis pasien.</p>';
+}
+
+function vLegal() {
+  return '<h1>Lindungi diri</h1><p class="lead">Hal-hal yang tidak diajarkan di kuliah, tapi sering membuat dokter jaga baru terseret masalah.</p>' +
+    LEGAL.map((l) => { const open = S.legal === l[0]; return '<div class="acc"><button data-act="legal" data-k="' + l[0] + '" aria-expanded="' + open + '"><span>' + esc(l[1]) + '</span><span style="color:var(--mint);font-size:20px">' + (open ? '−' : '+') + '</span></button>' + (open ? '<ul>' + l[2].map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + '</div>'; }).join('') +
+    '<p class="note">Panduan umum; ikuti kebijakan dan alur hukum RS tempatmu bertugas.</p>';
+}
+
+function vShift() {
+  return back('beranda', 'Beranda') + '<h1>Checklist awal shift</h1><p class="lead">Lima menit di awal shift menyelamatkan banyak kepanikan di jam tiga pagi.</p>' +
+    SHIFT.map((s) => { const on = !!S.shift[s[0]]; return '<button class="ck' + (on ? ' on' : '') + '" data-act="shift" data-k="' + s[0] + '" aria-pressed="' + on + '" style="margin-top:8px;min-height:54px;' + (on ? 'border-color:#2E5A55;background:#16302F' : '') + '"><span class="box" style="' + (on ? 'background:var(--mint);border-color:var(--mint)' : '') + '">' + (on ? '✓' : '') + '</span><span>' + esc(s[1]) + '</span></button>'; }).join('') +
+    '<button class="ghost" data-act="resetShift" style="width:100%;margin-top:14px">Mulai shift baru</button>';
+}
+
+/* ---------- router ---------- */
+function route() { return (location.hash || '').replace('#', '') || 'beranda'; }
+function render(keepScroll) {
+  const r = route();
+  let html;
+  if (r.indexOf('topik-') === 0) html = vTopic(parseInt(r.slice(6), 10));
+  else html = ({beranda: vHome, alat: vTools, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift}[r] || vHome)();
+  const y = window.scrollY;
+  $('app').innerHTML = html;
+  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'alat', lapor: 'lapor', lindungi: 'lindungi'};
+  const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'alat');
+  document.querySelectorAll('nav.bot button').forEach((b) => b.classList.toggle('on', b.dataset.go === active));
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+const go = (to) => { if (route() === to) render(false); else location.hash = to; };
+window.addEventListener('hashchange', () => render(false));
+
+const ACT = {
+  fav: (d) => { S.fav[d.n] = !S.fav[d.n]; },
+  chk: (d) => { S.chk[d.k] = !S.chk[d.k]; },
+  jump: (d) => { const el = $(d.id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); return 'none'; },
+  stamp: (d) => { if (S.stamps[d.k]) delete S.stamps[d.k]; else S.stamps[d.k] = Date.now(); },
+  resetStamps: () => { S.stamps = {}; },
+  van: (d) => { S.van[d.k] = !S.van[d.k]; },
+  vanw: (d) => { S.van.w = parseInt(d.w, 10); },
+  resetVan: () => { S.van = {w: null, v: false, a: false, n: false}; },
+  nih: (d) => { const i = parseInt(d.i, 10); S.nih[d.k] = S.nih[d.k] === i ? null : i; },
+  resetNih: () => { S.nih = {}; },
+  copyNih: () => { copy(S._nihSum || ''); return 'none'; },
+  ci: (d) => { S.ci[d.k] = !S.ci[d.k]; },
+  resetCi: (d) => { Object.keys(S.ci).forEach((k) => { if (k.indexOf(d.kind + '.') === 0) delete S.ci[k]; }); },
+  bb: (d) => { S[d.k] = Math.max(30, Math.min(150, S[d.k] + parseInt(d.d, 10))); },
+  age: (d) => { S.age75 = d.v === '1'; },
+  legal: (d) => { S.legal = S.legal === d.k ? null : d.k; },
+  shift: (d) => { S.shift[d.k] = !S.shift[d.k]; },
+  resetShift: () => { S.shift = {}; },
+  resetSbar: () => { S.sbar = {}; },
+  copySbar: () => { const L = {s: 'S', b: 'B', a: 'A', r: 'R'}; copy(['s', 'b', 'a', 'r'].map((k) => L[k] + ': ' + (S.sbar[k] || '-')).join('\n')); return 'none'; }
+};
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]');
+  if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a || !ACT[a.dataset.act]) return;
+  const res = ACT[a.dataset.act](a.dataset);
+  save();
+  if (res !== 'none') render(true);
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'q') {
+    S.q = e.target.value;
+    const pos = e.target.selectionStart;
+    render(true);
+    const q = $('q'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (err) {} }
+  } else if (e.target.dataset && e.target.dataset.sb) { S.sbar[e.target.dataset.sb] = e.target.value; save(); }
+});
+render(false);
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+}
+</script>
+</body>
+</html>
