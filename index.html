@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0F1A2B">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pamong – senior jaga</title>
-<meta name="description" content="Panduan saku dokter jaga IGD: 11 topik gawat darurat, code stroke, NIHSS, dosis trombolitik, lapor SBAR.">
+<meta name="description" content="Panduan saku dokter jaga IGD: alur tatalaksana, kalkulator transfusi dan elektrolit, code stroke, NIHSS, dosis trombolitik.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pamong – senior jaga di saku">
 <meta property="og:description" content="Tarik napas, kamu pasti bisa. Aku siap bantu. Panduan saku dokter jaga IGD.">
@@ -128,6 +128,28 @@ h2{font-size:17px;margin:22px 0 10px;letter-spacing:-.2px}
 nav.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(688px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 12px 32px rgba(0,0,0,.4);z-index:10}
 nav.bot button{border:0;border-radius:17px;background:none;color:var(--mut);font-size:12px;font-weight:700;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.bot button.on{background:#24345A;color:var(--mint)}
+.flow{display:flex;flex-direction:column;align-items:stretch;margin-top:6px}
+.arr{width:2px;height:16px;background:#3A4F75;margin:0 auto;position:relative}.arr::after{content:'';position:absolute;bottom:-4px;left:-4px;border:5px solid transparent;border-top-color:#3A4F75}
+.fs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fs b{font-size:15px;line-height:1.35}.fs span{font-size:14px;color:#C9D3E1;line-height:1.5}
+.fs.a{background:#2B2230;border-color:#6B3A3A}.fs.a b{color:var(--coral)}
+.fs.e{background:#16302F;border-color:#2E5A55}.fs.e b{color:var(--mint)}
+.fh{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--amber);margin:14px 0 2px;text-align:center}
+.fq{border:1px solid #4A4380;background:#221F3D;border-radius:16px;padding:12px}
+.fqt{font-weight:800;font-size:15px;line-height:1.35;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.dia{color:var(--lilac)}
+.fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.fb.many{grid-template-columns:1fr}
+.br{background:var(--card2);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.45;border-left:3px solid #4A5F82}
+.br b{font-size:12px;letter-spacing:.3px;color:var(--mut)}.br.y{border-left-color:var(--mint)}.br.y b{color:var(--mint)}.br.n{border-left-color:var(--coral)}.br.n b{color:var(--coral)}
+@media(max-width:380px){.fb{grid-template-columns:1fr}}
+.rf{border:0;background:#2A3F63;color:var(--blue);font-size:11px;font-weight:800;border-radius:6px;min-width:22px;height:20px;padding:0 5px;margin-left:4px;vertical-align:2px}
+.ft{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini{border:1px solid #3A4F75;background:#1F2E4D;border-radius:999px;font-size:12.5px;font-weight:700;padding:6px 11px;min-height:36px;color:var(--ink)}
+.reflist{font-size:13.5px;color:var(--mut);padding-left:22px}.reflist li{margin:6px 0}
+.res{background:#1F2E4D;border:1px solid #33466B;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column}
+.big2{font-size:clamp(30px,8vw,40px);font-weight:800;line-height:1.05;color:var(--mint)}.res small{color:var(--mut);font-size:13px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}@media(max-width:420px){.cgrid{grid-template-columns:1fr}}
+.field input,.field select{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 12px;min-height:48px;font-size:16px;width:100%}
+.field label small{color:var(--dim);font-weight:500}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:var(--mint);color:#0F1A2B;font-weight:800;border-radius:14px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -138,7 +160,7 @@ nav.bot button.on{background:#24345A;color:var(--mint)}
 <div class="wrap" id="app" aria-live="polite">Memuat Pamong…</div>
 <nav class="bot" aria-label="Navigasi utama">
 <button data-go="beranda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Beranda</button>
-<button data-go="alat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Alat</button>
+<button data-go="kalkulator"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>Kalkulator</button>
 <button data-go="lapor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Lapor</button>
 <button data-go="lindungi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>Lindungi</button>
 </nav>
@@ -278,15 +300,16 @@ function vHome() {
   let list = TOPICS.slice().sort((a, b) => (S.fav[b.n] ? 1 : 0) - (S.fav[a.n] ? 1 : 0) || a.n - b.n);
   if (q) list = list.filter((t) => (t.title + ' ' + t.md).toLowerCase().indexOf(q) >= 0);
   const toolHits = q ? Object.keys(TOOLS).filter((k) => (TOOLS[k][0] + ' ' + TOOLS[k][1]).toLowerCase().indexOf(q) >= 0) : [];
+  const calcHits = q ? Object.keys(CALCS).filter((k) => (CALCS[k].name + ' ' + CALCS[k].sub + ' ' + CALCS[k].g).toLowerCase().indexOf(q) >= 0) : [];
   const h = new Date().getHours(); const night = h >= 19 || h < 7;
   const salam = h >= 4 && h < 10 ? 'Selamat pagi' : h >= 10 && h < 15 ? 'Selamat siang' : h >= 15 && h < 18 ? 'Selamat sore' : 'Selamat malam';
   const pesan = 'Tarik napas, kamu pasti bisa. Aku siap bantu.';
   return '<div class="top"><div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12h6M12 9v6"/></svg></span><span><b>pamong</b><small>senior jaga di saku</small></span></div><span class="pill">' + (night ? 'Jaga malam' : 'Jaga siang') + '</span></div>' +
     (q ? '' : '<div class="card hello"><small style="color:var(--mut)">' + salam + ', dok · pesan dari senior</small><p>' + pesan + '</p></div>') +
     '<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B6C9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari keluhan, obat, atau dosis" value="' + esc(S.q) + '" autocomplete="off" aria-label="Cari"></label>' +
-    (q ? (toolHits.length ? '<h2>Alat</h2><div class="tools">' + toolHits.map(toolBtn).join('') + '</div>' : '') + '<h2>Topik (' + list.length + ')</h2>' + (list.length ? list.map(topicRow).join('') : '<p class="lead">Tidak ada topik yang cocok. Coba kata lain, misal "kalium" atau "adrenalin".</p>')
+    (q ? (toolHits.length || calcHits.length ? '<h2>Alat dan kalkulator</h2><div class="tools">' + toolHits.map(toolBtn).join('') + calcHits.map((id) => '<button class="cta" data-go="' + id + '"><span>' + esc(CALCS[id].name) + '<br><small style="font-weight:600;opacity:.8">' + esc(CALCS[id].sub) + '</small></span><span>›</span></button>').join('') + '</div>' : '') + '<h2>Topik (' + list.length + ')</h2>' + (list.length ? list.map(topicRow).join('') : '<p class="lead">Tidak ada topik yang cocok. Coba kata lain, misal "kalium" atau "adrenalin".</p>')
       : '<h2>Alat cepat</h2><div class="grid g3">' +
-        [['code-stroke', '#B9AEF0'], ['nihss', '#B9AEF0'], ['dosis-stemi', '#F4A28C'], ['kontra-stroke', '#F4A28C'], ['lapor', '#9CC4F2'], ['shift', '#8FD8C0']].map((x) => { const isT = TOOLS[x[0]]; const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Checklist shift'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Lima menit di awal jaga'; return '<button class="tile" data-go="' + x[0] + '"><span class="dot" style="background:' + x[1] + '"></span><b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
+        [['code-stroke', '#B9AEF0'], ['prc', '#F4A28C'], ['syringe', '#F2CC7A'], ['dosis-stemi', '#F4A28C'], ['lapor', '#9CC4F2'], ['kalkulator', '#8FD8C0']].map((x) => { const isT = TOOLS[x[0]] || (CALCS[x[0]] && [CALCS[x[0]].name, CALCS[x[0]].sub]); const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Semua kalkulator'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Transfusi, elektrolit, anak, dll'; return '<button class="tile" data-go="' + x[0] + '"><span class="dot" style="background:' + x[1] + '"></span><b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
         '</div><h2>Pasien datang dengan…</h2>' + list.map(topicRow).join('') +
         '<div class="warn" style="margin-top:12px">Versi beta: konten draf yang sedang direview klinis. Bukan pengganti protokol RS dan arahan konsulen.</div>');
 }
@@ -298,9 +321,10 @@ function vTopic(n) {
   const tools = (TOPIC_TOOLS[n] || []);
   return back('beranda', 'Beranda') +
     '<span class="tag" style="background:' + m[1] + '">Topik ' + n + ' · ' + esc(m[0]) + '</span><h1>' + esc(t.title) + '</h1>' +
-    (tools.length ? '<div class="tools">' + tools.map(toolBtn).join('') + '</div>' : '') +
+    '<div class="seg"><button class="' + (S.ttab !== 'detail' ? 'on' : '') + '" data-act="ttab" data-v="alur">Alur tatalaksana</button><button class="' + (S.ttab === 'detail' ? 'on' : '') + '" data-act="ttab" data-v="detail">Detail &amp; dosis</button></div>' +
+    (S.ttab === 'detail' ? (tools.length ? '<div class="tools">' + tools.map(toolBtn).join('') + '</div>' : '') +
     '<div class="chips" role="navigation" aria-label="Bagian topik">' + r.sections.map((s) => '<button class="chip" data-act="jump" data-id="' + s[0] + '">' + esc(s[1]) + '</button>').join('') + '</div>' +
-    '<div class="md">' + r.html + '</div>' +
+    '<div class="md">' + r.html + '</div>' : vFlow(n)) +
     '<button class="cta" data-go="lapor" style="margin-top:16px"><span>Siapkan laporan SBAR</span><span aria-hidden="true">›</span></button>' +
     '<p class="note">Draf untuk review klinis. Selalu ikuti protokol RS dan arahan konsulen.</p>';
 }
@@ -406,17 +430,255 @@ function vShift() {
     '<button class="ghost" data-act="resetShift" style="width:100%;margin-top:14px">Mulai shift baru</button>';
 }
 
+/* ---------- references ---------- */
+const REFS = {
+  ska: ['PNPK Tata Laksana SKA 2026 (KMK HK.01.07/MENKES/876/2026)', 'https://kemkes.go.id/app_asset/file_content_download/17871313946a857602a07b55.82527160.pdf'],
+  aha25: ['AHA 2025 Guidelines CPR & ECC: algoritma henti jantung dewasa', 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf'],
+  gina: ['GINA 2025: Global Strategy for Asthma Management', 'https://ginasthma.org/reports/'],
+  gold: ['GOLD 2026 Report: PPOK', 'https://goldcopd.org/'],
+  eschf: ['ESC Heart Failure Guidelines 2021', 'https://academic.oup.com/eurheartj/article/42/36/3599/6358045'],
+  enls: ['ENLS: Approach to the Patient With Coma v6.0', 'https://enls.neurocriticalcare.org/'],
+  perkeni24: ['PERKENI: Pedoman DM Tipe 2 Dewasa 2024, Bab 9.1', 'https://pbperkeni.or.id/wp-content/uploads/2025/08/DMT2-2024-Protected.pdf'],
+  perkeni22: ['PERKENI: Tatalaksana Pasien Hiperglikemia di RS 2022', 'https://pbperkeni.or.id/wp-content/uploads/2023/05/Tatalaksana-Pasien-dengan-Hiperglikemia-di-Rumah-Sakit.pdf'],
+  pnpksepsis: ['PNPK Tata Laksana Sepsis 2017 (KMK HK.01.07/MENKES/342/2017)', 'https://jdih.kemkes.go.id/storage/documents/pdfs/2017kepmenkes342.pdf'],
+  ssc26: ['Surviving Sepsis Campaign 2026', 'https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026'],
+  pnpkepi: ['PNPK Tata Laksana Epilepsi Dewasa 2026 (KMK HK.01.07/MENKES/274/2026), Gambar 5', ''],
+  idaikd: ['IDAI: Rekomendasi Penatalaksanaan Kejang Demam 2016', 'https://www.idai.or.id/professional-resources/pedoman-konsensus/konsensus-penatalaksanaan-kejang-demam'],
+  atls11: ['ATLS 11th edition (American College of Surgeons, 2025)', 'https://www.facs.org/for-medical-professionals/news-publications/news-and-articles/acs-brief/september-16-2025-issue/trauma-care-gets-major-upgrade-with-launch-of-atls-11/'],
+  etat: ['WHO: Paediatric ETAT, updated guideline 2016', 'https://www.who.int/publications/i/item/9789241510219'],
+  sepsisanak: ['PNPK Tata Laksana Sepsis pada Anak', 'https://keslan.kemkes.go.id/unduhan/fileunduhan_1681539780_895283.pdf'],
+  pnpkstroke: ['PNPK Tata Laksana Stroke (KMK HK.01.07/MENKES/304/2026)', 'https://keslan.kemkes.go.id/unduhan/fileunduhan1780387545_996111.pdf'],
+  codes: ['Susilo RI dkk. Stroke & Code S Algorithm "BE FAST". Seminar Keperawatan Nasional 2023', ''],
+  ahaasa19: ['AHA/ASA 2019: Early Management of Acute Ischemic Stroke', 'https://www.ahajournals.org/doi/10.1161/STR.0000000000000211'],
+  transfusi: ['Wahidayat PA. Praktik Transfusi Rasional pada Anak. Prosiding IDAI 2023', 'https://karya.brin.go.id/47794/1/Prosiding_2023_Pustika%20Amalia%20Wahidayat_62-71.pdf'],
+  tc: ['Blood component transfusion: dose and expected rise (PMC)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7152021/table/cetable2'],
+  rch: ['Royal Children’s Hospital: Platelet dose and administration', 'https://www.rch.org.au/bloodtrans/about_blood_products/Platelet_transfusion/'],
+  hypona: ['Adrogué HJ, Madias NE. Hyponatremia. NEJM 2000; batas koreksi: Spasovski dkk. EJE 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/'],
+  hiller: ['Hillier TA dkk. Hyponatremia: evaluating the correction factor for hyperglycemia. Am J Med 1999', 'https://pubmed.ncbi.nlm.nih.gov/10225241/'],
+  holliday: ['Holliday MA, Segar WE. Pediatrics 1957; AAP 2018 cairan rumatan isotonik', 'https://publications.aap.org/pediatrics/article/142/6/e20183083/37511'],
+  gcs: ['Teasdale G, Jennett B. Glasgow Coma Scale. Lancet 1974', 'https://www.glasgowcomascale.org/']
+};
+
+/* ---------- flowcharts ---------- */
+// kinds: s=langkah, q=keputusan (yes/no atau br=[[label,teks]]), a=peringatan, h=judul bagian, e=selesai/lapor
+const FLOW = {
+  1: [
+    {k: 's', t: 'EKG 12 sadapan dalam 10 menit', d: 'Baca segera: ST elevasi atau ekuivalennya. Ulangi bila nyeri berlanjut.', r: ['ska']},
+    {k: 's', t: 'ABC, monitor, tensi kedua lengan', d: 'Akses IV sekaligus troponin, darah lengkap, elektrolit, fungsi ginjal, gula darah. O2 hanya bila SpO2 <90%.', r: ['ska']},
+    {k: 'a', t: 'Sebelum antiplatelet, singkirkan diseksi aorta', d: 'Nyeri merobek ke punggung, beda tensi kedua lengan, defisit neurologis.'},
+    {k: 'q', t: 'ST elevasi atau ekuivalen STEMI?', yes: 'Jalur STEMI di bawah. Jangan menunggu troponin.', no: 'Curiga SKA tanpa ST elevasi: terapi awal, EKG dan troponin serial, lapor setelah stabil.', r: ['ska']},
+    {k: 's', t: 'Terapi awal SKA', d: 'Aspirin 160–320 mg dikunyah. P2Y12: ticagrelor 180 mg, atau clopidogrel 300–600 mg. Nitrat SL bila tidak ada kontraindikasi (hipotensi, infark ventrikel kanan, sildenafil 24 jam/tadalafil 48 jam).', r: ['ska']},
+    {k: 'q', t: 'IKP primer bisa dicapai <120 menit?', yes: 'Aktifkan jejaring STEMI, rujuk untuk IKP primer.', no: 'Onset <12 jam: fibrinolisis dimulai ≤30 menit dari kontak medis pertama.', r: ['ska'], tools: ['kontra-stemi', 'dosis-stemi']},
+    {k: 'e', t: 'Lapor segera', d: 'STEMI, syok, aritmia berbahaya, curiga diseksi aorta.'}
+  ],
+  2: [
+    {k: 's', t: 'Posisi duduk, nilai cepat', d: 'Frekuensi napas, SpO2, kesadaran, kemampuan bicara satu kalimat, otot bantu napas.'},
+    {k: 'a', t: 'Tindakan detik itu juga', d: 'Tension pneumotoraks → dekompresi segera. Anafilaksis → adrenalin IM dulu.'},
+    {k: 's', t: 'Oksigen sesuai target', d: 'Asma: mulai bila SpO2 <92%, target 93–95%. PPOK: target 88–92%. Edema paru: mulai bila SpO2 <90%.', r: ['gina', 'gold', 'eschf']},
+    {k: 'q', t: 'Mengi?', yes: 'Asma/PPOK: salbutamol neb 5 mg tiap 20 menit ×3, ipratropium 0,5 mg; steroid sistemik (prednisolon 40–50 mg; PPOK prednison 40 mg ×5 hari).', no: 'Ronki basah + tensi tinggi: edema paru. Duduk, NIV/CPAP, furosemid 20–40 mg IV, nitrat bila TDS ≥90.', r: ['gina', 'gold', 'eschf']},
+    {k: 'q', t: 'Asma berat tidak membaik?', yes: 'MgSO4 1,2–2 g IV dalam 20 menit; siapkan rawat intensif.', no: 'Evaluasi ulang tiap 20 menit.', r: ['gina']},
+    {k: 's', t: 'PPOK dengan pH ≤7,35 dan PaCO2 ≥45 mmHg', d: 'Mulai NIV. Mengantuk setelah O2 tinggi: curigai CO2 naik.', r: ['gold']},
+    {k: 'e', t: 'Lapor segera', d: 'Tanda gagal napas, butuh NIV atau intubasi, curiga emboli paru atau SKA.'}
+  ],
+  3: [
+    {k: 's', t: 'Tidak respons, napas tidak normal, nadi tak teraba ≤10 detik', d: 'Aktifkan kode biru dan mulai RJP 30:2.', r: ['aha25']},
+    {k: 's', t: 'RJP berkualitas', d: '100–120/menit, kedalaman 5–6 cm, rekoil penuh, ganti kompresor tiap 2 menit. Pasang defibrilator.', r: ['aha25']},
+    {k: 'q', t: 'Irama bisa dikejut (VF/pVT)?', yes: 'Kejut (bifasik 120–200 J, monofasik 360 J), RJP 2 menit. Epinefrin 1 mg setelah kejut ke-2. Amiodaron 300 mg setelah kejut ke-3, lalu 150 mg.', no: 'Asistol/PEA: epinefrin 1 mg secepatnya, ulang tiap 3–5 menit; RJP 2 menit.', r: ['aha25']},
+    {k: 's', t: 'Setiap 2 menit', d: 'Cek irama. Cari 5H 5T. Jalan napas lanjut dengan kapnografi; 1 napas tiap 6 detik.', r: ['aha25']},
+    {k: 'q', t: 'ROSC?', yes: 'Pasca-ROSC: SpO2 92–98%, TDS ≥90/MAP ≥65, EKG 12 sadapan, kontrol suhu 32–37,5 °C.', no: 'Lanjutkan siklus. Keputusan menghentikan RJP bersama ketua tim/konsulen.', r: ['aha25']},
+    {k: 'e', t: 'Kode biru sejak awal', d: 'Delegasikan telepon; jangan tinggalkan resusitasi.'}
+  ],
+  4: [
+    {k: 's', t: 'ABC', d: 'Lindungi servikal bila trauma belum disingkirkan.', r: ['enls']},
+    {k: 'a', t: 'Cek gula darah sebelum apa pun', d: 'Hipoglikemia bisa meniru stroke.'},
+    {k: 'q', t: 'Gula darah <70 mg/dL?', yes: 'Sadar: glukosa 15–20 g oral. Tidak sadar: D10% 150 mL IV dalam 10–15 menit, cek tiap 10–15 menit (Topik 8).', no: 'Lanjut.', r: ['perkeni24']},
+    {k: 'q', t: 'Pupil pinpoint dan napas lambat?', yes: 'Nalokson IV/IM bertahap hingga 0,4 mg, ulangi sesuai respons.', no: 'Lanjut.', r: ['enls']},
+    {k: 's', t: 'GCS, pupil, lateralisasi, kaku kuduk', d: 'Catat waktu terakhir diketahui normal, bukan waktu ditemukan.', r: ['enls'], tools: ['gcs']},
+    {k: 'q', t: 'Defisit fokal mendadak?', yes: 'Code stroke (Topik 12).', no: 'Cari penyebab metabolik, toksik, infeksi; lab dan CT sesuai indikasi.', tools: ['code-stroke']},
+    {k: 'a', t: 'GCS ≤8 atau tak mampu menjaga jalan napas', d: 'Pertimbangkan jalan napas definitif, kecuali penyebab cepat reversibel.'},
+    {k: 'e', t: 'Lapor segera', d: 'Tanda herniasi, stroke dalam jendela reperfusi, perdarahan intrakranial.'}
+  ],
+  5: [
+    {k: 's', t: 'Kenali hipoperfusi', d: 'Akral dingin, gelisah, urin turun, laktat naik. Indeks syok >1.', tools: ['map']},
+    {k: 's', t: 'ABC, O2, 2 akses IV besar', d: 'Darah lengkap, laktat, elektrolit, crossmatch bila perdarahan, kultur bila curiga infeksi. POCUS bila bisa.'},
+    {k: 's', t: 'Uji cairan', d: 'Kristaloid 500 mL dalam 15–30 menit (250 mL bila curiga kardiogenik). Nilai ulang setelah tiap bolus.'},
+    {k: 'q', t: 'Jenis syok?', br: [['Hipovolemik/perdarahan', 'Hentikan sumber, batasi kristaloid, darah lebih awal (Topik 9).'], ['Distributif', 'Sepsis → Topik 7. Anafilaksis → adrenalin 0,5 mg IM, ulang tiap 5 menit.'], ['Kardiogenik', 'Jangan banjiri cairan. Norepinefrin; dobutamin bila perfusi buruk. Konsul kardiologi.'], ['Obstruktif', 'Tension → dekompresi jarum. Tamponade → perikardiosintesis. Emboli paru masif → trombolisis.']], r: ['ssc26', 'atls11', 'eschf']},
+    {k: 'q', t: 'MAP <65 mmHg setelah cairan?', yes: 'Norepinefrin 0,05–0,1 mcg/kg/menit, titrasi; sementara boleh vena perifer besar.', no: 'Pantau; urin ≥0,5 mL/kg/jam.', r: ['ssc26'], tools: ['syringe']},
+    {k: 'e', t: 'Lapor', d: 'Tidak membaik setelah bolus pertama, butuh vasopresor, syok kardiogenik atau obstruktif.'}
+  ],
+  6: [
+    {k: 's', t: 'Menit 0–5: stabilisasi', d: 'Miring, O2, suction, monitor EKG, IV, gula darah. Catat jam mulai kejang.', r: ['pnpkepi']},
+    {k: 'q', t: 'Hamil ≥20 minggu atau nifas?', yes: 'Anggap eklampsia: MgSO4 4 g IV dalam 10 menit (atau 4 g IM di tiap bokong).', no: 'Lanjut lini 1.', r: ['pnpkepi']},
+    {k: 's', t: 'Menit 5–20: lini 1', d: 'Diazepam IV 0,15–0,2 mg/kg (maks 10 mg), ≤5 mg/menit, ulang 1×. Atau midazolam IM 10 mg (>40 kg) / 5 mg (13–40 kg). Bila tak ada: fenobarbital IV 15 mg/kg.', r: ['pnpkepi']},
+    {k: 'q', t: 'Masih kejang?', yes: 'Menit 20–40, lini 2: fenitoin IV 15–18 mg/kg (≤50 mg/menit, maks 1.500 mg), atau valproat oral 40 mg/kg, atau levetiracetam oral 60 mg/kg.', no: 'Cari penyebab; awasi pemulihan kesadaran.', r: ['pnpkepi']},
+    {k: 'q', t: 'Masih kejang setelah lini 2?', yes: 'Menit 40–60, refrakter: anestesi (midazolam/propofol/tiopental), jalan napas definitif, ICU.', no: 'Rawat dan cari etiologi.', r: ['pnpkepi']},
+    {k: 'a', t: 'Kejang demam anak', d: 'Diazepam rektal 5 mg (BB <12 kg) / 10 mg (BB >12 kg), boleh ulang 1× setelah 5 menit. IV 0,2–0,5 mg/kg, maks 10 mg.', r: ['idaikd']},
+    {k: 'e', t: 'Lapor', d: 'Tidak berhenti dengan lini 1, kejang pertama, curiga infeksi SSP atau eklampsia.'}
+  ],
+  7: [
+    {k: 's', t: 'Curiga infeksi + disfungsi organ', d: 'Kesadaran turun, napas ≥22/menit, atau TDS ≤100 mmHg.', r: ['pnpksepsis']},
+    {k: 's', t: 'Kultur darah, lalu antibiotik', d: 'Antibiotik spektrum luas IV segera setelah diagnosis; jangan tunggu hasil lab. Ikuti PPAB dan peta kuman RS.', r: ['pnpksepsis']},
+    {k: 's', t: 'Laktat', d: '≥4 mmol/L = hipoperfusi berat.', r: ['pnpksepsis']},
+    {k: 's', t: 'Fluid challenge', d: 'Kristaloid (NaCl 0,9% atau RL) 1.000 mL dalam 30 menit, atau koloid 300–500 mL. Pantau edema paru.', r: ['pnpksepsis']},
+    {k: 'q', t: 'MAP <65 mmHg setelah cairan?', yes: 'Norepinefrin (vena sentral; dopamin alternatif). Epinefrin bila tak respons. Vasopresin 0,03 U/menit hanya tambahan.', no: 'Target 6 jam: MAP ≥65, urin ≥0,5 mL/kg/jam, CVP 8–12, ScvO2 ≥70%.', r: ['pnpksepsis'], tools: ['syringe']},
+    {k: 'q', t: 'Tidak respons cairan dan vasopresor?', yes: 'Hidrokortison IV, maks 300 mg/hari.', no: 'Cari dan kendalikan sumber infeksi.', r: ['pnpksepsis']},
+    {k: 'e', t: 'Syok sepsis', d: 'Lapor konsulen dan ICU segera.'}
+  ],
+  8: [
+    {k: 'h', t: 'Hipoglikemia (GD <70 mg/dL)'},
+    {k: 'q', t: 'Pasien sadar?', yes: 'Glukosa 15–20 g oral. Cek 15 menit, ulang bila <70.', no: 'D10% 150 mL IV 10–15 menit, cek tiap 10–15 menit; lalu D10% 100 mL/jam. Glukagon 1 mg IM bila IV sulit.', r: ['perkeni24']},
+    {k: 'a', t: 'Sulfonilurea atau insulin kerja panjang', d: 'Bisa berulang 24–36 jam; pantau 24–72 jam.', r: ['perkeni24']},
+    {k: 'h', t: 'KAD / SHH'},
+    {k: 's', t: 'Cairan lebih dulu', d: 'Syok: NaCl 0,9% 1–2 L di jam pertama. SHH: cairan sebelum insulin.', r: ['perkeni22'], tools: ['osm', 'ag', 'naglu']},
+    {k: 'q', t: 'Kadar kalium?', br: [['<3 mEq/L', 'Tunda insulin. KCl 20–30 mEq/jam sampai ≥3,5.'], ['3–4,5 mEq/L', 'KCl 20–30 mEq per liter cairan.'], ['≥5,2 mEq/L', 'Mulai insulin tanpa KCl; cek tiap 2–4 jam.']], r: ['perkeni22']},
+    {k: 's', t: 'Insulin reguler IV', d: 'Bolus 0,1 U/kg, infus 0,05–0,1 U/kg/jam. Target turun 50–75 mg/dL/jam.', r: ['perkeni22']},
+    {k: 's', t: 'Lanjutan', d: 'KAD: GD 200–250 → D5% dan insulin 1–2 U/jam. Bikarbonat hanya bila pH <6,9.', r: ['perkeni22']},
+    {k: 'e', t: 'Rawat inap', d: 'Semua KAD/SHH dilaporkan ke Sp.PD; HCU bila pH <7,0, K <2,5, atau kesadaran turun.'}
+  ],
+  9: [
+    {k: 's', t: 'x: perdarahan masif', d: 'Tekan langsung, tourniquet, packing. Pelvis tidak stabil → pelvic binder.', r: ['atls11']},
+    {k: 's', t: 'A: jalan napas', d: 'Dengan restriksi gerak servikal.', r: ['atls11']},
+    {k: 'q', t: 'B: tension pneumotoraks?', yes: 'Dekompresi jarum ICS 4–5 aksilaris anterior/media, lalu WSD.', no: 'Luka terbuka toraks → kasa tiga sisi. Lanjut C.', r: ['atls11']},
+    {k: 's', t: 'C: sirkulasi', d: '2 IV besar, crossmatch. Kristaloid hanya jembatan; darah lebih awal, transfusi masif 1:1:1 bila ada.', r: ['atls11'], tools: ['prc']},
+    {k: 'q', t: 'Cedera ≤3 jam dengan perdarahan bermakna?', yes: 'Asam traneksamat 1 g IV dalam 10 menit, lalu 1 g dalam 8 jam.', no: 'TXA tidak diberikan setelah 3 jam.', r: ['atls11']},
+    {k: 'q', t: 'Cedera kepala atau medula spinalis?', yes: 'Pertahankan TDS ≥100–110 mmHg.', no: 'Hipotensi permisif TDS 80–90 sampai perdarahan terkontrol.', r: ['atls11']},
+    {k: 's', t: 'D dan E', d: 'GCS, pupil, gula darah. Buka pakaian, cegah hipotermia. eFAST, foto toraks dan pelvis.', r: ['atls11'], tools: ['gcs']},
+    {k: 'e', t: 'Tidak stabil → bedah segera', d: 'Rujuk dini bila RS tak mampu; jangan tunda rujukan demi CT.'}
+  ],
+  10: [
+    {k: 's', t: 'Segitiga penilaian pediatrik', d: 'Tampilan, usaha napas, sirkulasi kulit. Timbang atau perkirakan BB: (usia + 4) × 2 kg.', tools: ['anak']},
+    {k: 'a', t: 'Tanda gawat', d: 'Obstruksi napas, distres berat, sianosis, syok, koma, kejang, dehidrasi berat.', r: ['etat']},
+    {k: 'q', t: 'Syok?', br: [['Tanpa gizi buruk', 'RL/NaCl 0,9% 10–20 mL/kg, nilai ulang tiap bolus; stop bila ronki atau hati membesar.'], ['Gizi buruk', '15 mL/kg dalam 1 jam (RL + D5%), pantau ketat.'], ['Perdarahan', 'Darah 20 mL/kg.']], r: ['etat']},
+    {k: 'q', t: 'GD <45 mg/dL (<54 pada gizi buruk)?', yes: 'D10% 5 mL/kg IV, cek ulang 30 menit.', no: 'Lanjut.', r: ['etat']},
+    {k: 'q', t: 'Dehidrasi berat?', yes: 'Rencana C, RL 100 mL/kg. <12 bulan: 30 mL/kg dalam 1 jam, lalu 70 mL/kg dalam 5 jam. ≥12 bulan: 30 mL/kg dalam 30 menit, lalu 70 mL/kg dalam 2,5 jam.', no: 'Cairan rumatan sesuai BB.', r: ['etat'], tools: ['rumatan']},
+    {k: 's', t: 'Curiga sepsis', d: 'Antibiotik IV dalam 1 jam.', r: ['sepsisanak']},
+    {k: 'e', t: 'Tanda gawat → SpA segera', d: 'Bradikardia pada anak sakit = tanda menjelang henti.'}
+  ],
+  12: [
+    {k: 's', t: 'BE-FAST positif', d: 'Cek GDS di brankar; harus >50 mg/dL.', r: ['codes']},
+    {k: 's', t: 'Waktu terakhir normal', d: 'Tercatat ≤10 menit; dokter menilai ≤15 menit.', r: ['codes']},
+    {k: 'q', t: 'Terakhir normal <24 jam?', yes: 'Aktifkan code stroke; hubungi tim stroke ≤15 menit.', no: 'Bukan code stroke; konsul neurologi.', r: ['codes'], tools: ['code-stroke']},
+    {k: 's', t: 'Langsung CT, jangan tunda', d: 'CT ≤20 menit. Lab dan EKG bersamaan; lab rutin tidak boleh menunda trombolisis.', r: ['pnpkstroke']},
+    {k: 'q', t: 'Perdarahan?', yes: 'Jalur PIS, konsul bedah saraf. TDS >180 → turunkan ke 140–160; TDS 140 dalam 1 jam aman.', no: 'Stroke iskemik, lanjut ke bawah.', r: ['pnpkstroke']},
+    {k: 'q', t: 'Iskemik ≤4,5 jam, defisit mengganggu, tanpa kontraindikasi?', yes: 'Trombolisis: alteplase 0,9 mg/kg (maks 90) atau tenecteplase 0,25 mg/kg (maks 25). TD harus <185/110. Pintu–jarum ≤60 menit.', no: '>4,5 jam hanya dengan pencitraan lanjut (perfusi/MRI).', r: ['pnpkstroke', 'ahaasa19'], tools: ['kontra-stroke', 'dosis-stroke']},
+    {k: 'q', t: 'VAN positif dan/atau NIHSS ≥6?', yes: 'CTA → trombektomi (≤24 jam dengan kriteria) atau rujuk.', no: 'Rawat di unit stroke.', r: ['pnpkstroke', 'codes'], tools: ['nihss']},
+    {k: 'e', t: 'Setelah trombolisis', d: 'TD ≤180/105 selama 24 jam; aspirin ditunda 24 jam.'}
+  ]
+};
+
+function vFlow(n) {
+  const f = FLOW[n]; if (!f) return '<p class="lead">Alur untuk topik ini sedang disusun.</p>';
+  const used = [];
+  const refTag = (r) => (r || []).map((k) => { if (used.indexOf(k) < 0) used.push(k); return '<button class="rf" data-act="jump" data-id="ref-' + n + '-' + k + '">' + (used.indexOf(k) + 1) + '</button>'; }).join('');
+  const tl = (b) => (b.tools || []).map((id) => '<button class="mini" data-go="' + id + '">' + esc(toolName(id)) + ' ›</button>').join('');
+  const html = f.map((b) => {
+    if (b.k === 'h') return '<div class="fh">' + esc(b.t) + '</div>';
+    const refs = refTag(b.r);
+    if (b.k === 'q') {
+      const brs = b.br || [['Ya', b.yes], ['Tidak', b.no]];
+      return '<div class="fq"><div class="fqt"><span class="dia" aria-hidden="true">◆</span>' + esc(b.t) + refs + '</div><div class="fb' + (brs.length > 2 ? ' many' : '') + '">' + brs.map((x, i) => '<div class="br ' + (brs.length === 2 ? (i === 0 ? 'y' : 'n') : '') + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>' + (b.tools ? '<div class="ft">' + tl(b) + '</div>' : '') + '</div>';
+    }
+    return '<div class="fs ' + b.k + '"><b>' + esc(b.t) + refs + '</b>' + (b.d ? '<span>' + esc(b.d) + '</span>' : '') + (b.tools ? '<div class="ft">' + tl(b) + '</div>' : '') + '</div>';
+  }).join('<div class="arr" aria-hidden="true"></div>');
+  const refList = used.map((k, i) => { const r = REFS[k]; return '<li id="ref-' + n + '-' + k + '">' + (r[1] ? '<a href="' + r[1] + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a>' : esc(r[0])) + '</li>'; }).join('');
+  return '<div class="flow">' + html + '</div>' + (used.length ? '<h2>Rujukan alur</h2><ol class="reflist">' + refList + '</ol>' : '');
+}
+
+/* ---------- calculators ---------- */
+const num = (v) => { const x = parseFloat(String(v === undefined ? '' : v).replace(',', '.')); return isFinite(x) ? x : NaN; };
+const f1 = (x, d) => isFinite(x) ? (Math.round(x * Math.pow(10, d === undefined ? 1 : d)) / Math.pow(10, d === undefined ? 1 : d)).toLocaleString('id-ID') : '–';
+const CALCS = {
+  prc: {g: 'Transfusi', name: 'Kebutuhan PRC / koreksi Hb', sub: 'Volume darah dari target Hb', in: [['bb', 'Berat badan', 'kg', 60], ['hb', 'Hb sekarang', 'g/dL', 6], ['tg', 'Hb target', 'g/dL', 10], ['f', 'Komponen', [['4', 'PRC (faktor 4)'], ['6', 'Whole blood (faktor 6)']], '4'], ['kt', 'Volume per kantong', 'mL', 200]],
+    calc: (v) => { const d = v.tg - v.hb, vol = d * v.bb * v.f; return {main: [f1(vol, 0) + ' mL', 'volume ' + (v.f == 6 ? 'whole blood' : 'PRC')], rows: [['Kenaikan Hb yang dituju', f1(d) + ' g/dL'], ['Perkiraan jumlah kantong', '≈ ' + f1(vol / v.kt, 1) + ' kantong'], ['Lama pemberian per kantong', '≤4 jam']], warn: d <= 0 ? 'Hb target harus lebih tinggi dari Hb sekarang.' : ''}; },
+    note: 'Rumus: ΔHb × BB × 4 (PRC) atau × 6 (whole blood). Pada anak sering juga 10–15 mL/kg. Volume kantong PMI bervariasi; cek label.', r: ['transfusi']},
+  tc: {g: 'Transfusi', name: 'Koreksi trombosit', sub: 'Dosis TC dan perkiraan kenaikan', in: [['bb', 'Berat badan', 'kg', 60], ['pl', 'Trombosit sekarang', '/µL', 15000], ['j', 'Jenis', [['wb', 'TC dari darah donor (random)'], ['ap', 'TC apheresis']], 'wb']],
+    calc: (v) => { if (v.j === 'ap') { const ml = Math.min(10 * v.bb, 250); return {main: [v.bb >= 25 ? '1 unit' : f1(ml, 0) + ' mL', 'apheresis (10 mL/kg, dewasa 1 unit)'], rows: [['Perkiraan kenaikan', '20.000–40.000/µL (dewasa 70 kg)'], ['Perkiraan trombosit setelah', f1(v.pl + 20000, 0) + '–' + f1(v.pl + 40000, 0) + '/µL']]}; } const u = Math.max(1, Math.round(v.bb / 10)); const uu = v.bb >= 40 ? '4–6 unit' : u + ' unit'; return {main: [uu, 'TC random (1 unit/10 kgBB)'], rows: [['Perkiraan kenaikan per dosis', '25.000–50.000/µL'], ['Perkiraan trombosit setelah', f1(v.pl + 25000, 0) + '–' + f1(v.pl + 50000, 0) + '/µL']]}; },
+    note: 'Cek trombosit 1 jam dan 24 jam setelah transfusi. Kenaikan lebih rendah pada sepsis, demam, splenomegali, atau refrakter imun.', r: ['tc', 'rch']},
+  na: {g: 'Elektrolit', name: 'Koreksi natrium (hiponatremia)', sub: 'Adrogué–Madias per 1 L cairan', in: [['na', 'Na serum', 'mEq/L', 118], ['bb', 'Berat badan', 'kg', 60], ['tbw', 'Kelompok', [['0.6', 'Pria dewasa / anak (0,6)'], ['0.5', 'Wanita dewasa / pria lansia (0,5)'], ['0.45', 'Wanita lansia (0,45)']], '0.6'], ['inf', 'Cairan', [['513', 'NaCl 3% (513)'], ['154', 'NaCl 0,9% (154)'], ['130', 'Ringer laktat (130)'], ['77', 'NaCl 0,45% (77)']], '513'], ['tg', 'Target kenaikan 24 jam', 'mEq/L', 8]],
+    calc: (v) => { const tbw = v.bb * v.tbw, d = (v.inf - v.na) / (tbw + 1), L = v.tg / d; return {main: [f1(d) + ' mEq/L', 'perkiraan kenaikan Na per 1 L cairan'], rows: [['Total cairan tubuh', f1(tbw) + ' L'], ['Volume untuk naik ' + f1(v.tg, 0) + ' mEq/L', d > 0 ? f1(L * 1000, 0) + ' mL' : '–'], ['Laju bila dibagi 24 jam', d > 0 ? f1(L * 1000 / 24, 0) + ' mL/jam' : '–']], warn: (v.tg > 10 ? 'Melebihi batas aman: maksimal 10 mEq/L per 24 jam. ' : '') + (d <= 0 ? 'Cairan ini tidak akan menaikkan Na.' : '')}; },
+    note: 'Batas: kenaikan 4–8 mEq/L per 24 jam, maksimal 10 (4–6 bila risiko ODS: alkoholisme, malnutrisi, hipokalemia, penyakit hati, Na ≤105). Rumus sering meremehkan kenaikan sebenarnya: cek Na tiap 2–4 jam. Gejala berat (kejang, koma): bolus NaCl 3% sesuai protokol dan konsultasi.', r: ['hypona']},
+  naglu: {g: 'Elektrolit', name: 'Natrium terkoreksi glukosa', sub: 'Untuk hiperglikemia, KAD, SHH', in: [['na', 'Na serum', 'mEq/L', 130], ['gd', 'Gula darah', 'mg/dL', 600]],
+    calc: (v) => { const k = v.na + 1.6 * (v.gd - 100) / 100, h = v.na + 2.4 * (v.gd - 100) / 100; return {main: [f1(h) + ' mEq/L', 'Na terkoreksi (Hillier, faktor 2,4)'], rows: [['Dengan faktor Katz 1,6', f1(k) + ' mEq/L']]}; },
+    note: 'Faktor 2,4 lebih akurat bila GD >400 mg/dL. Na terkoreksi dipakai untuk memilih NaCl 0,9% atau 0,45% (PERKENI: ganti ke 0,45% bila Na ≥140).', r: ['hiller', 'perkeni22']},
+  ag: {g: 'Elektrolit', name: 'Anion gap', sub: 'Dengan koreksi albumin', in: [['na', 'Na', 'mEq/L', 135], ['cl', 'Cl', 'mEq/L', 100], ['hco', 'HCO3', 'mEq/L', 10], ['alb', 'Albumin', 'g/dL', 4]],
+    calc: (v) => { const a = v.na - (v.cl + v.hco), c = a + 2.5 * (4 - v.alb); return {main: [f1(c) + ' mEq/L', 'anion gap terkoreksi albumin'], rows: [['Anion gap tanpa koreksi', f1(a) + ' mEq/L'], ['Interpretasi', c > 12 ? 'Meningkat: KAD, laktat, uremia, toksin' : 'Normal (8–12)']]}; },
+    note: 'AG = Na − (Cl + HCO3). Koreksi: + 2,5 × (4 − albumin). PERKENI: KAD dianggap teratasi bila AG ≤12.', r: ['perkeni22']},
+  osm: {g: 'Elektrolit', name: 'Osmolalitas serum', sub: 'Untuk SHH', in: [['na', 'Na', 'mEq/L', 140], ['gd', 'Gula darah', 'mg/dL', 700], ['ur', 'Ureum', 'mg/dL', 60]],
+    calc: (v) => { const bun = v.ur / 2.14, o = 2 * v.na + v.gd / 18 + bun / 2.8, e = 2 * v.na + v.gd / 18; return {main: [f1(o, 0) + ' mOsm/kg', 'osmolalitas terhitung'], rows: [['Osmolalitas efektif', f1(e, 0) + ' mOsm/kg'], ['BUN (ureum ÷ 2,14)', f1(bun) + ' mg/dL'], ['Interpretasi', e > 320 ? 'Sesuai SHH (>320)' : 'Belum memenuhi SHH']]}; },
+    note: 'Osm = 2 × Na + GD/18 + BUN/2,8. Lab Indonesia umumnya melaporkan ureum; BUN = ureum ÷ 2,14.', r: ['perkeni22']},
+  ca: {g: 'Elektrolit', name: 'Kalsium terkoreksi albumin', sub: 'Hipokalsemia semu', in: [['ca', 'Kalsium total', 'mg/dL', 7.5], ['alb', 'Albumin', 'g/dL', 2.5]],
+    calc: (v) => { const c = v.ca + 0.8 * (4 - v.alb); return {main: [f1(c) + ' mg/dL', 'kalsium terkoreksi'], rows: [['Interpretasi', c < 8.5 ? 'Rendah' : c > 10.5 ? 'Tinggi' : 'Normal (8,5–10,5)']]}; },
+    note: 'Ca terkoreksi = Ca + 0,8 × (4 − albumin). Bila tersedia, kalsium ion lebih akurat.', r: []},
+  gcs: {g: 'Neurologi', name: 'Glasgow Coma Scale', sub: 'E + V + M', in: [['e', 'Mata (E)', [['4', '4 · Spontan'], ['3', '3 · Dengan suara'], ['2', '2 · Dengan nyeri'], ['1', '1 · Tidak ada']], '4'], ['v', 'Verbal (V)', [['5', '5 · Orientasi baik'], ['4', '4 · Bingung'], ['3', '3 · Kata tidak tepat'], ['2', '2 · Suara tak bermakna'], ['1', '1 · Tidak ada'], ['T', 'T · Terintubasi']], '5'], ['m', 'Motorik (M)', [['6', '6 · Mengikuti perintah'], ['5', '5 · Melokalisasi nyeri'], ['4', '4 · Menarik dari nyeri'], ['3', '3 · Fleksi abnormal'], ['2', '2 · Ekstensi'], ['1', '1 · Tidak ada']], '6']],
+    calc: (v, raw) => { const t = raw.v === 'T'; const s = v.e + (t ? 0 : v.v) + v.m; return {main: [t ? s + 'T' : String(s), 'E' + raw.e + 'V' + raw.v + 'M' + raw.m], rows: [['Kategori', s <= 8 ? 'Berat (≤8): pertimbangkan jalan napas definitif' : s <= 12 ? 'Sedang (9–12)' : 'Ringan (13–15)']]}; },
+    note: 'Laporkan komponennya (mis. E2V3M5), bukan hanya total.', r: ['gcs']},
+  map: {g: 'Hemodinamik', name: 'MAP dan indeks syok', sub: 'Dari tensi dan nadi', in: [['s', 'TDS', 'mmHg', 90], ['d', 'TDD', 'mmHg', 60], ['hr', 'Nadi', 'x/menit', 110]],
+    calc: (v) => { const m = (v.s + 2 * v.d) / 3, si = v.hr / v.s; return {main: [f1(m, 0) + ' mmHg', 'MAP'], rows: [['Indeks syok', f1(si, 2) + (si > 1 ? ' · waspada syok' : si >= 0.9 ? ' · batas atas' : ' · normal')]], warn: m < 65 ? 'MAP <65 mmHg.' : ''}; },
+    note: 'MAP = (TDS + 2 × TDD) / 3. Indeks syok = nadi / TDS; >1 menandakan hipoperfusi walau tensi tampak normal.', r: []},
+  syringe: {g: 'Hemodinamik', name: 'Syringe pump obat vasoaktif', sub: 'mcg/kg/menit → mL/jam', in: [['ob', 'Obat', [['ne', 'Norepinefrin'], ['epi', 'Epinefrin'], ['dob', 'Dobutamin'], ['dop', 'Dopamin']], 'ne'], ['dose', 'Dosis', 'mcg/kg/menit', 0.05], ['bb', 'Berat badan', 'kg', 60], ['mg', 'Jumlah obat', 'mg', 4], ['ml', 'Volume total', 'mL', 50]],
+    calc: (v) => { const c = v.mg * 1000 / v.ml, r = v.dose * v.bb * 60 / c; return {main: [f1(r, 1) + ' mL/jam', 'laju syringe pump'], rows: [['Konsentrasi', f1(c, 1) + ' mcg/mL'], ['Dosis per menit', f1(v.dose * v.bb, 2) + ' mcg/menit']]}; },
+    note: 'Contoh umum: norepinefrin 4 mg dalam 50 mL; dobutamin 250 mg dalam 50 mL. Ikuti protokol pengenceran dan obat RS. Titrasi menurut MAP.', r: ['ssc26']},
+  tetes: {g: 'Hemodinamik', name: 'Tetesan infus', sub: 'Tetes per menit dan mL/jam', in: [['vol', 'Volume', 'mL', 500], ['jam', 'Durasi', 'jam', 8], ['fk', 'Faktor tetes', [['20', 'Makro 20 tetes/mL'], ['15', 'Set darah 15 tetes/mL'], ['60', 'Mikro 60 tetes/mL']], '20']],
+    calc: (v) => { const t = v.vol * v.fk / (v.jam * 60); return {main: [f1(t, 0) + ' tpm', 'tetes per menit'], rows: [['Laju', f1(v.vol / v.jam, 0) + ' mL/jam']]}; },
+    note: 'tpm = volume × faktor tetes / (jam × 60). Cek faktor tetes pada kemasan set infus.', r: []},
+  rumatan: {g: 'Anak', name: 'Cairan rumatan anak', sub: 'Holliday–Segar (4-2-1)', in: [['bb', 'Berat badan', 'kg', 15]],
+    calc: (v) => { const b = v.bb, d = b <= 10 ? 100 * b : b <= 20 ? 1000 + 50 * (b - 10) : 1500 + 20 * (b - 20), h = b <= 10 ? 4 * b : b <= 20 ? 40 + 2 * (b - 10) : 60 + (b - 20); return {main: [f1(h, 0) + ' mL/jam', 'cairan rumatan'], rows: [['Per 24 jam', f1(d, 0) + ' mL'], ['Tetes mikro (60 tetes/mL)', f1(h, 0) + ' tpm']]}; },
+    note: '100 mL/kg untuk 10 kg pertama, 50 mL/kg untuk 10 kg kedua, 20 mL/kg selebihnya per hari. Gunakan cairan isotonik dengan dekstrosa; kurangi pada gagal jantung, ginjal, atau SIADH.', r: ['holliday']},
+  anak: {g: 'Anak', name: 'BB anak dan dosis darurat', sub: 'Perkiraan BB dan dosis cepat', in: [['u', 'Usia', 'tahun', 4], ['bb', 'BB aktual (isi 0 bila belum ditimbang)', 'kg', 0]],
+    calc: (v) => { const est = (v.u + 4) * 2, b = v.bb > 0 ? v.bb : est; return {main: [f1(b, 1) + ' kg', v.bb > 0 ? 'BB aktual' : 'perkiraan BB ((usia + 4) × 2)'], rows: [['Epinefrin henti jantung 0,01 mg/kg', f1(Math.min(0.01 * b, 1), 2) + ' mg = ' + f1(Math.min(0.1 * b, 10), 1) + ' mL (0,1 mg/mL)'], ['Defibrilasi', f1(2 * b, 0) + ' J, lalu ' + f1(4 * b, 0) + ' J'], ['Bolus cairan 10–20 mL/kg', f1(10 * b, 0) + '–' + f1(20 * b, 0) + ' mL'], ['D10% 5 mL/kg', f1(5 * b, 0) + ' mL'], ['Adrenalin IM anafilaksis 0,01 mg/kg', f1(Math.min(0.01 * b, 0.5), 2) + ' mg (1 mg/mL)'], ['Diazepam rektal (kejang demam)', b < 12 ? '5 mg' : '10 mg']], warn: (v.u < 1 || v.u > 10) && !(v.bb > 0) ? 'Rumus perkiraan BB hanya untuk usia 1–10 tahun; timbang anak.' : ''}; },
+    note: 'Perkiraan BB tidak akurat pada gizi buruk atau obesitas; timbang bila memungkinkan. Dosis mengikuti Topik 10 dan AHA PALS.', r: ['etat', 'idaikd']}
+};
+const OLD_TOOLS = ['code-stroke', 'nihss', 'kontra-stroke', 'dosis-stroke', 'kontra-stemi', 'dosis-stemi'];
+function toolName(id) { return TOOLS[id] ? TOOLS[id][0] : CALCS[id] ? CALCS[id].name : id; }
+S.cv = S.cv || {};
+function calcVals(id) {
+  const c = CALCS[id]; const raw = Object.assign({}, S.cv[id] || {}); const v = {};
+  c.in.forEach((x) => { if (raw[x[0]] === undefined) raw[x[0]] = String(x[3]); v[x[0]] = Array.isArray(x[2]) ? (isFinite(num(raw[x[0]])) ? num(raw[x[0]]) : raw[x[0]]) : num(raw[x[0]]); });
+  return {v, raw};
+}
+function calcOut(id) {
+  const c = CALCS[id]; const {v, raw} = calcVals(id);
+  const bad = c.in.some((x) => !Array.isArray(x[2]) && !isFinite(v[x[0]]));
+  if (bad) return '<div class="res"><span class="big2">–</span><small>Lengkapi semua isian</small></div>';
+  const o = c.calc(v, raw);
+  return '<div class="res"><span class="big2">' + esc(o.main[0]) + '</span><small>' + esc(o.main[1]) + '</small></div>' + (o.warn ? '<div class="verdict abs" style="margin-top:8px">' + esc(o.warn) + '</div>' : '') + '<div class="dose">' + o.rows.map((r) => '<div class="kv"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>';
+}
+function vCalc(id) {
+  const c = CALCS[id]; const {raw} = calcVals(id);
+  const fields = c.in.map((x) => {
+    const fid = 'cf-' + id + '-' + x[0];
+    if (Array.isArray(x[2])) return '<div class="field"><label for="' + fid + '">' + esc(x[1]) + '</label><select id="' + fid + '" data-cid="' + id + '" data-cf="' + x[0] + '">' + x[2].map((o) => '<option value="' + o[0] + '"' + (String(raw[x[0]]) === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></div>';
+    return '<div class="field"><label for="' + fid + '">' + esc(x[1]) + ' <small>(' + esc(x[2]) + ')</small></label><input id="' + fid + '" type="text" inputmode="decimal" data-cid="' + id + '" data-cf="' + x[0] + '" value="' + esc(raw[x[0]]) + '"></div>';
+  }).join('');
+  const refs = (c.r || []).map((k) => '<li>' + (REFS[k][1] ? '<a href="' + REFS[k][1] + '" target="_blank" rel="noopener">' + esc(REFS[k][0]) + '</a>' : esc(REFS[k][0])) + '</li>').join('');
+  return back('kalkulator', 'Kalkulator') + '<span class="tag" style="background:var(--blue)">' + esc(c.g) + '</span><h1>' + esc(c.name) + '</h1>' +
+    '<div class="score"><div id="cout">' + calcOut(id) + '</div></div>' +
+    '<div class="card"><div class="cgrid">' + fields + '</div></div>' +
+    '<p class="note" style="color:var(--mut)">' + esc(c.note) + '</p>' + (refs ? '<h2>Rujukan</h2><ol class="reflist">' + refs + '</ol>' : '') +
+    '<p class="note">Kalkulator membantu hitung cepat; keputusan klinis tetap pada dokter dan protokol RS.</p>';
+}
+function vKalk() {
+  const groups = {};
+  Object.keys(CALCS).forEach((k) => { (groups[CALCS[k].g] = groups[CALCS[k].g] || []).push(k); });
+  const card = (id, name, sub) => '<button class="row" data-go="' + id + '"><span class="t"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
+  return '<h1>Kalkulator</h1><p class="lead">Hitung cepat di samping pasien. Setiap kalkulator mencantumkan rumus dan rujukannya.</p>' +
+    Object.keys(groups).map((g) => '<h2>' + esc(g) + '</h2>' + groups[g].map((id) => card(id, CALCS[id].name, CALCS[id].sub)).join('')).join('') +
+    '<h2>Stroke dan STEMI</h2>' + OLD_TOOLS.map((id) => card(id, TOOLS[id][0], TOOLS[id][1])).join('') +
+    '<h2>Lainnya</h2>' + card('lapor', 'Lapor konsulen (SBAR)', 'Template laporan') + card('shift', 'Checklist awal shift', 'Lima menit di awal jaga') + card('lindungi', 'Lindungi diri', 'Medikolegal IGD');
+}
+
 /* ---------- router ---------- */
 function route() { return (location.hash || '').replace('#', '') || 'beranda'; }
 function render(keepScroll) {
   const r = route();
   let html;
   if (r.indexOf('topik-') === 0) html = vTopic(parseInt(r.slice(6), 10));
-  else html = ({beranda: vHome, alat: vTools, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift}[r] || vHome)();
+  else if (CALCS[r]) html = vCalc(r);
+  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift}[r] || vHome)();
   const y = window.scrollY;
   $('app').innerHTML = html;
-  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'alat', lapor: 'lapor', lindungi: 'lindungi'};
-  const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'alat');
+  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi'};
+  const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'kalkulator');
   document.querySelectorAll('nav.bot button').forEach((b) => b.classList.toggle('on', b.dataset.go === active));
   window.scrollTo(0, keepScroll ? y : 0);
 }
@@ -425,6 +687,7 @@ window.addEventListener('hashchange', () => render(false));
 
 const ACT = {
   fav: (d) => { S.fav[d.n] = !S.fav[d.n]; },
+  ttab: (d) => { S.ttab = d.v; },
   chk: (d) => { S.chk[d.k] = !S.chk[d.k]; },
   jump: (d) => { const el = $(d.id); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); return 'none'; },
   stamp: (d) => { if (S.stamps[d.k]) delete S.stamps[d.k]; else S.stamps[d.k] = Date.now(); },
@@ -461,7 +724,10 @@ document.addEventListener('input', (e) => {
     render(true);
     const q = $('q'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (err) {} }
   } else if (e.target.dataset && e.target.dataset.sb) { S.sbar[e.target.dataset.sb] = e.target.value; save(); }
+  else if (e.target.dataset && e.target.dataset.cid) { calcInput(e.target); }
 });
+function calcInput(el) { const id = el.dataset.cid; S.cv[id] = S.cv[id] || {}; S.cv[id][el.dataset.cf] = el.value; save(); const o = $('cout'); if (o) o.innerHTML = calcOut(id); }
+document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT' && e.target.dataset.cid) calcInput(e.target); });
 render(false);
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 }
