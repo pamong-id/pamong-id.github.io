@@ -155,6 +155,12 @@ button.go{border:0;background:#1F2E4D;border-radius:999px;padding:6px 11px;color
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}@media(max-width:420px){.cgrid{grid-template-columns:1fr}}
 .field input,.field select{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 12px;min-height:48px;font-size:16px;width:100%}
 .field label small{color:var(--dim);font-weight:500}
+.ico{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.ico svg{width:58%;height:58%}
+.tile .ico{width:44px;height:44px}
+.thead{display:flex;gap:14px;align-items:center;margin:4px 0 8px}.thead h1{margin:6px 0 0}
+.cico{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(15,26,43,.14)}.cico svg{width:20px;height:20px}
+.cta.red .cico{background:rgba(244,162,140,.15);color:var(--coral)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:var(--mint);color:#0F1A2B;font-weight:800;border-radius:14px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -292,13 +298,43 @@ const CI = {
   stemi: {title: 'Kontraindikasi fibrinolisis STEMI', abs: ['Riwayat perdarahan intrakranial, atau stroke yang tidak diketahui penyebabnya', 'Stroke iskemik dalam 6 bulan terakhir', 'Kerusakan SSP, neoplasma SSP, atau malformasi arteriovena', 'Trauma mayor, operasi, atau cedera kepala dalam beberapa bulan terakhir', 'Perdarahan saluran cerna dalam 1 bulan terakhir', 'Gangguan perdarahan (kecuali menstruasi)', 'Diseksi aorta'], rel: ['TIA dalam 6 bulan terakhir', 'Sedang mendapat antikoagulan oral', 'Hamil atau dalam 1 minggu pascapersalinan', 'Hipertensi refrakter: TDS >180 dan/atau TDD >110 mmHg', 'Penyakit hati lanjut', 'Endokarditis infektif', 'Ulkus peptikum aktif', 'Resusitasi lama atau traumatik', 'Pungsi vaskular yang tidak dapat ditekan dalam 24 jam (misal biopsi hati, pungsi lumbal)'], src: 'Sumber: PNPK Tata Laksana SKA 2026 (KMK HK.01.07/MENKES/876/2026), Tabel 9. Streptokinase tidak boleh diulang pada pasien yang pernah mendapatnya.', alt: 'Rujuk untuk IKP primer.'}
 };
 
+
+/* ---------- icons (garis 24px) ---------- */
+const IC = {
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M4.5 12h3l1.5-2.5 2 5 1.5-2.5h7"/>',
+  lungs: '<path d="M12 4v7"/><path d="M12 11c-.8 1.4-2.2 2.2-3.5 2.5M12 11c.8 1.4 2.2 2.2 3.5 2.5"/><path d="M8.5 7.5C5.4 8.6 4 12.4 4 16.2 4 18.3 5 19.5 6.8 19.5c1.9 0 2.7-1.2 2.7-3V9"/><path d="M15.5 7.5c3.1 1.1 4.5 4.9 4.5 8.7 0 2.1-1 3.3-2.8 3.3-1.9 0-2.7-1.2-2.7-3V9"/>',
+  pulse: '<path d="M3 12h4l2.2-6 4.3 12 2.3-6H21"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><path d="M4 4l16 16"/>',
+  drop: '<path d="M12 3.5s6 6.6 6 10.8a6 6 0 0 1-12 0C6 10.1 12 3.5 12 3.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  bolt: '<path d="M13.5 2.5 5 13.5h6.5L10.5 21.5 19 10.5h-6.5z"/>',
+  thermo: '<path d="M14 14.2V5a2 2 0 0 0-4 0v9.2a4 4 0 1 0 4 0z"/><path d="M12 9v7"/><path d="M17.5 5.5h2M17.5 9h2"/>',
+  glucose: '<rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M9.5 6.5h5"/><path d="M12 10.5s-2.3 2.5-2.3 3.9a2.3 2.3 0 0 0 4.6 0c0-1.4-2.3-3.9-2.3-3.9z"/>',
+  bandage: '<path d="M4.2 13.8 13.8 4.2a3 3 0 0 1 4.2 0l1.8 1.8a3 3 0 0 1 0 4.2l-9.6 9.6a3 3 0 0 1-4.2 0L4.2 18a3 3 0 0 1 0-4.2z"/><path d="M10 10h.01M14 14h.01M10 14h.01M14 10h.01"/>',
+  child: '<circle cx="12" cy="5.5" r="2.5"/><path d="M7 11l5-2 5 2M12 9v6M9 21l3-6 3 6"/>',
+  brain: '<path d="M9.5 4A3 3 0 0 0 6.6 7 3 3 0 0 0 4.5 12a3 3 0 0 0 2 4.8A3 3 0 0 0 9.5 20H12V4z"/><path d="M14.5 4a3 3 0 0 1 2.9 3 3 3 0 0 1 2.1 5 3 3 0 0 1-2 4.8 3 3 0 0 1-3 3.2H12"/><path d="M12 8h-2M12 13H9.5M14.5 11H17"/>',
+  syringe: '<path d="M18.5 2.5l3 3M17 4l3 3"/><path d="M18.5 5.5 9 15l-3.5 1 1-3.5L16 3z"/><path d="M12 8l2 2M9.5 10.5l2 2"/><path d="M6.5 15.5 3 19"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  clipboard: '<rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/>',
+  bag: '<path d="M7 3.5h10v11a5 5 0 0 1-10 0z"/><path d="M12 19.5V22"/><path d="M10 8h4M10 11h4"/>',
+  pump: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h6M16 10v4"/><path d="M8 17v3M16 17v3"/>',
+  flask: '<path d="M9.5 3h5M10.5 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5.5-10V3"/><path d="M7.5 15h9"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  check: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  shield: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/>',
+  grid: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>'
+};
+const TOPIC_ICON = {1: 'heart', 2: 'lungs', 3: 'pulse', 4: 'eye', 5: 'drop', 6: 'bolt', 7: 'thermo', 8: 'glucose', 9: 'bandage', 10: 'child', 12: 'brain', 13: 'syringe'};
+const TOOL_ICON = {'code-stroke': 'clock', nihss: 'clipboard', 'kontra-stroke': 'check', 'kontra-stemi': 'check', 'dosis-stroke': 'syringe', 'dosis-stemi': 'syringe', prc: 'bag', tc: 'bag', na: 'flask', naglu: 'flask', ag: 'flask', osm: 'flask', ca: 'flask', gcs: 'eye', map: 'pulse', syringe: 'pump', tetes: 'drop', rumatan: 'drop', anak: 'child', adrenalin: 'syringe', lapor: 'phone', shift: 'check', lindungi: 'shield', kalkulator: 'grid'};
+const ico = (name, col, size) => '<span class="ico" style="--c:' + col + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IC[name] || IC.grid) + '</svg></span>';
+function toolColor(id) { const t = {'code-stroke': '#B9AEF0', nihss: '#B9AEF0', 'kontra-stroke': '#F4A28C', 'kontra-stemi': '#F4A28C', 'dosis-stroke': '#F2CC7A', 'dosis-stemi': '#F2CC7A', lapor: '#9CC4F2', shift: '#8FD8C0', lindungi: '#8FD8C0', kalkulator: '#8FD8C0'}; if (t[id]) return t[id]; const g = (typeof CALCS !== 'undefined' && CALCS[id]) ? CALCS[id].g : ''; return ({Transfusi: '#F4A28C', Elektrolit: '#F2CC7A', Neurologi: '#B9AEF0', Hemodinamik: '#9CC4F2', Anak: '#8FD8C0', Darurat: '#F4A28C'})[g] || '#8FD8C0'; }
+
 /* ---------- views ---------- */
 const nf = (x) => (Math.round(x * 10) / 10).toString().replace('.', ',');
 const pad = (n) => (n < 10 ? '0' : '') + n;
 const hhmm = (t) => { const d = new Date(t); return pad(d.getHours()) + '.' + pad(d.getMinutes()); };
 const back = (to, label) => '<button class="back" data-go="' + to + '">← ' + label + '</button>';
-const toolBtn = (id) => '<button class="cta ' + TOOLS[id][2] + '" data-go="' + id + '"><span>' + esc(TOOLS[id][0]) + '<br><small style="font-weight:600;opacity:.8">' + esc(TOOLS[id][1]) + '</small></span><span aria-hidden="true">›</span></button>';
-const topicRow = (t) => { const m = META[t.n] || ['', '#8FD8C0']; const fav = !!S.fav[t.n]; return '<div style="display:flex;gap:4px;align-items:center"><button class="row" data-go="topik-' + t.n + '" style="margin-bottom:8px"><span class="dot" style="background:' + m[1] + '"></span><span class="t"><b>' + esc(t.title) + '</b><small>Topik ' + t.n + ' · ' + esc(m[0]) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button><button class="star' + (fav ? ' on' : '') + '" data-act="fav" data-n="' + t.n + '" aria-label="' + (fav ? 'Hapus dari favorit' : 'Tandai favorit') + '" aria-pressed="' + fav + '">★</button></div>'; };
+const toolBtn = (id) => '<button class="cta ' + TOOLS[id][2] + '" data-go="' + id + '"><span style="display:flex;gap:12px;align-items:center"><span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + IC[TOOL_ICON[id]] + '</svg></span><span>' + esc(TOOLS[id][0]) + '<br><small style="font-weight:600;opacity:.8">' + esc(TOOLS[id][1]) + '</small></span></span><span aria-hidden="true">›</span></button>';
+const topicRow = (t) => { const m = META[t.n] || ['', '#8FD8C0']; const fav = !!S.fav[t.n]; return '<div style="display:flex;gap:4px;align-items:center"><button class="row" data-go="topik-' + t.n + '" style="margin-bottom:8px">' + ico(TOPIC_ICON[t.n], m[1]) + '<span class="t"><b>' + esc(t.title) + '</b><small>Topik ' + t.n + ' · ' + esc(m[0]) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button><button class="star' + (fav ? ' on' : '') + '" data-act="fav" data-n="' + t.n + '" aria-label="' + (fav ? 'Hapus dari favorit' : 'Tandai favorit') + '" aria-pressed="' + fav + '">★</button></div>'; };
 
 function vHome() {
   const q = S.q.trim().toLowerCase();
@@ -314,7 +350,7 @@ function vHome() {
     '<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9B6C9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari keluhan, obat, atau dosis" value="' + esc(S.q) + '" autocomplete="off" aria-label="Cari"></label>' +
     (q ? (toolHits.length || calcHits.length ? '<h2>Alat dan kalkulator</h2><div class="tools">' + toolHits.map(toolBtn).join('') + calcHits.map((id) => '<button class="cta" data-go="' + id + '"><span>' + esc(CALCS[id].name) + '<br><small style="font-weight:600;opacity:.8">' + esc(CALCS[id].sub) + '</small></span><span>›</span></button>').join('') + '</div>' : '') + '<h2>Topik (' + list.length + ')</h2>' + (list.length ? list.map(topicRow).join('') : '<p class="lead">Tidak ada topik yang cocok. Coba kata lain, misal "kalium" atau "adrenalin".</p>')
       : '<h2>Alat cepat</h2><div class="grid g3">' +
-        [['code-stroke', '#B9AEF0'], ['prc', '#F4A28C'], ['syringe', '#F2CC7A'], ['dosis-stemi', '#F4A28C'], ['lapor', '#9CC4F2'], ['kalkulator', '#8FD8C0']].map((x) => { const isT = TOOLS[x[0]] || (CALCS[x[0]] && [CALCS[x[0]].name, CALCS[x[0]].sub]); const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Semua kalkulator'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Transfusi, elektrolit, anak, dll'; return '<button class="tile" data-go="' + x[0] + '"><span class="dot" style="background:' + x[1] + '"></span><b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
+        [['code-stroke', '#B9AEF0'], ['prc', '#F4A28C'], ['syringe', '#F2CC7A'], ['dosis-stemi', '#F4A28C'], ['lapor', '#9CC4F2'], ['kalkulator', '#8FD8C0']].map((x) => { const isT = TOOLS[x[0]] || (CALCS[x[0]] && [CALCS[x[0]].name, CALCS[x[0]].sub]); const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Semua kalkulator'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Transfusi, elektrolit, anak, dll'; return '<button class="tile" data-go="' + x[0] + '">' + ico(TOOL_ICON[x[0]], x[1]) + '<b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
         '</div><h2>Pasien datang dengan…</h2>' + list.map(topicRow).join('') +
         '<div class="warn" style="margin-top:12px">Versi beta: konten draf yang sedang direview klinis. Bukan pengganti protokol RS dan arahan konsulen.</div>');
 }
@@ -325,7 +361,7 @@ function vTopic(n) {
   const r = mdRender(t.md, n);
   const tools = (TOPIC_TOOLS[n] || []);
   return back('beranda', 'Beranda') +
-    '<span class="tag" style="background:' + m[1] + '">Topik ' + n + ' · ' + esc(m[0]) + '</span><h1>' + esc(t.title) + '</h1>' +
+    '<div class="thead">' + ico(TOPIC_ICON[n], m[1], 54) + '<div><span class="tag" style="background:' + m[1] + '">Topik ' + n + ' · ' + esc(m[0]) + '</span><h1>' + esc(t.title) + '</h1></div></div>' +
     '<div class="seg"><button class="' + (S.ttab !== 'detail' ? 'on' : '') + '" data-act="ttab" data-v="alur">Alur tatalaksana</button><button class="' + (S.ttab === 'detail' ? 'on' : '') + '" data-act="ttab" data-v="detail">Detail &amp; dosis</button></div>' +
     (S.ttab === 'detail' ? (tools.length ? '<div class="tools">' + tools.map(toolBtn).join('') + '</div>' : '') +
     '<div class="chips" role="navigation" aria-label="Bagian topik">' + r.sections.map((s) => '<button class="chip" data-act="jump" data-id="' + s[0] + '">' + esc(s[1]) + '</button>').join('') + '</div>' +
@@ -733,7 +769,7 @@ function vCalc(id) {
 function vKalk() {
   const groups = {};
   Object.keys(CALCS).forEach((k) => { (groups[CALCS[k].g] = groups[CALCS[k].g] || []).push(k); });
-  const card = (id, name, sub) => '<button class="row" data-go="' + id + '"><span class="t"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
+  const card = (id, name, sub) => '<button class="row" data-go="' + id + '">' + ico(TOOL_ICON[id], toolColor(id)) + '<span class="t"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
   return '<h1>Kalkulator</h1><p class="lead">Hitung cepat di samping pasien. Setiap kalkulator mencantumkan rumus dan rujukannya.</p>' +
     Object.keys(groups).map((g) => '<h2>' + esc(g) + '</h2>' + groups[g].map((id) => card(id, CALCS[id].name, CALCS[id].sub)).join('')).join('') +
     '<h2>Stroke dan STEMI</h2>' + OLD_TOOLS.map((id) => card(id, TOOLS[id][0], TOOLS[id][1])).join('') +
