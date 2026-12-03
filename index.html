@@ -172,6 +172,11 @@ button.go{border:0;background:var(--soft);border-radius:999px;padding:6px 11px;c
 .thm{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;min-height:40px;display:grid;place-items:center;color:var(--mut)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:var(--mint);color:var(--onacc);font-weight:800;border-radius:14px;padding:10px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
+.fq2{margin-bottom:12px}.fq2>b{display:block;font-size:15px;line-height:1.4}.fq2>small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.req{color:var(--coral)}
+.scl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.scl.n11{grid-template-columns:repeat(6,minmax(0,1fr))}
+.scl button{border:1px solid var(--line);border-radius:12px;background:var(--card2);min-height:46px;font-weight:800;font-size:15px}
+.scl button.on{background:var(--lilac);border-color:var(--lilac);color:var(--onacc)}
+.sclx{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:4px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
@@ -201,7 +206,7 @@ const TOOLS = {
 
 /* ---------- state ---------- */
 const KEY = 'pamong.v1';
-let S = {fav:{}, chk:{}, stamps:{}, nih:{}, van:{w:null,v:false,a:false,n:false}, ci:{}, bb:70, bbS:70, age75:false, sbar:{}, q:'', legal:'aps', shift:{}};
+let S = {fav:{}, chk:{}, stamps:{}, nih:{}, van:{w:null,v:false,a:false,n:false}, ci:{}, bb:70, bbS:70, age75:false, sbar:{}, q:'', legal:'aps', shift:{}, fb:{}, fbQ:[], fbDone:0};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 S.q = '';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -330,10 +335,11 @@ const IC = {
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
   check: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
   shield: '<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/>',
+  chat: '<path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   grid: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/>'
 };
 const TOPIC_ICON = {1: 'heart', 2: 'lungs', 3: 'pulse', 4: 'eye', 5: 'drop', 6: 'bolt', 7: 'thermo', 8: 'glucose', 9: 'bandage', 10: 'child', 12: 'brain', 13: 'syringe'};
-const TOOL_ICON = {'code-stroke': 'clock', nihss: 'clipboard', 'kontra-stroke': 'check', 'kontra-stemi': 'check', 'dosis-stroke': 'syringe', 'dosis-stemi': 'syringe', prc: 'bag', tc: 'bag', na: 'flask', naglu: 'flask', ag: 'flask', osm: 'flask', ca: 'flask', gcs: 'eye', map: 'pulse', syringe: 'pump', tetes: 'drop', rumatan: 'drop', anak: 'child', adrenalin: 'syringe', lapor: 'phone', shift: 'check', lindungi: 'shield', kalkulator: 'grid'};
+const TOOL_ICON = {masukan: 'chat', 'code-stroke': 'clock', nihss: 'clipboard', 'kontra-stroke': 'check', 'kontra-stemi': 'check', 'dosis-stroke': 'syringe', 'dosis-stemi': 'syringe', prc: 'bag', tc: 'bag', na: 'flask', naglu: 'flask', ag: 'flask', osm: 'flask', ca: 'flask', gcs: 'eye', map: 'pulse', syringe: 'pump', tetes: 'drop', rumatan: 'drop', anak: 'child', adrenalin: 'syringe', lapor: 'phone', shift: 'check', lindungi: 'shield', kalkulator: 'grid'};
 const ico = (name, col, size) => '<span class="ico" style="--c:' + col + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IC[name] || IC.grid) + '</svg></span>';
 function toolColor(id) { return /^kontra/.test(id) ? 'var(--amber)' : 'var(--brand)'; }
 
@@ -363,6 +369,7 @@ function vHome() {
       : '<h2>Alat cepat</h2><div class="grid g3">' +
         [['code-stroke', 'var(--lilac)'], ['prc', 'var(--coral)'], ['syringe', 'var(--amber)'], ['dosis-stemi', 'var(--coral)'], ['lapor', 'var(--blue)'], ['kalkulator', 'var(--mint)']].map((x) => { const isT = TOOLS[x[0]] || (CALCS[x[0]] && [CALCS[x[0]].name, CALCS[x[0]].sub]); const nm = isT ? isT[0] : x[0] === 'lapor' ? 'Lapor konsulen' : 'Semua kalkulator'; const sub = isT ? isT[1] : x[0] === 'lapor' ? 'Template SBAR' : 'Transfusi, elektrolit, anak, dll'; return '<button class="tile" data-go="' + x[0] + '">' + ico(TOOL_ICON[x[0]], toolColor(x[0])) + '<b>' + esc(nm) + '</b><span>' + esc(sub) + '</span></button>'; }).join('') +
         '</div><h2>Pasien datang dengan…</h2>' + list.map(topicRow).join('') +
+        (S.fbDone ? '' : '<button class="row" data-go="masukan" style="margin-top:14px">' + ico('chat', 'var(--lilac)') + '<span class="t"><b>Gimana jaga bareng kakak?</b><small>Masukan beta · sekitar 3 menit</small></span><span aria-hidden="true" style="color:var(--dim)">›</span></button>') +
         '<div class="warn" style="margin-top:12px">Versi beta: konten draf yang sedang direview klinis. Bukan pengganti protokol RS dan arahan konsulen.</div>');
 }
 
@@ -784,8 +791,75 @@ function vKalk() {
   return '<h1>Kalkulator</h1><p class="lead">Hitung cepat di samping pasien. Setiap kalkulator mencantumkan rumus dan rujukannya.</p>' +
     Object.keys(groups).map((g) => '<h2>' + esc(g) + '</h2>' + groups[g].map((id) => card(id, CALCS[id].name, CALCS[id].sub)).join('')).join('') +
     '<h2>Stroke dan STEMI</h2>' + OLD_TOOLS.map((id) => card(id, TOOLS[id][0], TOOLS[id][1])).join('') +
-    '<h2>Lainnya</h2>' + card('lapor', 'Lapor konsulen (SBAR)', 'Template laporan') + card('shift', 'Checklist awal shift', 'Lima menit di awal jaga') + card('lindungi', 'Lindungi diri', 'Medikolegal IGD');
+    '<h2>Lainnya</h2>' + card('lapor', 'Lapor konsulen (SBAR)', 'Template laporan') + card('shift', 'Checklist awal shift', 'Lima menit di awal jaga') + card('lindungi', 'Lindungi diri', 'Medikolegal IGD') + card('masukan', 'Beri masukan beta', 'Bantu kakak jadi lebih baik');
 }
+
+/* ---------- masukan beta (exit form) ---------- */
+// Isi dengan URL Web App dari Google Apps Script (lihat feedback-apps-script.gs). Kosong = jawaban disimpan dulu di perangkat.
+const FB_URL = '';
+const APP_VER = 'beta-v13';
+const FB = {
+  status: ['Status kamu sekarang', ['Dokter internsip', 'Dokter IGD, jaga <1 tahun', 'Dokter IGD, jaga >1 tahun', 'Lainnya']],
+  tempat: ['Paling sering jaga di', ['RS tipe C/D', 'RS tipe B/A', 'Puskesmas', 'Lainnya']],
+  frek: ['Selama beta, berapa kali kamu buka Pamong saat sedang jaga?', ['Tidak pernah', '1–3 kali', '4–10 kali', 'Lebih dari 10 kali']],
+  harga: ['Kalau Pamong berbayar, harga per bulan yang menurutmu wajar', ['< Rp25 ribu', 'Rp25–50 ribu', 'Rp50–100 ribu', '> Rp100 ribu', 'Aku tidak akan bayar']],
+  rs: ['Kamu mau RS/wahana tempatmu menyediakan Pamong untuk semua dokter jaga baru?', ['Ya', 'Tidak', 'Tidak tahu']]
+};
+const FB_KASUS = ['Nyeri dada', 'Sesak napas', 'Henti jantung', 'Penurunan kesadaran', 'Syok', 'Kejang', 'Sepsis', 'Hipo/hiperglikemia', 'Trauma', 'Anak sakit kritis', 'Stroke', 'Anafilaksis', 'Kalkulator', 'Lapor konsulen (SBAR)', 'Lindungi diri'];
+const FB_REQ = {frek: 'frekuensi pemakaian', temani: 'rasa ditemani', salah: 'keamanan konten', nps: 'rekomendasi'};
+
+function vMasukan() {
+  if (S.fbDone) return back('beranda', 'Beranda') + '<h1>Makasih, dok 🙏</h1><p class="lead">Masukanmu sudah kakak terima' + (S.fbQ.length ? ' dan akan terkirim otomatis begitu ada sinyal' : '') + '. Ini yang bikin Pamong makin bisa diandalkan buat adik-adik internsip berikutnya.</p>' +
+    '<div class="card hello"><p>Semoga jagamu lancar. Kakak tetap di sini.</p></div>' +
+    '<button class="ghost" data-act="fbAgain" style="margin-top:14px;width:100%">Kirim masukan lagi</button>';
+  const a = S.fb;
+  const q = (k, label, sub, req) => '<div class="fq2"><b>' + label + (req ? ' <span class="req">*</span>' : '') + '</b>' + (sub ? '<small>' + sub + '</small>' : '');
+  const single = (k, req) => q(k, FB[k][0], '', req) + FB[k][1].map((o) => '<button class="opt' + (a[k] === o ? ' on' : '') + '" data-act="fb" data-k="' + k + '" data-v="' + esc(o) + '" aria-pressed="' + (a[k] === o) + '"><span class="s">' + (a[k] === o ? '✓' : '') + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>';
+  const scale = (k, label, sub, from, to, lo, hi, req) => { let b = ''; for (let i = from; i <= to; i++) b += '<button class="' + (a[k] === i ? 'on' : '') + '" data-act="fbn" data-k="' + k + '" data-v="' + i + '" aria-pressed="' + (a[k] === i) + '" aria-label="' + i + '">' + i + '</button>'; return q(k, label, sub, req) + '<div class="scl' + (to - from > 5 ? ' n11' : '') + '">' + b + '</div><div class="sclx"><span>' + lo + '</span><span>' + hi + '</span></div></div>'; };
+  const ks = a.kasus || [];
+  const salah = a.salah;
+  return back('beranda', 'Beranda') + '<h1>Gimana jaga bareng kakak?</h1><p class="lead">Masukan akhir beta, sekitar 3 menit. Jawab sejujurnya, kritik paling membantu. <span class="req">*</span> wajib.</p>' +
+    '<h2>Tentang kamu</h2>' + single('status') + single('tempat') +
+    '<h2>Pemakaian saat jaga</h2>' + single('frek', true) +
+    q('kasus', 'Kasus atau fitur apa yang paling sering kamu buka?', 'Boleh pilih lebih dari satu') + FB_KASUS.map((o) => { const on = ks.indexOf(o) >= 0; return '<button class="opt' + (on ? ' on' : '') + '" data-act="fbm" data-v="' + esc(o) + '" aria-pressed="' + on + '"><span class="s">' + (on ? '✓' : '') + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>' +
+    '<div class="field"><label for="fb-momen">Ceritakan satu momen saat Pamong paling membantu, atau justru gagal membantu</label><textarea id="fb-momen" data-fb="momen" placeholder="Misal: jam 2 pagi pasien kejang, aku cari dosis diazepam…">' + esc(a.momen || '') + '</textarea></div>' +
+    '<h2>Rasa ditemani</h2>' +
+    scale('temani', '“Saat jaga dengan Pamong, aku merasa tidak sendirian.”', '', 1, 5, 'Sangat tidak setuju', 'Sangat setuju', true) +
+    scale('cepat', 'Seberapa cepat kamu menemukan info yang dibutuhkan saat kondisi genting?', '', 1, 5, 'Lambat sekali', 'Cepat sekali') +
+    '<h2>Keamanan konten</h2>' +
+    q('salah', 'Apakah kamu menemukan dosis atau informasi yang menurutmu keliru atau tidak sesuai pedoman?', 'Laporan ini langsung diteruskan ke tim reviewer klinis.', true) +
+    [['tidak', 'Tidak menemukan'], ['ya', 'Ya, ada yang perlu dicek']].map((o) => '<button class="opt' + (salah === o[0] ? ' on' : '') + '" data-act="fb" data-k="salah" data-v="' + o[0] + '" aria-pressed="' + (salah === o[0]) + '"><span class="s">' + (salah === o[0] ? '✓' : '') + '</span><span>' + o[1] + '</span></button>').join('') + '</div>' +
+    (salah === 'ya' ? '<div class="field"><label for="fb-salahd">Di topik/kalkulator mana, dan apa yang keliru? <span class="req">*</span></label><textarea id="fb-salahd" data-fb="salahDetail" placeholder="Topik Syok, dosis norepinefrin… menurutku seharusnya…">' + esc(a.salahDetail || '') + '</textarea></div>' : '') +
+    '<h2>Nilai dan harga</h2>' +
+    scale('nps', 'Seberapa mungkin kamu merekomendasikan Pamong ke teman sejawat?', '', 0, 10, 'Tidak mungkin', 'Pasti', true) +
+    single('harga') + single('rs') +
+    '<h2>Penutup</h2>' +
+    '<div class="field"><label for="fb-saran">Satu hal yang paling ingin kamu tambahkan atau ubah</label><textarea id="fb-saran" data-fb="saran" style="min-height:64px">' + esc(a.saran || '') + '</textarea></div>' +
+    '<div class="field"><label for="fb-kontak">Boleh kakak hubungi untuk ngobrol 15 menit? <small>(opsional · no. WA atau email)</small></label><input id="fb-kontak" type="text" data-fb="kontak" autocomplete="off" value="' + esc(a.kontak || '') + '" placeholder="08… atau nama@email.com"></div>' +
+    '<button class="cta" data-act="fbSend" id="fbBtn" style="justify-content:center">Kirim ke kakak</button>' +
+    '<p class="note">Jangan tulis nama, nomor rekam medis, atau identitas pasien. Kontak hanya dipakai untuk wawancara pengembangan Pamong dan tidak dibagikan.</p>';
+}
+
+function fbPost(p) {
+  if (!FB_URL) return Promise.reject(new Error('no-url'));
+  return fetch(FB_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(p)});
+}
+function fbFlush() {
+  if (!S.fbQ || !S.fbQ.length || !FB_URL || !navigator.onLine) return;
+  const p = S.fbQ[0];
+  fbPost(p).then(() => { S.fbQ.shift(); save(); fbFlush(); }, () => {});
+}
+function fbSend() {
+  const a = S.fb;
+  const miss = Object.keys(FB_REQ).filter((k) => a[k] === undefined || a[k] === null || a[k] === '');
+  if (a.salah === 'ya' && !(a.salahDetail || '').trim()) miss.push('detail konten yang keliru');
+  if (miss.length) { toast('Belum diisi: ' + miss.map((k) => FB_REQ[k] || k).join(', ')); return; }
+  const p = Object.assign({ts: new Date().toISOString(), ver: APP_VER, ua: navigator.userAgent.slice(0, 120)}, a, {kasus: (a.kasus || []).join('; ')});
+  const btn = $('fbBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Mengirim…'; }
+  const done = (queued) => { if (queued) S.fbQ.push(p); S.fbDone = Date.now(); S.fb = {}; save(); go('masukan'); };
+  fbPost(p).then(() => done(false), () => done(true));
+}
+window.addEventListener('online', fbFlush);
 
 /* ---------- router ---------- */
 function route() { return (location.hash || '').replace('#', '') || 'beranda'; }
@@ -794,10 +868,10 @@ function render(keepScroll) {
   let html;
   if (r.indexOf('topik-') === 0) html = vTopic(parseInt(r.slice(6), 10));
   else if (CALCS[r]) html = vCalc(r);
-  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift}[r] || vHome)();
+  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift, masukan: vMasukan}[r] || vHome)();
   const y = window.scrollY;
   $('app').innerHTML = html;
-  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi'};
+  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi', masukan: 'beranda'};
   const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'kalkulator');
   document.querySelectorAll('nav.bot button').forEach((b) => b.classList.toggle('on', b.dataset.go === active));
   window.scrollTo(0, keepScroll ? y : 0);
@@ -828,6 +902,11 @@ const ACT = {
   shift: (d) => { S.shift[d.k] = !S.shift[d.k]; },
   resetShift: () => { S.shift = {}; },
   resetSbar: () => { S.sbar = {}; },
+  fb: (d) => { S.fb[d.k] = S.fb[d.k] === d.v ? null : d.v; },
+  fbn: (d) => { const v = parseInt(d.v, 10); S.fb[d.k] = S.fb[d.k] === v ? null : v; },
+  fbm: (d) => { const l = S.fb.kasus = S.fb.kasus || []; const i = l.indexOf(d.v); if (i >= 0) l.splice(i, 1); else l.push(d.v); },
+  fbSend: () => { fbSend(); return 'none'; },
+  fbAgain: () => { S.fbDone = 0; },
   copySbar: () => { const L = {s: 'S', b: 'B', a: 'A', r: 'R'}; copy(['s', 'b', 'a', 'r'].map((k) => L[k] + ': ' + (S.sbar[k] || '-')).join('\n')); return 'none'; }
 };
 document.addEventListener('click', (e) => {
@@ -848,11 +927,13 @@ document.addEventListener('input', (e) => {
   } else if (e.target.dataset && e.target.dataset.sb) { S.sbar[e.target.dataset.sb] = e.target.value; save(); }
   else if (e.target.dataset && e.target.dataset.cid) { calcInput(e.target); }
   else if (e.target.dataset && e.target.dataset.lkw) { S.lkw = e.target.value; save(); }
+  else if (e.target.dataset && e.target.dataset.fb) { S.fb[e.target.dataset.fb] = e.target.value; save(); }
 });
 function calcInput(el) { const id = el.dataset.cid; S.cv[id] = S.cv[id] || {}; S.cv[id][el.dataset.cf] = el.value; save(); const o = $('cout'); if (o) o.innerHTML = calcOut(id); }
 document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT' && e.target.dataset.cid) calcInput(e.target); });
 applyTheme();
 render(false);
+fbFlush();
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 }
 </script>
