@@ -182,6 +182,7 @@ button.go{border:0;background:var(--soft);border-radius:999px;padding:6px 11px;c
 .opt.ok{border-color:var(--okline);background:var(--okbg)}.opt.ok .s{background:var(--mint);color:var(--onacc)}
 .opt.bad{border-color:var(--dline);background:var(--dbg)}.opt.bad .s{background:var(--coral);color:var(--onacc)}
 .opt:disabled{color:inherit;opacity:1}
+.gover{position:absolute;inset:0;border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px}
 .km-w{display:flex;align-items:center;justify-content:center;gap:6px}.km-w.on{border-color:var(--wc);background:color-mix(in srgb,var(--wc) 22%,var(--card));color:var(--ink);box-shadow:0 0 0 2px var(--wc) inset}
 .fq2{margin-bottom:12px}.fq2>b{display:block;font-size:15px;line-height:1.4}.fq2>small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.req{color:var(--coral)}
 .scl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.scl.n11{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -868,7 +869,7 @@ function vKalk() {
 /* ---------- masukan beta (exit form) ---------- */
 // Isi dengan URL Web App dari Google Apps Script (lihat feedback-apps-script.gs). Kosong = jawaban disimpan dulu di perangkat.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbxnNE1Rm3He4Au9GZAL9UKZeCLzaTOEj3hTefYR8DMMwGbLznlkP88VRiUbrOpIwgdf/exec';
-const APP_VER = 'beta-v24';
+const APP_VER = 'beta-v26';
 const FB = {
   status: ['Status kamu sekarang', ['Dokter internsip', 'Dokter jaga IGD', 'Dokter jaga ruangan atau ICU', 'Lainnya']],
   tempat: ['Paling sering jaga di', ['RS tipe C/D', 'RS tipe B/A', 'Puskesmas', 'Lainnya']],
@@ -1159,7 +1160,9 @@ function vMain() {
   const G = S.game = S.game || {};
   const card = (go, ic, col, name, sub, best, hot) => '<button class="row" data-go="' + go + '" style="min-height:84px' + (hot ? ';border-color:var(--qline);background:var(--qbg)' : '') + '">' + '<span class="ico" style="--c:' + col + ';font-size:22px" aria-hidden="true">' + ic + '</span><span class="t"><b>' + name + (hot ? ' <span class="tag" style="font-size:11px;padding:2px 8px">baru</span>' : '') + '</b><small>' + sub + '</small>' + (best ? '<small style="color:var(--brand);font-weight:700">Skor terbaik ' + best + '</small>' : '') + '</span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
   return '<h1>Main dulu</h1><p class="lead">Rehat sebentar di sela jaga. Kalau pasien datang, tinggal tutup.</p>' +
-    card('kuman', '🦠', 'var(--coral)', 'Lawan Kuman', 'Dokter jaga vs bakteri, virus, dan superbug. Pilih obat yang tepat.', G.km, true) +
+    card('kuman', '🦠', 'var(--coral)', 'Lawan Kuman', 'Dokter jaga vs bakteri, virus, dan superbug. Pilih obat yang tepat.', G.km) +
+    card('blok', '🧱', 'var(--amber)', 'Susun Blok', 'Seret balok, penuhi baris dan kolom. Santai, tanpa waktu.', G.bk, true) +
+    card('ular', '🐍', 'var(--mint)', 'Ular Jaga', 'Snake klasik: makan pil, makin panjang makin cepat.', G.sn, true) +
     card('pop', '🫧', 'var(--blue)', 'Pop Jaga', 'Bubble shooter santai. Kumpulkan 3 warna sama.', G.bb) +
     card('kuis', '🧠', 'var(--lilac)', 'Kuis jaga', 'Lima soal singkat dari isi Pamong, ada streak harian.', G.best);
 }
@@ -1363,6 +1366,190 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft') KMkeys.l = false; if (e.key === 'ArrowRight') KMkeys.r = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && KM && KM.started && !KM.over) { KM.paused = true; kmOverlay(); } });
 
+/* ---------- util game ---------- */
+function gSize(wrapId, ratio, reserve) {
+  const wrap = $(wrapId); wrap.style.maxWidth = ''; const avail = wrap.clientWidth;
+  const W = Math.round(Math.max(260, Math.min(avail, 440, (window.innerHeight - reserve) / ratio)));
+  wrap.style.maxWidth = W + 'px'; wrap.style.marginLeft = 'auto'; wrap.style.marginRight = 'auto';
+  return [W, Math.round(W * ratio)];
+}
+function gCanvas(cv, W, H) { const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return c; }
+function gBest(key, score) { const G = S.game = S.game || {}; const nb = score > (G[key] || 0); G[key] = Math.max(G[key] || 0, score); save(); return nb; }
+const gHead = (title, sub, id, best) => back('main', 'Main') + '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><h1 style="margin-bottom:0">' + title + '</h1><small style="color:var(--mut)">' + sub + '</small></div><div style="text-align:right"><b id="' + id + 'Score" style="font-size:24px;color:var(--brand)">0</b><br><small style="color:var(--mut)">terbaik <span id="' + id + 'Best">' + (best || 0) + '</span></small></div></div>';
+const gWrap = (id) => '<div id="' + id + 'Wrap" style="position:relative;margin-top:10px"><canvas id="' + id + '" style="display:block;width:100%;border-radius:20px;background:var(--card);border:1px solid var(--line);touch-action:none"></canvas><div id="' + id + 'Over" class="gover" style="display:none"></div></div>';
+function gOver(id, html) { const o = $(id + 'Over'); if (!o) return; o.style.display = html ? 'flex' : 'none'; if (html) o.innerHTML = html; }
+function gBlock(c, x, y, s, col, a) {
+  c.globalAlpha = a === undefined ? 1 : a; const r = s * .22;
+  c.fillStyle = col; c.beginPath(); c.roundRect(x + 1, y + 1, s - 2, s - 2, r); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.roundRect(x + s * .16, y + s * .12, s * .68, s * .22, s * .1); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.roundRect(x + 2, y + s * .78, s - 4, s * .18, s * .1); c.fill();
+  c.globalAlpha = 1;
+}
+const GCOL = ['#E5534B', '#F2B632', '#34B67A', '#3B82F6', '#9B6BE8', '#F07AB0', '#2CC0C9'];
+
+/* ---------- game: Ular Jaga (snake) ---------- */
+let SN = null, SNraf = 0, SNlast = 0;
+function snNew() { return {n: 15, body: [[7, 7], [6, 7], [5, 7]], dir: [1, 0], q: [], food: null, score: 0, over: false, started: false, paused: false, acc: 0, eaten: 0}; }
+function snFood(g) { for (let k = 0; k < 500; k++) { const f = [Math.floor(Math.random() * g.n), Math.floor(Math.random() * g.n)]; if (!g.body.some((b) => b[0] === f[0] && b[1] === f[1])) { g.food = f; g.gold = (g.eaten + 1) % 5 === 0; return; } } }
+function vUlar() {
+  const G = S.game = S.game || {}; if (!SN) SN = snNew();
+  const db = (d, t) => '<button class="pk" data-act="snD" data-d="' + d + '" aria-label="' + t + '" style="font-size:20px">' + t + '</button>';
+  return gHead('Ular Jaga', 'Makan pilnya, jangan tabrak diri sendiri.', 'sn', G.sn) + gWrap('sn') +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:10px auto 0"><span></span>' + db('u', '▲') + '<span></span>' + db('l', '◀') + db('d', '▼') + db('r', '▶') + '</div>' +
+    '<p class="note" style="text-align:center">Usap layar ke arah tujuan, atau pakai tombol panah. Pil emas = bonus. Di laptop: tombol panah.</p>';
+}
+function snMount() {
+  const cv = $('sn'); if (!cv) return; const g = SN;
+  const [W] = gSize('snWrap', 1, 400); g.W = W; g.cs = W / g.n; gCanvas(cv, W, W); g.c = cv.getContext('2d');
+  if (!g.food) snFood(g);
+  let sx = 0, sy = 0, sw = false;
+  cv.onpointerdown = (e) => { sx = e.clientX; sy = e.clientY; sw = true; if (!g.started && !g.over) snGo(); };
+  cv.onpointermove = (e) => { if (!sw) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return; snTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); sx = e.clientX; sy = e.clientY; };
+  cv.onpointerup = () => { sw = false; };
+  if (g.started && !g.over) g.paused = true;
+  snUI(); snDraw();
+}
+function snUI() {
+  const g = SN; const sc = $('snScore'); if (sc) sc.textContent = g.score;
+  if (g.over) gOver('sn', '<div style="font-size:40px">🐍</div><b style="font-size:21px">Ularnya tersandung</b><span style="color:var(--mut)">Skor ' + g.score + ' · panjang ' + g.body.length + (g.newBest ? ', rekor baru!' : '') + '</span><button class="cta" data-act="snRestart" style="width:auto;justify-content:center;padding:14px 28px">Main lagi</button>');
+  else if (!g.started) gOver('sn', '<div style="font-size:40px">🐍💊</div><b style="font-size:21px">Ular Jaga</b><span style="color:var(--mut);font-size:14px">Usap untuk belok. Makin panjang, makin cepat.</span><button class="cta" data-act="snGo" style="width:auto;justify-content:center;padding:14px 28px">Mulai</button>');
+  else if (g.paused) gOver('sn', '<b style="font-size:21px">Jeda</b><button class="cta" data-act="snGo" style="width:auto;justify-content:center;padding:14px 28px">Lanjut</button><button class="ghost" data-act="snRestart">Ulang</button>');
+  else gOver('sn', '');
+}
+function snGo() { const g = SN; if (g.over) return; g.started = true; g.paused = false; snUI(); snLoop(); }
+function snTurn(d) {
+  const g = SN; if (!g) return; const v = {u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0]}[d];
+  const last = g.q.length ? g.q[g.q.length - 1] : g.dir;
+  if (v[0] === -last[0] && v[1] === -last[1]) return; if (v[0] === last[0] && v[1] === last[1]) return;
+  if (g.q.length < 3) g.q.push(v);
+  if (!g.started && !g.over) snGo();
+}
+function snStop() { if (SNraf) cancelAnimationFrame(SNraf); SNraf = 0; }
+function snLoop() {
+  if (SNraf) return; SNlast = performance.now();
+  const step = (now) => {
+    SNraf = 0; const g = SN; if (!g || !$('sn')) return;
+    const dt = Math.min(100, now - SNlast); SNlast = now;
+    if (!g.paused && !g.over) {
+      g.acc += dt; const spd = Math.max(65, 150 - g.eaten * 4);
+      while (g.acc >= spd && !g.over) { g.acc -= spd; snStep(g); }
+      g.t = g.acc / spd;
+    }
+    snDraw();
+    if (!g.paused && !g.over) SNraf = requestAnimationFrame(step);
+  };
+  SNraf = requestAnimationFrame(step);
+}
+function snStep(g) {
+  if (g.q.length) g.dir = g.q.shift();
+  const h = g.body[0], nh = [h[0] + g.dir[0], h[1] + g.dir[1]];
+  const eat = g.food && nh[0] === g.food[0] && nh[1] === g.food[1];
+  const bodyCheck = eat ? g.body : g.body.slice(0, -1);
+  if (nh[0] < 0 || nh[1] < 0 || nh[0] >= g.n || nh[1] >= g.n || bodyCheck.some((b) => b[0] === nh[0] && b[1] === nh[1])) {
+    g.over = true; g.newBest = gBest('sn', g.score); const b = $('snBest'); if (b) b.textContent = (S.game || {}).sn; snUI(); return;
+  }
+  g.body.unshift(nh);
+  if (eat) { g.eaten++; g.score += g.gold ? 50 : 10; g.pop = {x: nh[0], y: nh[1], t: 0, txt: g.gold ? '+50' : '+10'}; snFood(g); const sc = $('snScore'); if (sc) sc.textContent = g.score; }
+  else g.body.pop();
+}
+function snDraw() {
+  const g = SN, cv = $('sn'); if (!g || !cv || !g.cs) return; const c = cv.getContext('2d'), s = g.cs;
+  c.clearRect(0, 0, g.W, g.W);
+  for (let y = 0; y < g.n; y++) for (let x = 0; x < g.n; x++) if ((x + y) % 2) { c.fillStyle = 'rgba(127,127,127,.07)'; c.fillRect(x * s, y * s, s, s); }
+  if (g.food) { const fx = g.food[0] * s + s / 2, fy = g.food[1] * s + s / 2; c.save(); c.translate(fx, fy); c.rotate(-0.6); const w = s * .36, h = s * .8; c.fillStyle = g.gold ? '#F2B632' : '#E5534B'; c.beginPath(); c.roundRect(-w, -h / 2, w * 2, h / 2, [w, w, 0, 0]); c.fill(); c.fillStyle = g.gold ? '#FFF3C4' : '#fff'; c.beginPath(); c.roundRect(-w, 0, w * 2, h / 2, [0, 0, w, w]); c.fill(); c.strokeStyle = 'rgba(0,0,0,.2)'; c.lineWidth = 1; c.beginPath(); c.roundRect(-w, -h / 2, w * 2, h, w); c.stroke(); c.restore(); }
+  const n = g.body.length;
+  g.body.slice().reverse().forEach((b, ri) => { const i = n - 1 - ri; const k = i / Math.max(1, n - 1); c.fillStyle = 'rgb(' + Math.round(52 + k * 40) + ',' + Math.round(182 - k * 50) + ',' + Math.round(122 - k * 20) + ')'; const pad = i === 0 ? 1 : 2.5; c.beginPath(); c.roundRect(b[0] * s + pad, b[1] * s + pad, s - pad * 2, s - pad * 2, s * .35); c.fill(); });
+  const h = g.body[0], d = g.dir; const hx = h[0] * s + s / 2, hy = h[1] * s + s / 2;
+  const ex = d[1] !== 0 ? s * .2 : 0, ey = d[0] !== 0 ? s * .2 : 0;
+  [[1], [-1]].forEach((m) => { const x = hx + ex * m[0] + d[0] * s * .12, y = hy + ey * m[0] + d[1] * s * .12; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, s * .15, 0, 7); c.fill(); c.fillStyle = '#1b1b2a'; c.beginPath(); c.arc(x + d[0] * s * .05, y + d[1] * s * .05, s * .07, 0, 7); c.fill(); });
+  if (g.pop) { g.pop.t += 1; c.globalAlpha = Math.max(0, 1 - g.pop.t / 30); c.fillStyle = '#C98F10'; c.font = '800 ' + Math.round(s * .7) + 'px "Plus Jakarta Sans",system-ui'; c.textAlign = 'center'; c.fillText(g.pop.txt, g.pop.x * s + s / 2, g.pop.y * s - g.pop.t * .6); c.globalAlpha = 1; if (g.pop.t > 30) g.pop = null; }
+}
+
+/* ---------- game: Susun Blok (block puzzle) ---------- */
+const BKP = [[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]],
+  [[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],
+  [[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],
+  [[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[1,1],[1,2]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[1,1],[1,2],[0,2]],[[0,0],[0,1],[1,1],[2,1]],
+  [[0,0],[1,0],[2,0],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[0,2]],[[1,0],[0,1],[1,1],[1,2]],
+  [[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,0],[0,1],[1,1],[1,2]],[[1,0],[0,1],[1,1],[0,2]],
+  [[0,0],[0,1],[0,2],[1,2],[2,2]],[[0,0],[1,0],[2,0],[0,1],[0,2]]];
+let BK = null, BKraf = 0;
+function bkPiece() { const cells = BKP[Math.floor(Math.random() * BKP.length)]; const w = Math.max(...cells.map((c) => c[0])) + 1, h = Math.max(...cells.map((c) => c[1])) + 1; return {cells, w, h, col: Math.floor(Math.random() * GCOL.length)}; }
+function bkFits(g, p, x, y) { return p.cells.every((c) => { const X = x + c[0], Y = y + c[1]; return X >= 0 && Y >= 0 && X < 8 && Y < 8 && g.b[Y][X] === null; }); }
+function bkCanAny(g, p) { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (bkFits(g, p, x, y)) return true; return false; }
+function bkDeal(g) { for (let k = 0; k < 12; k++) { g.tray = [bkPiece(), bkPiece(), bkPiece()]; if (g.tray.some((p) => bkCanAny(g, p))) return; } }
+function bkNew() { const g = {b: Array.from({length: 8}, () => Array(8).fill(null)), score: 0, over: false, drag: null, fx: [], streak: 0}; bkDeal(g); return g; }
+function vBlok() {
+  const G = S.game = S.game || {}; if (!BK) BK = bkNew();
+  return gHead('Susun Blok', 'Penuhi baris atau kolom.', 'bk', G.bk) + gWrap('bk') +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;max-width:440px;margin-left:auto;margin-right:auto"><button class="ghost" data-act="bkRestart">Ulang dari awal</button><button class="ghost" data-go="main">Game lain</button></div>' +
+    '<p class="note" style="text-align:center">Seret balok dari bawah ke papan. Hapus beberapa garis sekaligus atau beruntun untuk bonus combo. Permainan selesai kalau tidak ada balok yang muat.</p>';
+}
+function bkMount() {
+  const cv = $('bk'); if (!cv) return; const g = BK;
+  const [W, H] = gSize('bkWrap', 1.42, 330); g.W = W; g.H = H; gCanvas(cv, W, H);
+  g.pad = W * .04; g.s = (W - g.pad * 2) / 8; g.bx = g.pad; g.by = g.pad; g.ty = g.by + g.s * 8 + g.pad * 1.6; g.th = H - g.ty - g.pad;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.onpointerdown = (e) => {
+    if (g.over) return; const [x, y] = pos(e); if (y < g.ty - g.pad) return;
+    const i = Math.floor(x / (W / 3)); const p = g.tray[i]; if (!p) return;
+    cv.setPointerCapture(e.pointerId); g.drag = {i, x, y}; bkDraw();
+  };
+  cv.onpointermove = (e) => { if (!g.drag) return; const [x, y] = pos(e); g.drag.x = x; g.drag.y = y; bkDraw(); };
+  cv.onpointerup = () => { if (!g.drag) return; const gp = bkGhost(g); const p = g.tray[g.drag.i]; if (gp && gp.ok) bkPlace(g, p, gp.x, gp.y, g.drag.i); g.drag = null; bkDraw(); };
+  cv.onpointercancel = () => { g.drag = null; bkDraw(); };
+  bkUI(); bkDraw();
+}
+function bkGhost(g) {
+  const d = g.drag; if (!d) return null; const p = g.tray[d.i]; const s = g.s;
+  const left = d.x - p.w * s / 2, top = d.y - p.h * s - s * 1.1;
+  const x = Math.round((left - g.bx) / s), y = Math.round((top - g.by) / s);
+  return {x, y, left, top, ok: bkFits(g, p, x, y)};
+}
+function bkPlace(g, p, x, y, i) {
+  p.cells.forEach((c) => { g.b[y + c[1]][x + c[0]] = p.col; }); g.tray[i] = null; g.score += p.cells.length;
+  const rows = [], cols = [];
+  for (let k = 0; k < 8; k++) { if (g.b[k].every((v) => v !== null)) rows.push(k); if (g.b.every((r) => r[k] !== null)) cols.push(k); }
+  const lines = rows.length + cols.length;
+  if (lines) {
+    g.streak++; const gain = lines * 10 * lines + (g.streak > 1 ? (g.streak - 1) * 10 : 0); g.score += gain;
+    rows.forEach((r) => { for (let k = 0; k < 8; k++) g.fx.push({x: k, y: r, col: g.b[r][k], t: 0}); });
+    cols.forEach((cc) => { for (let k = 0; k < 8; k++) if (!rows.includes(k)) g.fx.push({x: cc, y: k, col: g.b[k][cc], t: 0}); });
+    rows.forEach((r) => { for (let k = 0; k < 8; k++) g.b[r][k] = null; }); cols.forEach((cc) => { for (let k = 0; k < 8; k++) g.b[k][cc] = null; });
+    g.msg = {txt: (lines > 1 ? lines + ' garis! ' : '') + '+' + gain + (g.streak > 1 ? ' · combo ×' + g.streak : ''), t: 0};
+    bkAnim();
+  } else g.streak = 0;
+  if (g.tray.every((t) => !t)) bkDeal(g);
+  if (!g.tray.some((t) => t && bkCanAny(g, t))) { g.over = true; g.newBest = gBest('bk', g.score); const b = $('bkBest'); if (b) b.textContent = (S.game || {}).bk; }
+  const sc = $('bkScore'); if (sc) sc.textContent = g.score; bkUI();
+}
+function bkUI() { const g = BK; if (g.over) gOver('bk', '<div style="font-size:40px">🧱</div><b style="font-size:21px">Papan penuh</b><span style="color:var(--mut)">Skor ' + g.score + (g.newBest ? ', rekor baru!' : '') + '</span><button class="cta" data-act="bkRestart" style="width:auto;justify-content:center;padding:14px 28px">Main lagi</button>'); else gOver('bk', ''); const sc = $('bkScore'); if (sc) sc.textContent = g.score; }
+function bkStop() { if (BKraf) cancelAnimationFrame(BKraf); BKraf = 0; }
+function bkAnim() { if (BKraf) return; const st = () => { BKraf = 0; const g = BK; if (!g || !$('bk')) return; g.fx.forEach((f) => { f.t += 1 / 18; }); g.fx = g.fx.filter((f) => f.t < 1); if (g.msg) { g.msg.t += 1 / 60; if (g.msg.t > 1.2) g.msg = null; } bkDraw(); if (g.fx.length || g.msg) BKraf = requestAnimationFrame(st); }; BKraf = requestAnimationFrame(st); }
+function bkDraw() {
+  const g = BK, cv = $('bk'); if (!g || !cv || !g.s) return; const c = cv.getContext('2d'), s = g.s;
+  c.clearRect(0, 0, g.W, g.H);
+  c.fillStyle = 'rgba(127,127,127,.10)'; c.beginPath(); c.roundRect(g.bx - 3, g.by - 3, s * 8 + 6, s * 8 + 6, 12); c.fill();
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const v = g.b[y][x], px = g.bx + x * s, py = g.by + y * s;
+    if (v === null) { c.fillStyle = 'rgba(127,127,127,.10)'; c.beginPath(); c.roundRect(px + 2, py + 2, s - 4, s - 4, s * .18); c.fill(); }
+    else gBlock(c, px, py, s, GCOL[v]);
+  }
+  const gp = bkGhost(g);
+  if (gp && gp.ok) { const p = g.tray[g.drag.i]; p.cells.forEach((cc) => gBlock(c, g.bx + (gp.x + cc[0]) * s, g.by + (gp.y + cc[1]) * s, s, GCOL[p.col], .35)); }
+  g.fx.forEach((f) => { const k = 1 - f.t; const px = g.bx + f.x * s + s / 2, py = g.by + f.y * s + s / 2, sz = s * (0.4 + k * .6); gBlock(c, px - sz / 2, py - sz / 2, sz, GCOL[f.col], k); });
+  const sw = g.W / 3, ms = Math.min(s * .5, (sw - 16) / 5, (g.th - 10) / 5);
+  g.tray.forEach((p, i) => {
+    if (!p || (g.drag && g.drag.i === i)) return;
+    const can = bkCanAny(g, p); const ox = i * sw + sw / 2 - p.w * ms / 2, oy = g.ty + g.th / 2 - p.h * ms / 2;
+    p.cells.forEach((cc) => gBlock(c, ox + cc[0] * ms, oy + cc[1] * ms, ms, can ? GCOL[p.col] : '#9AA3AE', can ? 1 : .5));
+  });
+  if (g.drag) { const p = g.tray[g.drag.i]; p.cells.forEach((cc) => gBlock(c, gp.left + cc[0] * s, gp.top + cc[1] * s, s, GCOL[p.col], .92)); }
+  if (g.msg) { c.globalAlpha = Math.max(0, 1 - g.msg.t / 1.2); c.fillStyle = '#C98F10'; c.font = '800 ' + Math.round(s * .5) + 'px "Plus Jakarta Sans",system-ui'; c.textAlign = 'center'; c.fillText(g.msg.txt, g.W / 2, g.by + s * 4 - g.msg.t * 20); c.globalAlpha = 1; }
+}
+document.addEventListener('keydown', (e) => { if (route() !== 'ular' || !SN) return; const k = {ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r', w: 'u', s: 'd', a: 'l', d: 'r'}[e.key]; if (k) { e.preventDefault(); snTurn(k); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && SN && SN.started && !SN.over) { SN.paused = true; snUI(); } });
+
 /* ---------- router ---------- */
 function route() { return (location.hash || '').replace('#', '') || 'beranda'; }
 function render(keepScroll) {
@@ -1370,20 +1557,22 @@ function render(keepScroll) {
   let html;
   if (r.indexOf('topik-') === 0) html = vTopic(parseInt(r.slice(6), 10));
   else if (CALCS[r]) html = vCalc(r);
-  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift, tentang: vAbout, masukan: vMasukan, kuis: vKuis, main: vMain, pop: vPop, kuman: vKuman}[r] || vHome)();
+  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift, tentang: vAbout, masukan: vMasukan, kuis: vKuis, main: vMain, pop: vPop, kuman: vKuman, ular: vUlar, blok: vBlok}[r] || vHome)();
   const y = window.scrollY;
-  bbStop(); kmStop();
+  bbStop(); kmStop(); snStop(); bkStop();
   $('app').innerHTML = html;
   if (r === 'pop') requestAnimationFrame(bbMount);
   if (r === 'kuman') requestAnimationFrame(kmMount);
-  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi', tentang: 'beranda', masukan: 'beranda', kuis: 'main', main: 'main', pop: 'main', kuman: 'main'};
+  if (r === 'ular') requestAnimationFrame(snMount);
+  if (r === 'blok') requestAnimationFrame(bkMount);
+  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi', tentang: 'beranda', masukan: 'beranda', kuis: 'main', main: 'main', pop: 'main', kuman: 'main', ular: 'main', blok: 'main'};
   const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'kalkulator');
   document.querySelectorAll('nav.bot button').forEach((b) => b.classList.toggle('on', b.dataset.go === active));
   window.scrollTo(0, keepScroll ? y : 0);
 }
 const go = (to) => { if (route() === to) render(false); else location.hash = to; };
 window.addEventListener('hashchange', () => render(false));
-window.addEventListener('resize', () => { if (route() === 'pop' && BB && !BB.fly) bbMount(); if (route() === 'kuman' && KM) kmMount(); });
+window.addEventListener('resize', () => { if (route() === 'pop' && BB && !BB.fly) bbMount(); if (route() === 'kuman' && KM) kmMount(); if (route() === 'ular' && SN) snMount(); if (route() === 'blok' && BK && !BK.drag) bkMount(); });
 
 const ACT = {
   fav: (d) => { S.fav[d.n] = !S.fav[d.n]; },
@@ -1397,6 +1586,10 @@ const ACT = {
   qzGo: (d) => { qzStart(d.d === '1'); },
   qzHome: () => { S.qz = null; },
   bbRestart: () => { BB = bbNew(); },
+  snD: (d) => { snTurn(d.d); return 'none'; },
+  snGo: () => { snGo(); return 'none'; },
+  snRestart: () => { SN = snNew(); snMount(); snGo(); return 'none'; },
+  bkRestart: () => { BK = bkNew(); bkMount(); return 'none'; },
   kmW: (d) => { kmSetWeap(parseInt(d.w, 10)); return 'none'; },
   kmGo: () => { if (KM && !KM.over) { KM.started = true; KM.paused = false; kmOverlay(); kmLoop(); } return 'none'; },
   kmRestart: () => { const keep = KM; KM = kmNew(); if (keep) { KM.weap = 0; } KM.started = true; kmMount(); KM.paused = false; kmOverlay(); kmLoop(); return 'none'; },
