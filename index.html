@@ -183,6 +183,23 @@ button.go{border:0;background:var(--soft);border-radius:999px;padding:6px 11px;c
 .opt.bad{border-color:var(--dline);background:var(--dbg)}.opt.bad .s{background:var(--coral);color:var(--onacc)}
 .opt:disabled{color:inherit;opacity:1}
 .gover{position:absolute;inset:0;border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px}
+.kops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.kop.on{border-color:var(--lilac);box-shadow:0 0 0 2px var(--lilac) inset}
+.kop b{font-size:14px}.kop small{font-size:12px;color:var(--mut)}
+.kbacks{display:flex;height:28px}.kback{width:20px;height:28px;border-radius:5px;background:repeating-linear-gradient(45deg,#1E8C6E 0 4px,#2AA582 4px 8px);border:1.5px solid #fff;margin-right:-9px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.kback.big{width:58px;height:84px;border-radius:10px;margin:0;border-width:3px}
+.ktable{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0 6px}
+.kdeck{display:flex;flex-direction:column;align-items:center;gap:4px}.kdeck small{font-size:11px;color:var(--dim)}
+.kinfo{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px}.kinfo small{font-size:11px;color:var(--mut)}
+.kdot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.kmsg{text-align:center;font-size:14px;color:var(--mut);min-height:40px;margin:4px 0 8px}.kmsg.me{color:var(--ink);font-weight:700}
+.khand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 0 10px}
+.kc{position:relative;width:52px;height:76px;border-radius:9px;border:3px solid #fff;background:var(--kc);box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0;display:grid;place-items:center;color:#fff;transition:transform .12s}
+.kc .kcv{position:absolute;left:4px;top:2px;font-size:11px;font-weight:800}
+.kc .kco{width:38px;height:54px;border-radius:50%;background:#fff;color:var(--kc);display:grid;place-items:center;font-size:19px;font-weight:900;transform:rotate(-18deg)}
+.kc.big{width:64px;height:92px}.kc.big .kco{width:46px;height:66px;font-size:24px}
+.kc.ok{transform:translateY(-8px);box-shadow:0 0 0 3px var(--lilac),0 6px 12px rgba(0,0,0,.25)}.kc.no{opacity:.45}
+.kc:disabled{cursor:default}
 .km-w{display:flex;align-items:center;justify-content:center;gap:6px}.km-w.on{border-color:var(--wc);background:color-mix(in srgb,var(--wc) 22%,var(--card));color:var(--ink);box-shadow:0 0 0 2px var(--wc) inset}
 .fq2{margin-bottom:12px}.fq2>b{display:block;font-size:15px;line-height:1.4}.fq2>small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.req{color:var(--coral)}
 .scl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}.scl.n11{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -869,7 +886,7 @@ function vKalk() {
 /* ---------- masukan beta (exit form) ---------- */
 // Isi dengan URL Web App dari Google Apps Script (lihat feedback-apps-script.gs). Kosong = jawaban disimpan dulu di perangkat.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbxnNE1Rm3He4Au9GZAL9UKZeCLzaTOEj3hTefYR8DMMwGbLznlkP88VRiUbrOpIwgdf/exec';
-const APP_VER = 'beta-v26';
+const APP_VER = 'beta-v27';
 const FB = {
   status: ['Status kamu sekarang', ['Dokter internsip', 'Dokter jaga IGD', 'Dokter jaga ruangan atau ICU', 'Lainnya']],
   tempat: ['Paling sering jaga di', ['RS tipe C/D', 'RS tipe B/A', 'Puskesmas', 'Lainnya']],
@@ -1158,11 +1175,12 @@ function bbDraw() {
 /* ---------- hub game ---------- */
 function vMain() {
   const G = S.game = S.game || {};
-  const card = (go, ic, col, name, sub, best, hot) => '<button class="row" data-go="' + go + '" style="min-height:84px' + (hot ? ';border-color:var(--qline);background:var(--qbg)' : '') + '">' + '<span class="ico" style="--c:' + col + ';font-size:22px" aria-hidden="true">' + ic + '</span><span class="t"><b>' + name + (hot ? ' <span class="tag" style="font-size:11px;padding:2px 8px">baru</span>' : '') + '</b><small>' + sub + '</small>' + (best ? '<small style="color:var(--brand);font-weight:700">Skor terbaik ' + best + '</small>' : '') + '</span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
+  const card = (go, ic, col, name, sub, best, hot) => '<button class="row" data-go="' + go + '" style="min-height:84px' + (hot ? ';border-color:var(--qline);background:var(--qbg)' : '') + '">' + '<span class="ico" style="--c:' + col + ';font-size:22px" aria-hidden="true">' + ic + '</span><span class="t"><b>' + name + (hot ? ' <span class="tag" style="font-size:11px;padding:2px 8px">baru</span>' : '') + '</b><small>' + sub + '</small>' + (best ? '<small style="color:var(--brand);font-weight:700">' + (typeof best === 'string' ? best : 'Skor terbaik ' + best) + '</small>' : '') + '</span><span aria-hidden="true" style="color:var(--dim)">›</span></button>';
   return '<h1>Main dulu</h1><p class="lead">Rehat sebentar di sela jaga. Kalau pasien datang, tinggal tutup.</p>' +
     card('kuman', '🦠', 'var(--coral)', 'Lawan Kuman', 'Dokter jaga vs bakteri, virus, dan superbug. Pilih obat yang tepat.', G.km) +
-    card('blok', '🧱', 'var(--amber)', 'Susun Blok', 'Seret balok, penuhi baris dan kolom. Santai, tanpa waktu.', G.bk, true) +
-    card('ular', '🐍', 'var(--mint)', 'Ular Jaga', 'Snake klasik: makan pil, makin panjang makin cepat.', G.sn, true) +
+    card('blok', '🧱', 'var(--amber)', 'Susun Blok', 'Seret balok, penuhi baris dan kolom. Santai, tanpa waktu.', G.bk) +
+    card('kartu', '🃏', 'var(--lilac)', 'Kartu Jaga', 'Main kartu warna lawan Perawat Sari dan Koas Dimas. Jangan lupa bilang SATU!', G.kw ? G.kw + ' menang' : 0, true) +
+    card('ular', '🐍', 'var(--mint)', 'Ular Jaga', 'Snake klasik: makan pil. Tembus dinding, ketuk untuk belok.', G.sn) +
     card('pop', '🫧', 'var(--blue)', 'Pop Jaga', 'Bubble shooter santai. Kumpulkan 3 warna sama.', G.bb) +
     card('kuis', '🧠', 'var(--lilac)', 'Kuis jaga', 'Lima soal singkat dari isi Pamong, ada streak harian.', G.best);
 }
@@ -1389,30 +1407,38 @@ const GCOL = ['#E5534B', '#F2B632', '#34B67A', '#3B82F6', '#9B6BE8', '#F07AB0', 
 
 /* ---------- game: Ular Jaga (snake) ---------- */
 let SN = null, SNraf = 0, SNlast = 0;
-function snNew() { return {n: 15, body: [[7, 7], [6, 7], [5, 7]], dir: [1, 0], q: [], food: null, score: 0, over: false, started: false, paused: false, acc: 0, eaten: 0}; }
+function snNew() { return {n: 13, body: [[6, 6], [5, 6], [4, 6]], dir: [1, 0], q: [], food: null, score: 0, over: false, started: false, paused: false, acc: 0, eaten: 0}; }
 function snFood(g) { for (let k = 0; k < 500; k++) { const f = [Math.floor(Math.random() * g.n), Math.floor(Math.random() * g.n)]; if (!g.body.some((b) => b[0] === f[0] && b[1] === f[1])) { g.food = f; g.gold = (g.eaten + 1) % 5 === 0; return; } } }
 function vUlar() {
   const G = S.game = S.game || {}; if (!SN) SN = snNew();
-  const db = (d, t) => '<button class="pk" data-act="snD" data-d="' + d + '" aria-label="' + t + '" style="font-size:20px">' + t + '</button>';
+  const db = (d, t) => '<button class="pk" data-act="snD" data-d="' + d + '" aria-label="' + t + '" style="font-size:22px;min-height:58px">' + t + '</button>';
   return gHead('Ular Jaga', 'Makan pilnya, jangan tabrak diri sendiri.', 'sn', G.sn) + gWrap('sn') +
-    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:10px auto 0"><span></span>' + db('u', '▲') + '<span></span>' + db('l', '◀') + db('d', '▼') + db('r', '▶') + '</div>' +
-    '<p class="note" style="text-align:center">Usap layar ke arah tujuan, atau pakai tombol panah. Pil emas = bonus. Di laptop: tombol panah.</p>';
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:280px;margin:10px auto 0"><span></span>' + db('u', '▲') + '<span></span>' + db('l', '◀') + db('d', '▼') + db('r', '▶') + '</div>' +
+    '<p class="note" style="text-align:center">Ketuk di atas/bawah atau kiri/kanan kepala ular untuk belok, atau usap, atau pakai tombol panah. Ular bisa tembus dinding; yang membuat kalah hanya menabrak badan sendiri. Pil emas = bonus.</p>';
 }
 function snMount() {
   const cv = $('sn'); if (!cv) return; const g = SN;
-  const [W] = gSize('snWrap', 1, 400); g.W = W; g.cs = W / g.n; gCanvas(cv, W, W); g.c = cv.getContext('2d');
+  const [W] = gSize('snWrap', 1, 430); g.W = W; g.cs = W / g.n; gCanvas(cv, W, W); g.c = cv.getContext('2d');
   if (!g.food) snFood(g);
   let sx = 0, sy = 0, sw = false;
-  cv.onpointerdown = (e) => { sx = e.clientX; sy = e.clientY; sw = true; if (!g.started && !g.over) snGo(); };
-  cv.onpointermove = (e) => { if (!sw) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return; snTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); sx = e.clientX; sy = e.clientY; };
-  cv.onpointerup = () => { sw = false; };
+  let swiped = false;
+  cv.onpointerdown = (e) => { sx = e.clientX; sy = e.clientY; sw = true; swiped = false; if (!g.started && !g.over) snGo(); };
+  cv.onpointermove = (e) => { if (!sw) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return; snTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u')); sx = e.clientX; sy = e.clientY; swiped = true; };
+  cv.onpointerup = (e) => {
+    if (sw && !swiped && g.started && !g.over) { // ketuk: belok ke arah titik yang diketuk, relatif ke kepala
+      const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = g.body[0], last = g.q.length ? g.q[g.q.length - 1] : g.dir;
+      const hx = (h[0] + .5) * g.cs, hy = (h[1] + .5) * g.cs;
+      if (last[0] !== 0) snTurn(y < hy ? 'u' : 'd'); else snTurn(x < hx ? 'l' : 'r');
+    }
+    sw = false;
+  };
   if (g.started && !g.over) g.paused = true;
   snUI(); snDraw();
 }
 function snUI() {
   const g = SN; const sc = $('snScore'); if (sc) sc.textContent = g.score;
   if (g.over) gOver('sn', '<div style="font-size:40px">🐍</div><b style="font-size:21px">Ularnya tersandung</b><span style="color:var(--mut)">Skor ' + g.score + ' · panjang ' + g.body.length + (g.newBest ? ', rekor baru!' : '') + '</span><button class="cta" data-act="snRestart" style="width:auto;justify-content:center;padding:14px 28px">Main lagi</button>');
-  else if (!g.started) gOver('sn', '<div style="font-size:40px">🐍💊</div><b style="font-size:21px">Ular Jaga</b><span style="color:var(--mut);font-size:14px">Usap untuk belok. Makin panjang, makin cepat.</span><button class="cta" data-act="snGo" style="width:auto;justify-content:center;padding:14px 28px">Mulai</button>');
+  else if (!g.started) gOver('sn', '<div style="font-size:40px">🐍💊</div><b style="font-size:21px">Ular Jaga</b><span style="color:var(--mut);font-size:14px">Ketuk layar di sisi tujuan untuk belok (atau usap). Bisa tembus dinding.</span><button class="cta" data-act="snGo" style="width:auto;justify-content:center;padding:14px 28px">Mulai</button>');
   else if (g.paused) gOver('sn', '<b style="font-size:21px">Jeda</b><button class="cta" data-act="snGo" style="width:auto;justify-content:center;padding:14px 28px">Lanjut</button><button class="ghost" data-act="snRestart">Ulang</button>');
   else gOver('sn', '');
 }
@@ -1431,7 +1457,7 @@ function snLoop() {
     SNraf = 0; const g = SN; if (!g || !$('sn')) return;
     const dt = Math.min(100, now - SNlast); SNlast = now;
     if (!g.paused && !g.over) {
-      g.acc += dt; const spd = Math.max(65, 150 - g.eaten * 4);
+      g.acc += dt; const spd = Math.max(95, 200 - g.eaten * 4);
       while (g.acc >= spd && !g.over) { g.acc -= spd; snStep(g); }
       g.t = g.acc / spd;
     }
@@ -1445,7 +1471,8 @@ function snStep(g) {
   const h = g.body[0], nh = [h[0] + g.dir[0], h[1] + g.dir[1]];
   const eat = g.food && nh[0] === g.food[0] && nh[1] === g.food[1];
   const bodyCheck = eat ? g.body : g.body.slice(0, -1);
-  if (nh[0] < 0 || nh[1] < 0 || nh[0] >= g.n || nh[1] >= g.n || bodyCheck.some((b) => b[0] === nh[0] && b[1] === nh[1])) {
+  nh[0] = (nh[0] + g.n) % g.n; nh[1] = (nh[1] + g.n) % g.n; // tembus dinding
+  if (bodyCheck.some((b) => b[0] === nh[0] && b[1] === nh[1])) {
     g.over = true; g.newBest = gBest('sn', g.score); const b = $('snBest'); if (b) b.textContent = (S.game || {}).sn; snUI(); return;
   }
   g.body.unshift(nh);
@@ -1550,6 +1577,81 @@ function bkDraw() {
 document.addEventListener('keydown', (e) => { if (route() !== 'ular' || !SN) return; const k = {ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r', w: 'u', s: 'd', a: 'l', d: 'r'}[e.key]; if (k) { e.preventDefault(); snTurn(k); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && SN && SN.started && !SN.over) { SN.paused = true; snUI(); } });
 
+/* ---------- game: Kartu Jaga (kartu warna, aturan mirip permainan "satu") ---------- */
+const KC = {m: '#E5534B', k: '#F2B632', h: '#34B67A', b: '#3B82F6', w: '#26263A'};
+const KCN = {m: 'merah', k: 'kuning', h: 'hijau', b: 'biru'};
+const KNAME = ['Kamu', 'Perawat Sari', 'Koas Dimas'];
+let KGt = 0;
+function kgDeck() {
+  const d = []; ['m', 'k', 'h', 'b'].forEach((c) => { d.push({c, v: '0'}); for (let n = 1; n <= 9; n++) { d.push({c, v: String(n)}); d.push({c, v: String(n)}); } ['skip', 'rev', '+2'].forEach((v) => { d.push({c, v}); d.push({c, v}); }); });
+  for (let i = 0; i < 4; i++) { d.push({c: 'w', v: 'wild'}); d.push({c: 'w', v: '+4'}); }
+  for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = d[i]; d[i] = d[j]; d[j] = t; }
+  return d;
+}
+function kgNew() {
+  const g = {deck: kgDeck(), pile: [], hands: [[], [], []], turn: 0, dir: 1, color: null, over: false, winner: null, msg: 'Giliranmu. Cocokkan warna atau angka.', said: [false, false, false], drawn: null, pick: null};
+  for (let r = 0; r < 7; r++) for (let p = 0; p < 3; p++) g.hands[p].push(g.deck.pop());
+  let top; do { top = g.deck.pop(); if (!/^\d$/.test(top.v)) g.deck.unshift(top); } while (!/^\d$/.test(top.v));
+  g.pile.push(top); g.color = top.c; kgSort(g); return g;
+}
+function kgSort(g) { const o = {m: 0, k: 1, h: 2, b: 3, w: 4}; const vo = (v) => /^\d$/.test(v) ? +v : {skip: 10, rev: 11, '+2': 12, wild: 13, '+4': 14}[v]; g.hands[0].sort((a, b) => o[a.c] - o[b.c] || vo(a.v) - vo(b.v)); }
+const kgTop = (g) => g.pile[g.pile.length - 1];
+const kgOk = (g, c) => c.c === 'w' || c.c === g.color || c.v === kgTop(g).v;
+function kgDraw1(g, p) { if (!g.deck.length) { const top = g.pile.pop(); g.deck = g.pile; g.pile = [top]; for (let i = g.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = g.deck[i]; g.deck[i] = g.deck[j]; g.deck[j] = t; } } const c = g.deck.pop(); if (c) g.hands[p].push(c); return c; }
+function kgDrawN(g, p, n) { for (let i = 0; i < n; i++) kgDraw1(g, p); if (p === 0) kgSort(g); }
+const kgNext = (g, k) => ((g.turn + g.dir * (k || 1)) % 3 + 3) % 3;
+function kgPlay(g, p, idx, col) {
+  const card = g.hands[p].splice(idx, 1)[0]; g.pile.push(card); g.color = card.c === 'w' ? col : card.c; g.drawn = null;
+  let m = KNAME[p] + (p === 0 ? ' memainkan ' : ' memainkan ') + kgLabel(card) + (card.c === 'w' ? ' → ' + KCN[g.color] : '') + '.';
+  if (g.hands[p].length === 1) { if (!g.said[p]) { kgDrawN(g, p, 2); m += p === 0 ? ' Lupa bilang SATU! Kamu ambil 2 kartu.' : ' ' + KNAME[p] + ' lupa bilang SATU! Ambil 2 kartu.'; } else m += ' "SATU!"'; }
+  g.said[p] = false;
+  if (!g.hands[p].length) { g.over = true; g.winner = p; const G = S.game = S.game || {}; G.kp = (G.kp || 0) + 1; if (p === 0) G.kw = (G.kw || 0) + 1; save(); g.msg = m; return; }
+  if (card.v === 'rev') g.dir = -g.dir;
+  if (card.v === 'skip') { m += ' ' + KNAME[kgNext(g)] + ' dilewati.'; g.turn = kgNext(g, 2); }
+  else if (card.v === '+2' || card.v === '+4') { const t = kgNext(g); const n = card.v === '+2' ? 2 : 4; kgDrawN(g, t, n); m += ' ' + KNAME[t] + ' ambil ' + n + ' dan dilewati.'; g.turn = kgNext(g, 2); }
+  else g.turn = kgNext(g);
+  g.msg = m + (g.turn === 0 ? ' Giliranmu.' : '');
+}
+function kgLabel(c) { return (c.c === 'w' ? '' : KCN[c.c] + ' ') + ({skip: 'Lewati', rev: 'Balik', wild: 'Bebas', '+2': '+2', '+4': '+4'}[c.v] || c.v); }
+function kgBotMove() {
+  const g = S.kg; if (!g || g.over || g.turn === 0) return; const p = g.turn, h = g.hands[p];
+  const cnt = {m: 0, k: 0, h: 0, b: 0}; h.forEach((c) => { if (c.c !== 'w') cnt[c.c]++; }); const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  const opts = h.map((c, i) => [c, i]).filter((x) => kgOk(g, x[0]));
+  const nextFew = g.hands[kgNext(g)].length <= 2;
+  const score = (c) => (c.c === 'w' ? (nextFew && c.v === '+4' ? 9 : 1) : 5) + (/^\d$/.test(c.v) ? 0 : nextFew ? 4 : 1) + (c.c === best ? 1 : 0);
+  if (h.length === 2 && Math.random() < 0.85) g.said[p] = true;
+  if (opts.length) { opts.sort((a, b) => score(b[0]) - score(a[0])); kgPlay(g, p, opts[0][1], best); }
+  else { const c = kgDraw1(g, p); if (c && kgOk(g, c)) { if (h.length === 2 && Math.random() < 0.85) g.said[p] = true; kgPlay(g, p, h.length - 1, best); g.msg = KNAME[p] + ' mengambil kartu, lalu ' + g.msg.slice(KNAME[p].length + 1); } else { g.msg = KNAME[p] + ' mengambil 1 kartu dan lewat.'; g.turn = kgNext(g); if (g.turn === 0) g.msg += ' Giliranmu.'; } }
+}
+function kgSchedule() {
+  clearTimeout(KGt); const g = S.kg; if (!g || g.over || g.turn === 0) return;
+  KGt = setTimeout(() => { if (route() !== 'kartu') return; kgBotMove(); save(); render(true); }, 1100);
+}
+function kgCard(c, attrs, cls) {
+  const sym = {skip: '⊘', rev: '⇄', wild: '★', '+2': '+2', '+4': '+4'}[c.v] || c.v;
+  const wildBg = 'conic-gradient(#E5534B 0 25%,#F2B632 0 50%,#34B67A 0 75%,#3B82F6 0)';
+  return '<button class="kc ' + (cls || '') + '" ' + (attrs || '') + ' style="--kc:' + KC[c.c] + '" aria-label="' + esc(kgLabel(c)) + '"><span class="kcv">' + sym + '</span><span class="kco"' + (c.c === 'w' ? ' style="background:' + wildBg + ';color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)"' : '') + '>' + sym + '</span></button>';
+}
+function vKartu() {
+  const G = S.game = S.game || {}; if (!S.kg) S.kg = kgNew(); const g = S.kg;
+  const opp = (p) => { const n = g.hands[p].length; const on = g.turn === p && !g.over; return '<div class="kop' + (on ? ' on' : '') + '"><b>' + KNAME[p] + '</b><div class="kbacks">' + '<span class="kback"></span>'.repeat(Math.min(n, 8)) + '</div><small>' + n + ' kartu' + (n === 1 ? ' · SATU!' : '') + '</small></div>'; };
+  const my = g.turn === 0 && !g.over;
+  const top = kgTop(g);
+  const hand = g.hands[0].map((c, i) => { const ok = my && !g.pick && kgOk(g, c) && (g.drawn === null || g.drawn === i); return kgCard(c, ok ? 'data-act="kgPlay" data-i="' + i + '"' : 'disabled', ok ? 'ok' : (my ? 'no' : '')); }).join('');
+  const canAny = g.hands[0].some((c) => kgOk(g, c));
+  let ctrl = '';
+  if (g.over) ctrl = '<div class="card" style="text-align:center;margin-top:10px"><div style="font-size:34px">' + (g.winner === 0 ? '🏆' : '🙂') + '</div><b style="font-size:19px">' + (g.winner === 0 ? 'Kamu menang!' : KNAME[g.winner] + ' menang') + '</b><p class="lead" style="margin:6px 0 10px">Menang ' + (G.kw || 0) + ' dari ' + (G.kp || 0) + ' ronde.</p><button class="cta" data-act="kgNew" style="justify-content:center">Main lagi</button></div>';
+  else if (g.pick !== null) ctrl = '<p class="lead" style="text-align:center;margin:10px 0 6px">Pilih warna:</p><div class="pick" style="grid-template-columns:repeat(4,1fr)">' + ['m', 'k', 'h', 'b'].map((c) => '<button class="pk" data-act="kgColor" data-c="' + c + '" style="background:' + KC[c] + ';color:#fff;border-color:' + KC[c] + '">' + KCN[c] + '</button>').join('') + '</div>';
+  else if (my) ctrl = '<div class="pick" style="grid-template-columns:' + (g.hands[0].length === 2 ? '1fr 1fr' : '1fr') + '">' + (g.drawn !== null ? '<button class="pk" data-act="kgPass">Lewati giliran</button>' : '<button class="pk' + (canAny ? '' : ' y') + '" data-act="kgDraw">' + (canAny ? 'Ambil kartu' : 'Tidak ada yang cocok: ambil kartu') + '</button>') + (g.hands[0].length === 2 ? '<button class="pk' + (g.said[0] ? ' y' : ' n') + '" data-act="kgSatu">' + (g.said[0] ? 'SATU! ✓' : 'Bilang SATU!') + '</button>' : '') + '</div>';
+  return back('main', 'Main') + '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1 style="margin-bottom:0">Kartu Jaga</h1><small style="color:var(--mut)">Habiskan kartumu duluan.</small></div><div style="text-align:right"><b style="font-size:22px;color:var(--brand)">' + (G.kw || 0) + '</b><br><small style="color:var(--mut)">kali menang</small></div></div>' +
+    '<div class="kops">' + opp(1) + opp(2) + '</div>' +
+    '<div class="ktable"><div class="kdeck" aria-hidden="true"><span class="kback big"></span><small>' + g.deck.length + '</small></div>' + kgCard(top, 'disabled', 'big') +
+    '<div class="kinfo"><span class="kdot" style="background:' + KC[g.color] + '"></span><b>' + KCN[g.color] + '</b><small>' + (g.dir === 1 ? '↻ searah' : '↺ berbalik') + '</small></div></div>' +
+    '<p class="kmsg' + (my ? ' me' : '') + '">' + esc(g.msg) + '</p>' +
+    '<div class="khand">' + hand + '</div>' + ctrl +
+    '<p class="note">Aturan: cocokkan warna, angka, atau simbol. ⊘ Lewati, ⇄ Balik arah, +2/+4 = pemain berikutnya ambil kartu dan dilewati, ★ Bebas = pilih warna. Saat sisa 2 kartu, tekan "Bilang SATU!" sebelum main, atau kena +2.</p>';
+}
+
 /* ---------- router ---------- */
 function route() { return (location.hash || '').replace('#', '') || 'beranda'; }
 function render(keepScroll) {
@@ -1557,7 +1659,7 @@ function render(keepScroll) {
   let html;
   if (r.indexOf('topik-') === 0) html = vTopic(parseInt(r.slice(6), 10));
   else if (CALCS[r]) html = vCalc(r);
-  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift, tentang: vAbout, masukan: vMasukan, kuis: vKuis, main: vMain, pop: vPop, kuman: vKuman, ular: vUlar, blok: vBlok}[r] || vHome)();
+  else html = ({beranda: vHome, alat: vKalk, kalkulator: vKalk, 'code-stroke': vCodeStroke, nihss: vNihss, 'kontra-stroke': () => vKontra('stroke'), 'kontra-stemi': () => vKontra('stemi'), 'dosis-stroke': vDosisStroke, 'dosis-stemi': vDosisStemi, lapor: vLapor, lindungi: vLegal, shift: vShift, tentang: vAbout, masukan: vMasukan, kuis: vKuis, main: vMain, pop: vPop, kuman: vKuman, ular: vUlar, blok: vBlok, kartu: vKartu}[r] || vHome)();
   const y = window.scrollY;
   bbStop(); kmStop(); snStop(); bkStop();
   $('app').innerHTML = html;
@@ -1565,7 +1667,8 @@ function render(keepScroll) {
   if (r === 'kuman') requestAnimationFrame(kmMount);
   if (r === 'ular') requestAnimationFrame(snMount);
   if (r === 'blok') requestAnimationFrame(bkMount);
-  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi', tentang: 'beranda', masukan: 'beranda', kuis: 'main', main: 'main', pop: 'main', kuman: 'main', ular: 'main', blok: 'main'};
+  if (r === 'kartu') kgSchedule(); else clearTimeout(KGt);
+  const navMap = {beranda: 'beranda', shift: 'beranda', alat: 'kalkulator', kalkulator: 'kalkulator', lapor: 'lapor', lindungi: 'lindungi', tentang: 'beranda', masukan: 'beranda', kuis: 'main', main: 'main', pop: 'main', kuman: 'main', ular: 'main', blok: 'main', kartu: 'main'};
   const active = navMap[r] || (r.indexOf('topik-') === 0 ? 'beranda' : 'kalkulator');
   document.querySelectorAll('nav.bot button').forEach((b) => b.classList.toggle('on', b.dataset.go === active));
   window.scrollTo(0, keepScroll ? y : 0);
@@ -1590,6 +1693,12 @@ const ACT = {
   snGo: () => { snGo(); return 'none'; },
   snRestart: () => { SN = snNew(); snMount(); snGo(); return 'none'; },
   bkRestart: () => { BK = bkNew(); bkMount(); return 'none'; },
+  kgNew: () => { S.kg = kgNew(); },
+  kgPlay: (d) => { const g = S.kg; if (!g || g.over || g.turn !== 0) return 'none'; const i = parseInt(d.i, 10), c = g.hands[0][i]; if (!c || !kgOk(g, c)) return 'none'; if (c.c === 'w') { g.pick = i; return; } kgPlay(g, 0, i); },
+  kgColor: (d) => { const g = S.kg; if (!g || g.pick === null) return 'none'; const i = g.pick; g.pick = null; kgPlay(g, 0, i, d.c); },
+  kgDraw: () => { const g = S.kg; if (!g || g.turn !== 0 || g.drawn !== null) return 'none'; const c = kgDraw1(g, 0); kgSort(g); const i = g.hands[0].indexOf(c); if (c && kgOk(g, c)) { g.drawn = i; g.msg = 'Kamu dapat ' + kgLabel(c) + '. Bisa langsung dimainkan, atau lewati.'; } else { g.msg = 'Kamu dapat ' + (c ? kgLabel(c) : 'kartu') + ', tidak cocok. Giliran lanjut.'; g.turn = kgNext(g); } },
+  kgPass: () => { const g = S.kg; if (!g || g.turn !== 0) return 'none'; g.drawn = null; g.turn = kgNext(g); g.msg = 'Kamu lewat.'; },
+  kgSatu: () => { const g = S.kg; if (g) { g.said[0] = true; toast('SATU!'); } },
   kmW: (d) => { kmSetWeap(parseInt(d.w, 10)); return 'none'; },
   kmGo: () => { if (KM && !KM.over) { KM.started = true; KM.paused = false; kmOverlay(); kmLoop(); } return 'none'; },
   kmRestart: () => { const keep = KM; KM = kmNew(); if (keep) { KM.weap = 0; } KM.started = true; kmMount(); KM.paused = false; kmOverlay(); kmLoop(); return 'none'; },
